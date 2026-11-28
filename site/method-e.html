@@ -316,12 +316,13 @@
 .me-groups>div{display:grid;gap:8px;align-content:start}
 .me-groups span{font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--on-deep-3)}
 .me-btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;padding:10px 20px 10px 10px;border-radius:999px;border:1.5px solid var(--deep-line);background:#101f31;font:400 clamp(19px,1.5vw,23px)/1.15 var(--display);color:var(--on-deep);transition:border-color .25s,background .25s,transform .12s}
-.me-btn::before{content:"";flex:none;width:34px;height:34px;border-radius:50%;background:var(--clay);box-shadow:0 5px 0 #6d2a16,inset 0 2px 0 rgba(255,255,255,.3);transition:transform .12s,box-shadow .12s,background .25s}
+.me-mar{flex:none;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff,#dfe6ee 62%,#b9c6d6);display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.35);transition:transform .12s,box-shadow .2s}
+.me-mar svg{width:22px;height:22px;fill:none;stroke:#131c27;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .me-btn:hover{border-color:var(--on-deep-3)}
-.me-btn:active::before{transform:translateY(4px);box-shadow:0 1px 0 #6d2a16}
+.me-btn:active .me-mar{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
 .me-btn:focus-visible{outline:2.5px solid var(--signal);outline-offset:3px}
 .me-btn[aria-pressed="true"]{border-color:var(--signal);background:#12283a}
-.me-btn[aria-pressed="true"]::before{background:var(--signal);box-shadow:0 2px 0 #1c7d62,inset 0 2px 0 rgba(255,255,255,.4);transform:translateY(3px)}
+.me-btn[aria-pressed="true"] .me-mar{box-shadow:0 0 0 3px var(--signal),0 0 18px rgba(95,224,185,.6)}
 .me-status{display:flex;align-items:center;gap:12px;min-height:2.9em;margin-top:clamp(16px,2vw,24px);font-size:clamp(16px,1.3vw,19px);line-height:1.4;color:var(--on-deep)}
 .me-status::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--on-deep-3)}
 .me-fac.run .me-status::before{background:var(--signal);box-shadow:0 0 0 5px rgba(95,224,185,.2)}
@@ -380,9 +381,9 @@
 .me-svg .mb circle,.me-svg .me-marble,.me-svg .mb-new{fill:var(--signal)}
 .me-svg .mb-new{opacity:0;transition:opacity .2s}.me-svg .mb-new.on{opacity:1}
 .me-svg .hand line{stroke:#14201e;stroke-width:3.5;stroke-linecap:round}
-.me-cap rect{fill:var(--on-deep);stroke:var(--panel);stroke-width:2.5}.me-cap circle{fill:var(--cy)}
-.me-cap.s0 rect{fill:#2b425c;stroke:var(--on-deep-3);stroke-dasharray:4 4}.me-cap.s0 circle{fill:var(--on-deep-3)}
-.me-cap.s3 rect{fill:var(--signal)}.me-cap.s3 circle{fill:#06231a}
+.me-cap circle{fill:#f4f7fa;stroke:var(--panel);stroke-width:2.5;transition:fill .4s}.me-cap .ic{fill:none;stroke:#131c27;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.me-cap.s0 circle{fill:#2b425c;stroke:var(--on-deep-3);stroke-dasharray:4 4}.me-cap.s0 .ic{stroke:var(--on-deep-3)}
+.me-cap.s3 circle{fill:var(--signal);filter:drop-shadow(0 0 8px var(--signal))}
 /* ambient and working motion */
 @keyframes me-spin{to{transform:rotate(360deg)}}
 @keyframes me-shake{0%,100%{transform:translate(0,0)}25%{transform:translate(1.5px,-1px)}50%{transform:translate(-1.5px,1px)}75%{transform:translate(1px,1.5px)}}
@@ -409,25 +410,37 @@
 .me-fac[data-verb="find"] .zn[data-z="find"],.me-fac[data-verb="solve"] .zn[data-z="solve"],.me-fac[data-verb="keep"] .zn[data-z="keep"]{fill:#fff}
 /* the output tray */
 .me-tray{position:relative;display:grid;gap:16px;margin-top:clamp(18px,2.4vw,32px);align-items:start}
-.me-ticket{position:relative;background:var(--raised);color:#46524f;border-radius:4px 4px 18px 18px;padding:26px clamp(20px,2.2vw,30px) clamp(20px,2.2vw,28px);display:grid;gap:16px;box-shadow:0 40px 70px -40px rgba(0,0,0,.8);transition:opacity .5s,transform .8s var(--ease)}
-.me-ticket::before{content:"";position:absolute;left:0;right:0;top:-7px;height:14px;background:radial-gradient(circle at 8px 0,transparent 6px,var(--raised) 6.5px) -8px 7px/16px 14px repeat-x}
-.me-ticket header{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.me-ticket header b{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
-.me-ticket .eg{font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1px solid #8c8373;border-radius:999px;padding:6px 9px;color:#46524f}
-.me-ticket .q{font:400 clamp(24px,2.3vw,34px)/1.1 var(--display);color:#14201e;letter-spacing:-.008em;text-wrap:balance}
+.me-ticket{position:relative;background:var(--raised);color:#46524f;border-radius:20px;overflow:hidden;display:grid;box-shadow:0 40px 70px -40px rgba(0,0,0,.8);transition:opacity .5s,transform .8s var(--ease)}
+.me-band{display:flex;align-items:center;gap:14px;padding:14px clamp(18px,2vw,26px);background:var(--clay);color:#fff}
+.me-ticket[data-route="coach"] .me-band{background:var(--sun);color:#2a1108}
+.me-band b{font:400 clamp(21px,1.8vw,27px)/1.1 var(--display);margin-right:auto}
+.me-band .me-mar{width:42px;height:42px;box-shadow:none}
+.me-ticket .eg{font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:6px 9px;opacity:.85}
+.me-tin{display:grid;gap:18px;padding:clamp(18px,2vw,26px)}
+.me-ticket .q{font:400 clamp(26px,2.5vw,38px)/1.08 var(--display);color:#14201e;letter-spacing:-.01em;text-wrap:balance}
+.me-viz{display:grid;gap:20px;align-items:end}
+.me-bars{display:flex;align-items:flex-end;gap:14px;height:clamp(170px,17vw,230px);border-bottom:2px solid #14201e;padding-inline:6px}
+.me-bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.me-bars i{display:block;width:100%;border-radius:12px 12px 0 0;height:calc(var(--h,50)*1%);min-height:10px;background:#c9d3de;transition:height 1.1s var(--ease) .3s}
+.me-bars .b i{background:linear-gradient(#5fe0b9,#2fb891)}
+.me-bars b{font:400 clamp(44px,4.6vw,72px)/1 var(--display);color:#14201e;letter-spacing:-.03em}
+.me-bars span{position:absolute;bottom:8px;font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#14201e}
+.me-tray.wait .me-bars i{height:0}
+.me-facts{display:grid;gap:12px;align-content:end;position:relative}
+.me-unit{font:400 clamp(21px,1.8vw,26px)/1.15 var(--display);color:#14201e}
 .me-ticket dl{display:grid;margin:0}
-.me-ticket dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding-block:10px;border-top:1px dashed #b9b0a0;font-size:15.5px;line-height:1.4;color:#14201e}
-.me-ticket dt{font:500 11px/1.9 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#5e6a67}
+.me-ticket dl div{display:grid;gap:2px;padding-block:9px;border-top:1px dashed #b9b0a0;font-size:15.5px;line-height:1.4;color:#14201e}
+.me-ticket dt{font:500 10.5px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#5e6a67}
 .me-ticket dd{margin:0}
-.me-move{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;font:400 clamp(60px,6.4vw,96px)/.9 var(--display);letter-spacing:-.03em;color:#14201e}
-.me-move i{font-style:normal;font-size:.5em;color:var(--clay)}
-.me-move small{font:500 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#5e6a67;max-width:16em}
-.me-ticket .note{font-size:14.5px;line-height:1.45;border-top:1px dashed #b9b0a0;padding-top:14px}
-.me-ticket.fund{background:#101f31;color:var(--on-deep-2);border:1px solid var(--deep-line)}
-.me-ticket.fund::before{display:none}
-.me-ticket.fund header b{color:var(--signal)}.me-ticket.fund .eg{border-color:var(--line-2);color:var(--on-deep-2)}
+.me-stamp{justify-self:start;font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#1c8f6e;border:2.5px solid #1c8f6e;border-radius:8px;padding:9px 12px;transform:rotate(-7deg);transition:transform .4s var(--ease) 1.3s,opacity .3s 1.3s}
+.me-tray.wait .me-stamp{transform:rotate(-7deg) scale(2.2);opacity:0}
+.me-ticket .note{font-size:14px;line-height:1.45;border-top:1px dashed #b9b0a0;padding-top:14px}
+@media (min-width:641px){.me-viz{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,40px)}}
+.me-ticket.fund{background:#101f31;color:var(--on-deep-2);border:1px solid var(--deep-line);padding:clamp(18px,2vw,26px);gap:16px}
+.me-ticket.fund header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.me-ticket.fund header b{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--signal)}.me-ticket.fund .eg{border-color:var(--line-2);color:var(--on-deep-2)}
 .me-ticket.fund p{font-size:15.5px;line-height:1.45;color:var(--on-deep)}
-.me-jar{display:flex;flex-wrap:wrap;gap:7px;max-width:200px}.me-jar i{width:18px;height:18px;border-radius:50%;background:var(--signal)}
+.me-jar{display:flex;flex-wrap:wrap-reverse;gap:6px;width:112px;padding:16px 12px 12px;border:3px solid var(--on-deep-3);border-top-width:10px;border-top-color:var(--sun);border-radius:8px 8px 22px 22px}.me-jar i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#b8f5e2,#5fe0b9 60%,#2fb891)}
 .me-jar i:last-child{box-shadow:0 0 0 4px rgba(95,224,185,.25)}
 .me-waitmsg{display:none}
 .me-tray.wait .me-ticket{opacity:0;transform:translateY(-36px)}
@@ -443,7 +456,8 @@
 .me-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .me-groups>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}.me-groups span{grid-column:1/-1}
 .me-btn{min-height:64px}
-.me-svg{width:min(100%,calc((100vh - var(--top) - 150px)*2.04));margin-inline:auto}
+.me-svg{width:min(100%,calc((100vh - var(--top) - 236px)*2.28));margin-inline:auto}
+.me-flow .mz-h2{font-size:clamp(34px,4vw,60px)}
 .me-tray{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px}
 .me-cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,48px)}
 }
@@ -451,8 +465,27 @@
 .me-view{margin-inline:calc(max(var(--gut),20px)*-1)}
 .me-svg{width:auto;height:min(58vh,480px);max-width:none;will-change:transform}
 .me-svg text{font-size:15px}.me-svg text[style]{font-size:14px!important}
-.me-btn{font-size:18px;padding:8px 16px 8px 8px;gap:12px}.me-btn::before{width:28px;height:28px}
+.me-btn{font-size:18px;padding:8px 16px 8px 8px;gap:12px}.me-mar{width:32px;height:32px}
 }
+
+.me-svg .vw rect{stroke:var(--b3);stroke-width:2}
+.me-svg .vw path{fill:none;stroke-width:3;stroke-linecap:round}
+.me-svg .vw-a rect{fill:#dfe9f2}.me-svg .vw-a path{stroke:#4d7ea8}
+.me-svg .vw-b rect{fill:#f6c9b2}.me-svg .vw-b path{stroke:#a8472a}
+.me-svg .vw{transform-box:fill-box;transform-origin:center}
+.me-svg .vw-a{transform:translate(calc((1 - var(--sb,1))*-34px),calc((1 - var(--sb,1))*-74px)) rotate(calc(-5deg - (1 - var(--sb,1))*26deg))}
+.me-svg .vw-b{transform:translate(calc((1 - var(--sb,1))*34px),calc((1 - var(--sb,1))*-74px)) rotate(calc(5deg + (1 - var(--sb,1))*26deg));mix-blend-mode:multiply}
+.me-svg .lens{fill:none;stroke:var(--signal);stroke-width:3;opacity:var(--ln,1);filter:drop-shadow(0 0 5px var(--signal))}
+.me-dust path{pointer-events:none}.me-dust .d0{fill:#f3dc97}.me-dust .d1{fill:var(--signal)}.me-dust .d2{fill:#fff}
+.me-svg .wood{fill:#c98a5e}.me-svg .slat{fill:none;stroke:#8f5a37;stroke-width:3}
+.me-svg .lid rect{fill:#8f5a37}
+.me-svg .lid{transform-box:fill-box;transform-origin:right bottom;transform:translate(calc(var(--lk,0)*52px),calc(var(--lk,0)*-4px)) rotate(calc(var(--lk,0)*16deg))}
+.me-svg .sunup{fill:var(--clay);transform:translateY(calc((1 - var(--lk,0))*44px))}
+.me-svg .beams path{fill:#f3dc97;opacity:calc(var(--lk,0)*.8)}
+.mo .me-svg[data-phase="lake"] .beams{animation:me-glow 1.2s ease-in-out infinite}
+@keyframes me-glow{50%{opacity:.6}}
+.me-skip{all:unset;cursor:pointer;margin-left:auto;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--on-deep-3);border:1px solid var(--deep-line);border-radius:999px;padding:9px 13px;display:none}
+.me-fac.locked .me-skip{display:block}.me-skip:hover{color:#fff;border-color:var(--on-deep-3)}
 </style>
 </head>
 <body>
@@ -471,37 +504,38 @@
     <div class="me-pick">
       <p class="mz-lab">Pick a problem and press it</p>
       <div class="me-groups">
-        <div><span>In the company</span><button class="me-btn" type="button" data-ex="0" aria-pressed="true">“Nine months of runway: raise or cut?”</button><button class="me-btn" type="button" data-ex="1" aria-pressed="false">“Our first sales hire isn’t working.”</button></div>
-        <div><span>Between the founders</span><button class="me-btn" type="button" data-ex="2" aria-pressed="false">“Who decides what?”</button><button class="me-btn" type="button" data-ex="3" aria-pressed="false">“We are building slightly different companies.”</button></div>
+        <div><span>In the company</span><button class="me-btn" type="button" data-ex="0" aria-pressed="true"><span class="me-mar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3v3l8 12v3M16 3v3L8 18v3"/></svg></span>“Nine months of runway: raise or cut?”</button><button class="me-btn" type="button" data-ex="1" aria-pressed="false"><span class="me-mar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9M15 6h5v5"/></svg></span>“Our first sales hire isn’t working.”</button></div>
+        <div><span>Between the founders</span><button class="me-btn" type="button" data-ex="2" aria-pressed="false"><span class="me-mar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21v-7M12 14L6 5M12 14l6-9M4 8l2-3 3 1M20 8l-2-3-3 1"/></svg></span>“Who decides what?”</button><button class="me-btn" type="button" data-ex="3" aria-pressed="false"><span class="me-mar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M10 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0"/></svg></span>“We are building slightly different companies.”</button></div>
       </div>
     </div>
-    <p class="me-status" aria-live="polite"><span>Press a problem to send it through.</span></p>
-    <div class="me-view"><svg class="me-svg" viewBox="0 0 1400 684" data-phase="idle" role="img" aria-label="A small factory. One problem drops into a hopper on the left. It passes the Check, then a scanner that shows two founders' answers side by side, then a person in a cabin who sets a switch. The switch sends it up to a coach or down to an expert. After that a large gauge measures one number, a ticket prints, a clock marks the check-in, and a pipe leads back to the start. A thin pipe drops one marble into a jar for the fund.">
+    <p class="me-status" aria-live="polite"><span>Press a problem to send it through.</span><button class="me-skip" type="button">Skip</button></p>
+    <div class="me-view"><svg class="me-svg" viewBox="0 0 1560 684" data-phase="idle" role="img" aria-label="A small factory. One problem drops into a hopper on the left. It passes the Check, then a scanner that shows two founders' answers side by side, then a person in a cabin who sets a switch. The switch sends it up to a coach or down to an expert. After that a large gauge measures one number, a ticket prints, a clock marks the check-in, and a pipe leads back to the start. A thin pipe drops one marble into a jar for the fund.">
   <defs>
-    <path id="meP1" d="M90 -30 V330 Q90 360 120 360 H740"/><path id="mePU" d="M740 360 C790 360 790 240 840 240 H920 C970 240 970 360 1020 360"/><path id="mePL" d="M740 360 C790 360 790 475 840 475 H920 C970 475 970 360 1020 360"/><path id="meP2" d="M1020 360 H1352 Q1382 360 1382 390 V602 Q1382 632 1352 632 H70 Q40 632 40 602 V190 Q40 160 60 160"/><path id="meFP" d="M1120 168 V70 Q1120 50 1140 50 H1270 Q1290 50 1290 70 V142"/>
+    <path id="meP1" d="M90 -30 V330 Q90 360 120 360 H740"/><path id="mePU" d="M740 360 C790 360 790 240 840 240 H920 C970 240 970 360 1020 360"/><path id="mePL" d="M740 360 C790 360 790 475 840 475 H920 C970 475 970 360 1020 360"/><path id="meP2" d="M1020 360 H1512 Q1542 360 1542 390 V602 Q1542 632 1512 632 H70 Q40 632 40 602 V190 Q40 160 60 160"/><path id="meFP" d="M1120 168 V70 Q1120 50 1140 50 H1270 Q1290 50 1290 70 V142"/><path id="meDU" d="M332 198 C430 20 760 10 850 172"/><path id="meDL" d="M300 432 C420 552 700 552 818 492"/>
+    <clipPath id="meSun"><rect x="1380" y="200" width="140" height="124"/></clipPath><clipPath id="meScr"><rect x="474" y="212" width="132" height="80" rx="8"/></clipPath>
     <clipPath id="mePaper"><rect x="1080" y="430" width="80" height="120"/></clipPath>
   </defs>
-  <rect class="floor" x="-20" y="560" width="1440" height="5"/>
+  <rect class="floor" x="-20" y="560" width="1600" height="5"/>
   <text class="zn" data-z="find" x="190" y="602">Find</text><text class="zn" data-z="solve" x="760" y="602">Solve</text><text class="zn" data-z="keep" x="1240" y="602">Keep</text>
-  <text class="lb c d" x="700" y="670">Round again, with the next problem</text>
+  <text class="lb c d" x="780" y="670">Round again, with the next problem</text>
 
   <g class="back">
     <rect class="b2" x="210" y="430" width="12" height="130"/><rect class="b2" x="204" y="552" width="24" height="8" rx="3"/><rect class="b2" x="338" y="430" width="12" height="130"/><rect class="b2" x="332" y="552" width="24" height="8" rx="3"/><rect class="b2" x="400" y="388" width="10" height="172"/><rect class="b2" x="394" y="552" width="22" height="8" rx="3"/><rect class="b2" x="650" y="388" width="10" height="172"/><rect class="b2" x="644" y="552" width="22" height="8" rx="3"/>
-    <rect class="b2" x="470" y="296" width="14" height="264"/><rect class="b2" x="596" y="296" width="14" height="264"/>
+    <rect class="b2" x="466" y="296" width="14" height="264"/><rect class="b2" x="600" y="296" width="14" height="264"/>
     <rect class="b2" x="674" y="286" width="12" height="274"/>
-    <rect class="b2" x="1072" y="430" width="12" height="130"/><rect class="b2" x="1066" y="552" width="24" height="8" rx="3"/><rect class="b2" x="1156" y="430" width="12" height="130"/><rect class="b2" x="1150" y="552" width="24" height="8" rx="3"/><rect class="b2" x="1252" y="430" width="12" height="130"/><rect class="b2" x="1246" y="552" width="24" height="8" rx="3"/><rect class="b2" x="1306" y="430" width="12" height="130"/><rect class="b2" x="1300" y="552" width="24" height="8" rx="3"/>
+    <rect class="b2" x="1072" y="430" width="12" height="130"/><rect class="b2" x="1066" y="552" width="24" height="8" rx="3"/><rect class="b2" x="1156" y="430" width="12" height="130"/><rect class="b2" x="1150" y="552" width="24" height="8" rx="3"/><rect class="b2" x="1252" y="430" width="12" height="130"/><rect class="b2" x="1246" y="552" width="24" height="8" rx="3"/><rect class="b2" x="1306" y="430" width="12" height="130"/><rect class="b2" x="1300" y="552" width="24" height="8" rx="3"/><rect class="b2" x="1412" y="430" width="12" height="130"/><rect class="b2" x="1406" y="552" width="24" height="8" rx="3"/><rect class="b2" x="1476" y="430" width="12" height="130"/><rect class="b2" x="1470" y="552" width="24" height="8" rx="3"/>
     <g class="cog c-check" style="transform-origin:232px 250px"><path d="M256.2 243.8L263.7 245.5L263.7 254.5L256.2 256.2L255.2 259.2L260.3 265.0L255.0 272.3L247.9 269.2L245.4 271.1L246.1 278.7L237.5 281.5L233.6 274.9L230.4 274.9L226.5 281.5L217.9 278.7L218.6 271.1L216.1 269.2L209.0 272.3L203.7 265.0L208.8 259.2L207.8 256.2L200.3 254.5L200.3 245.5L207.8 243.8L208.8 240.8L203.7 235.0L209.0 227.7L216.1 230.8L218.6 228.9L217.9 221.3L226.5 218.5L230.4 225.1L233.6 225.1L237.5 218.5L246.1 221.3L245.4 228.9L247.9 230.8L255.0 227.7L260.3 235.0L255.2 240.8Z"/><circle class="hub" cx="232" cy="250" r="9.6"/></g><g class="cog rev c-gauge" style="transform-origin:1056px 318px"><path d="M1074.0 312.8L1079.7 314.2L1079.7 321.8L1074.0 323.2L1073.1 325.6L1076.6 330.4L1071.7 336.1L1066.5 333.5L1064.2 334.8L1063.8 340.7L1056.4 342.0L1054.0 336.6L1051.5 336.2L1047.4 340.4L1040.9 336.7L1042.5 331.0L1040.9 329.0L1035.0 329.6L1032.4 322.6L1037.3 319.3L1037.3 316.7L1032.4 313.4L1035.0 306.4L1040.9 307.0L1042.5 305.0L1040.9 299.3L1047.4 295.6L1051.5 299.8L1054.0 299.4L1056.4 294.0L1063.8 295.3L1064.2 301.2L1066.5 302.5L1071.7 299.9L1076.6 305.6L1073.1 310.4Z"/><circle class="hub" cx="1056" cy="318" r="7.2"/></g>
   </g>
 
-  <path class="tb-o ret" d="M40 602 V190 Q40 160 60 160"/><path class="tb-i ret" d="M40 602 V190 Q40 160 60 160"/><path class="tb-o ret" d="M1326 360 H1352 Q1382 360 1382 390 V602 Q1382 632 1352 632 H70 Q40 632 40 602"/><path class="tb-i ret" d="M1326 360 H1352 Q1382 360 1382 390 V602 Q1382 632 1352 632 H70 Q40 632 40 602"/>
+  <path class="tb-o ret" d="M40 602 V190 Q40 160 60 160"/><path class="tb-i ret" d="M40 602 V190 Q40 160 60 160"/><path class="tb-o ret" d="M1496 360 H1512 Q1542 360 1542 390 V602 Q1542 632 1512 632 H70 Q40 632 40 602"/><path class="tb-i ret" d="M1496 360 H1512 Q1542 360 1542 390 V602 Q1542 632 1512 632 H70 Q40 632 40 602"/>
   <g class="arr"><path d="M760 625 L746 632 L760 639 Z"/><path d="M420 625 L406 632 L420 639 Z"/><path d="M1100 625 L1086 632 L1100 639 Z"/></g>
   <path class="tb-o " d="M90 206 V330 Q90 360 120 360 H196"/><path class="tb-i " d="M90 206 V330 Q90 360 120 360 H196"/>
   <rect class="b2" x="366" y="372" width="330" height="19" rx="9.500"/><path class="belt" d="M376 374 H686"/><g class="roll" style="transform-origin:384px 381px"><circle cx="384" cy="381" r="6.500"/><line x1="384" y1="376" x2="384" y2="386"/></g><g class="roll" style="transform-origin:420px 381px"><circle cx="420" cy="381" r="6.500"/><line x1="420" y1="376" x2="420" y2="386"/></g><g class="roll" style="transform-origin:456px 381px"><circle cx="456" cy="381" r="6.500"/><line x1="456" y1="376" x2="456" y2="386"/></g><g class="roll" style="transform-origin:492px 381px"><circle cx="492" cy="381" r="6.500"/><line x1="492" y1="376" x2="492" y2="386"/></g><g class="roll" style="transform-origin:528px 381px"><circle cx="528" cy="381" r="6.500"/><line x1="528" y1="376" x2="528" y2="386"/></g><g class="roll" style="transform-origin:564px 381px"><circle cx="564" cy="381" r="6.500"/><line x1="564" y1="376" x2="564" y2="386"/></g><g class="roll" style="transform-origin:600px 381px"><circle cx="600" cy="381" r="6.500"/><line x1="600" y1="376" x2="600" y2="386"/></g><g class="roll" style="transform-origin:636px 381px"><circle cx="636" cy="381" r="6.500"/><line x1="636" y1="376" x2="636" y2="386"/></g><g class="roll" style="transform-origin:672px 381px"><circle cx="672" cy="381" r="6.500"/><line x1="672" y1="376" x2="672" y2="386"/></g>
-  <path class="tb-o " d="M690 360 H740"/><path class="tb-i " d="M690 360 H740"/><path class="tb-o r-u" d="M740 360 C790 360 790 240 840 240 H920 C970 240 970 360 1020 360"/><path class="tb-i r-u" d="M740 360 C790 360 790 240 840 240 H920 C970 240 970 360 1020 360"/><path class="tb-o r-l" d="M740 360 C790 360 790 475 840 475 H920 C970 475 970 360 1020 360"/><path class="tb-i r-l" d="M740 360 C790 360 790 475 840 475 H920 C970 475 970 360 1020 360"/><path class="tb-o " d="M1020 360 H1062"/><path class="tb-i " d="M1020 360 H1062"/><path class="tb-o " d="M1180 360 H1246"/><path class="tb-i " d="M1180 360 H1246"/>
+  <path class="tb-o " d="M690 360 H740"/><path class="tb-i " d="M690 360 H740"/><path class="tb-o r-u" d="M740 360 C790 360 790 240 840 240 H920 C970 240 970 360 1020 360"/><path class="tb-i r-u" d="M740 360 C790 360 790 240 840 240 H920 C970 240 970 360 1020 360"/><path class="tb-o r-l" d="M740 360 C790 360 790 475 840 475 H920 C970 475 970 360 1020 360"/><path class="tb-i r-l" d="M740 360 C790 360 790 475 840 475 H920 C970 475 970 360 1020 360"/><path class="tb-o " d="M1020 360 H1062"/><path class="tb-i " d="M1020 360 H1062"/><path class="tb-o " d="M1180 360 H1246"/><path class="tb-i " d="M1180 360 H1246"/><path class="tb-o " d="M1326 360 H1404"/><path class="tb-i " d="M1326 360 H1404"/>
   <path class="ft-o" d="M1120 168 V70 Q1120 50 1140 50 H1270 Q1290 50 1290 70 V142"/><path class="ft-i" d="M1120 168 V70 Q1120 50 1140 50 H1270 Q1290 50 1290 70 V142"/>
   <path class="gate" d="M1205 38 L1217 50 L1205 62 L1193 50 Z"/>
 
-  <g class="me-cap s0" opacity="0"><rect x="-19" y="-11" width="38" height="22" rx="11"/><circle r="4"/></g>
+  <g class="me-cap s0" opacity="0"><circle r="15"/><path class="ic" d="" transform="translate(-9.6 -9.6) scale(.8)"/></g>
   <circle class="me-marble" r="7" opacity="0"/>
 
   <!-- the Check -->
@@ -514,18 +548,22 @@
     <circle class="rv" cx="202" cy="304" r="2.6"/><circle class="rv" cx="358" cy="304" r="2.6"/><circle class="rv" cx="202" cy="418" r="2.6"/><circle class="rv" cx="358" cy="418" r="2.6"/>
   </g>
   <g class="steam"><circle cx="332" cy="190" r="9"/><circle cx="326" cy="188" r="12"/><circle cx="338" cy="186" r="8"/></g>
-  <text class="lb c d" x="280" y="456">15 min · alone</text>
+  <text class="lb c d" x="280" y="456">15 min · alone</text><text class="lb c g" x="280" y="475" style="font-size:12px">Cadence Intelligence</text>
 
   <!-- side by side -->
   <g class="mach m-side">
     <path class="beam" d="M500 300 L580 300 L600 372 L480 372 Z"/>
-    <circle class="lamp l-a" cx="482" cy="212" r="9"/><circle class="lamp l-b" cx="598" cy="212" r="9"/>
-    <rect class="bd" x="460" y="220" width="160" height="82" rx="14"/>
-    <text class="pl-t" x="540" y="243">Side by side</text>
-    <rect class="b3" x="476" y="252" width="128" height="40" rx="7"/>
-    <g class="rows"><rect class="r1" x="486" y="259" width="40" height="6" rx="3"/><rect class="r1" x="554" y="259" width="40" height="6" rx="3"/><rect class="r2" x="486" y="269" width="30" height="6" rx="3"/><rect class="r2" x="554" y="269" width="30" height="6" rx="3"/><rect class="r3" x="486" y="279" width="40" height="6" rx="3"/><rect class="r3 hot" x="554" y="279" width="18" height="6" rx="3"/></g>
+    <circle class="lamp l-a" cx="478" cy="170" r="9"/><circle class="lamp l-b" cx="602" cy="170" r="9"/>
+    <rect class="bd" x="456" y="178" width="168" height="124" rx="14"/>
+    <text class="pl-t" x="540" y="200">Side by side</text>
+    <rect class="b3" x="474" y="212" width="132" height="80" rx="8"/>
+    <g clip-path="url(#meScr)">
+      <g class="vw vw-a"><rect x="484" y="226" width="66" height="52" rx="7"/><path d="M493 240 H540 M493 252 H530 M493 264 H540"/></g>
+      <g class="vw vw-b"><rect x="530" y="226" width="66" height="52" rx="7"/><path d="M539 240 H586 M539 252 H576 M539 264 H586"/></g>
+      <rect class="lens" x="530" y="226" width="20" height="52" rx="4"/>
+    </g>
   </g>
-  <text class="lb c d" x="540" y="202" style="font-size:12px">Both say yes</text>
+  <text class="lb c d" x="540" y="154" style="font-size:12px">Two views, one picture</text>
 
   <!-- a person -->
   <g class="lever" style="transform-origin:724px 268px"><line x1="724" y1="268" x2="754" y2="250"/><circle cx="754" cy="250" r="7"/></g>
@@ -575,11 +613,24 @@
 
   <!-- the check-in -->
   <g class="mach m-keep">
-    <rect class="bd" x="1240" y="322" width="90" height="108" rx="14"/><g transform="translate(1267 374) scale(.3)"><path d="M28 66 A32 32 0 0 1 92 66 Z" fill="var(--sun)"/><line x1="16" y1="76" x2="104" y2="76" stroke="#fff" stroke-width="7" stroke-linecap="round"/><line x1="30" y1="90" x2="90" y2="90" stroke="var(--pl)" stroke-width="7" stroke-linecap="round"/><line x1="46" y1="104" x2="74" y2="104" stroke="var(--pl)" stroke-width="7" stroke-linecap="round"/></g>
+    <rect class="bd" x="1240" y="322" width="90" height="108" rx="14"/>
     <circle class="bd" cx="1285" cy="296" r="44"/><circle class="face" cx="1285" cy="296" r="35"/>
     <g class="hand h1" style="transform-origin:1285px 296px"><line x1="1285" y1="296" x2="1285" y2="270"/></g><g class="hand h2" style="transform-origin:1285px 296px"><line x1="1285" y1="296" x2="1304" y2="296"/></g><circle class="hubc" cx="1285" cy="296" r="4"/>
+    <text class="pl-t" x="1285" y="392" style="font-size:11.5px">5 min</text>
   </g>
-  <text class="lb e d" x="1356" y="458">The check-in</text><text class="lb e d" x="1356" y="477" style="font-size:12px">Every three months</text><text class="lb e s" x="1356" y="496" style="font-size:12px">The lake, once a year</text>
+  <text class="lb c d" x="1285" y="458">The check-in</text><text class="lb c d" x="1285" y="477" style="font-size:12px">Every 3 months</text>
+
+  <!-- the weekend -->
+  <g class="mach m-lake">
+    <g class="beams"><path d="M1450 326 L1378 150 L1408 138 Z"/><path d="M1450 326 L1434 112 L1466 112 Z"/><path d="M1450 326 L1492 138 L1522 150 Z"/></g>
+    <g clip-path="url(#meSun)"><circle class="sunup" cx="1450" cy="324" r="38"/></g>
+    <rect class="wood" x="1400" y="326" width="100" height="104" rx="8"/><path class="slat" d="M1400 360 H1500 M1400 394 H1500"/>
+    <g transform="translate(1432 352) scale(.3)"><path d="M28 66 A32 32 0 0 1 92 66 Z" fill="#a8472a"/><line x1="16" y1="76" x2="104" y2="76" stroke="#14201e" stroke-width="7" stroke-linecap="round"/><line x1="30" y1="90" x2="90" y2="90" stroke="#4d7ea8" stroke-width="7" stroke-linecap="round"/><line x1="46" y1="104" x2="74" y2="104" stroke="#4d7ea8" stroke-width="7" stroke-linecap="round"/></g>
+    <g class="lid"><rect x="1392" y="312" width="116" height="17" rx="6"/></g>
+  </g>
+  <text class="lb c s" x="1450" y="458">The weekend</text><text class="lb c d" x="1450" y="477" style="font-size:12px">Once a year</text>
+
+  <g class="me-dust"><path class="d0" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d1" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d2" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d0" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d1" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d2" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d0" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d1" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d2" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d0" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d1" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d2" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d0" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d1" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d2" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d0" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d1" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d2" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d0" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d1" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d2" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d0" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d1" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d2" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d0" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/><path class="d1" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" opacity="0"/></g>
 
   <!-- the hopper -->
   <g class="hop"><path class="glass" d="M48 150 H132 L106 208 H74 Z"/><rect class="sn" x="44" y="142" width="92" height="12" rx="5"/></g>
@@ -587,12 +638,20 @@
 </svg></div>
     <div class="me-tray">
       <p class="me-waitmsg" aria-hidden="true">The result prints here</p>
-      <article class="me-ticket">
-        <header><b>Result</b><span class="eg">Example</span></header>
-        <p class="q" data-f="q">“Nine months of runway: raise or cut?”</p>
-        <dl><div><dt>Solved with</dt><dd data-f="who">An expert: a fractional CFO, from Shadow Leaders</dd></div><div><dt>One goal</dt><dd data-f="goal">Extend the runway</dd></div></dl>
-        <div class="me-move"><span data-f="a">9</span><i>→</i><span data-f="b">10</span><small data-f="unit">months of runway</small></div>
-        <p class="note">One Sprint: six to eight weeks, five minutes a week. Measured at the start and the end. We promise the work, not the outcome.</p>
+      <article class="me-ticket" data-route="expert">
+        <div class="me-band"><span class="me-mar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3v3l8 12v3M16 3v3L8 18v3"/></svg></span><b data-f="lead">A Sprint with an expert</b><span class="eg">Example</span></div>
+        <div class="me-tin">
+          <p class="q" data-f="q">“Nine months of runway: raise or cut?”</p>
+          <div class="me-viz">
+            <div class="me-bars"><div class="a"><b data-f="a">9</b><i style="--h:37"></i><span>Start</span></div><div class="b"><b data-f="b">15</b><i style="--h:62"></i><span>End</span></div></div>
+            <div class="me-facts">
+              <p class="me-unit" data-f="unit">months of runway</p>
+              <dl><div><dt>Solved with</dt><dd data-f="who">A fractional CFO, from Shadow Leaders</dd></div><div><dt>One goal</dt><dd data-f="goal">Extend the runway</dd></div></dl>
+              <span class="me-stamp">Measured</span>
+            </div>
+          </div>
+          <p class="note">One Sprint: six to eight weeks, five minutes a week. Measured at the start and the end. We promise the work, not the outcome.</p>
+        </div>
       </article>
       <article class="me-ticket fund">
         <header><b>What a fund sees</b><span class="eg">Example</span></header>
@@ -775,7 +834,7 @@ if(md){
     caps.forEach(function(c,i){c.classList.toggle('on',i===n)});
     zns.forEach(function(z,i){z.classList.toggle('on',i===n||back)});
     var sw=svg.getBoundingClientRect().width,cw=view.clientWidth;
-    svg.style.transform=sw>cw+2?'translate3d('+Math.max(cw-sw,Math.min(0,cw/2-p.x*sw/1400)).toFixed(1)+'px,0,0)':'';
+    svg.style.transform=sw>cw+2?'translate3d('+Math.max(cw-sw,Math.min(0,cw/2-p.x*sw/1560)).toFixed(1)+'px,0,0)':'';
   };
   if(RM){mp.style.strokeDasharray='none'}
   else{
@@ -795,29 +854,32 @@ if(fac){(function(){
   var status=fac.querySelector('.me-status span'),tray=fac.querySelector('.me-tray'),btns=$$('.me-btn',fac),read=svg.querySelector('.me-read'),rows=svg.querySelector('.rows');
   var la=svg.querySelector('.l-a'),lb=svg.querySelector('.l-b'),lc=svg.querySelector('.l-check'),wkU=$$('.wk-u circle',svg),wkL=$$('.wk-l circle',svg);
   var EX=[
-    {route:'expert',q:'“Nine months of runway: raise or cut?”',who:'An expert: a fractional CFO, from Shadow Leaders',short:'a fractional CFO',goal:'Extend the runway',a:9,b:10,unit:'months of runway'},
-    {route:'expert',q:'“Our first sales hire isn’t working.”',who:'An expert: a sales lead, from Shadow Leaders',short:'a sales lead',goal:'A first sales hire who closes',a:3,b:7,unit:'qualified deals a month'},
-    {route:'coach',q:'“Who decides what?”',who:'A founder coach',short:'',goal:'Decide faster, with less friction',a:6,b:1,unit:'decisions stuck for more than a week'},
-    {route:'coach',q:'“We are building slightly different companies.”',who:'A founder coach',short:'',goal:'One shared plan for the next twelve months',a:2,b:5,unit:'of our five priorities, named the same by both'}
+    {route:'expert',lead:'A Sprint with an expert',q:'“Nine months of runway: raise or cut?”',who:'A fractional CFO, from Shadow Leaders',short:'a fractional CFO',goal:'Extend the runway',a:9,b:15,unit:'months of runway',ic:'M7 3h10M7 21h10M8 3v3l8 12v3M16 3v3L8 18v3'},
+    {route:'expert',lead:'A Sprint with an expert',q:'“Our first sales hire isn’t working.”',who:'A sales lead, from Shadow Leaders',short:'a sales lead',goal:'A first sales hire who closes',a:3,b:7,unit:'qualified deals a month',ic:'M4 18l5-6 4 3 7-9M15 6h5v5'},
+    {route:'coach',lead:'A Sprint with a founder coach',q:'“Who decides what?”',who:'A founder coach',short:'',goal:'Decide faster, with less friction',a:6,b:1,unit:'decisions stuck for more than a week',ic:'M12 21v-7M12 14L6 5M12 14l6-9M4 8l2-3 3 1M20 8l-2-3-3 1'},
+    {route:'coach',lead:'A Sprint with a founder coach',q:'“We are building slightly different companies.”',who:'A founder coach',short:'',goal:'One shared plan for the next twelve months',a:2,b:5,unit:'of our five priorities, named the same by both',ic:'M4 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M10 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0'}
   ];
+  var DU=svg.querySelector('#meDU'),DL=svg.querySelector('#meDL'),dust=$$('.me-dust path',svg),hd=d.querySelector('.top'),pick=fac.querySelector('.me-pick'),skip=fac.querySelector('.me-skip'),locked=false,auto=false;
   var lenAt=function(p,x,y){var L=p.getTotalLength(),best=0,bd=1e12;for(var i=0;i<=600;i++){var q=p.getPointAtLength(L*i/600),dd=(q.x-x)*(q.x-x)+(q.y-y)*(q.y-y);if(dd<bd){bd=dd;best=L*i/600}}return best};
   var a1={hop:lenAt(P1,90,190),check:lenAt(P1,280,360),side:lenAt(P1,540,360),person:lenAt(P1,680,360),end:P1.getTotalLength()};
   var bU={mid:lenAt(PU,880,240),end:PU.getTotalLength()},bL={mid:lenAt(PL,880,475),end:PL.getTotalLength()};
-  var a2={gauge:lenAt(P2,1120,360),clock:lenAt(P2,1285,360),end:P2.getTotalLength()},fL=FP.getTotalLength();
-  var PH=[['drop',.9],['toCheck',.7],['check',1.7],['belt1',.7],['side',1.4],['belt2',.5],['person',1.1],['toSprint',.9],['sprint',2.6],['toGauge',.8],['gauge',1.3],['print',.8],['toKeep',.6],['keep',1.2],['back',1.3]];
+  var a2={gauge:lenAt(P2,1120,360),clock:lenAt(P2,1285,360),lake:lenAt(P2,1450,360),end:P2.getTotalLength()},fL=FP.getTotalLength();
+  var PH=[['drop',.9],['toCheck',.7],['check',1.7],['belt1',.7],['side',1.4],['belt2',.5],['person',1.1],['toSprint',.9],['sprint',2.6],['toGauge',.8],['gauge',1.3],['print',.8],['toKeep',.6],['keep',1.2],['toLake',.6],['lake',1.6],['back',1.2]];
   var T0={},acc=0;PH.forEach(function(p){T0[p[0]]=[acc,acc+p[1]];acc+=p[1]});var END=acc;
   var io=function(u){return u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2};
   var cur=0,ex=EX[0],raf=0,start=0,byUser=false;
-  var VERB={drop:'find',toCheck:'find',check:'find',belt1:'find',side:'find',belt2:'find',person:'find',toSprint:'solve',sprint:'solve',toGauge:'solve',gauge:'solve',print:'solve',toKeep:'keep',keep:'keep',back:'keep'};
+  var VERB={drop:'find',toCheck:'find',check:'find',belt1:'find',side:'find',belt2:'find',person:'find',toSprint:'solve',sprint:'solve',toGauge:'solve',gauge:'solve',print:'solve',toKeep:'keep',keep:'keep',toLake:'keep',lake:'keep',back:'keep'};
   function say(name){
-    var s={drop:'One problem goes in.',toCheck:'One problem goes in.',check:'The Check. Each founder names it, alone.',belt1:'It has been said.',side:'Side by side. Both say yes, and they see where they differ.',belt2:'Next, a person.',person:'A person tells them straight: this is worth a Sprint.',
+    var s={drop:'One problem goes in.',toCheck:'One problem goes in.',check:'The Check. Each founder names it, alone.',belt1:'It has been said.',side:'Side by side. Both say yes, and their two views are laid over each other: where they agree, and where they differ.',belt2:'Next, a person.',person:'A person tells them straight: this is worth a Sprint. Cadence Intelligence finds the right match.',
       toSprint:ex.route==='coach'?'It is between the founders, so a coach leads.':'It is in the company, so an expert leads: '+ex.short+'.',
-      sprint:'The Sprint. Six to eight weeks, one goal, one number.',toGauge:'The Sprint ends.',gauge:'One number, measured at the start and at the end.',print:'The result prints.',toKeep:'Three months later.',keep:'A five-minute check-in. What is new, what is still there, what is gone.',back:'Then round again, with the next problem.'}[name];
+      sprint:'The Sprint. Six to eight weeks, one goal, one number.',toGauge:'The Sprint ends.',gauge:'One number, measured at the start and at the end.',print:'The result prints.',toKeep:'Three months later.',keep:'A five-minute check-in. What is new, what is still there, what is gone.',toLake:'And once a year…',lake:'Once a year, the weekend: three days at the lake with a few other pairs.',back:'Then round again, with the next problem.'}[name];
     if(status&&status.textContent!==s)status.textContent=s;
   }
   function fill(){
     var f=function(k,v){var el=tray.querySelector('[data-f="'+k+'"]');if(el)el.textContent=v};
-    f('q',ex.q);f('who',ex.who);f('goal',ex.goal);f('a',ex.a);f('b',ex.b);f('unit',ex.unit);
+    f('q',ex.q);f('who',ex.who);f('goal',ex.goal);f('a',ex.a);f('b',ex.b);f('unit',ex.unit);f('lead',ex.lead);
+    var tk=tray.querySelector('.me-ticket'),mx=Math.max(ex.a,ex.b),ia=tray.querySelector('.me-bars .a i'),ib=tray.querySelector('.me-bars .b i'),ti=tray.querySelector('.me-band path');
+    tk.setAttribute('data-route',ex.route);if(ia)ia.style.setProperty('--h',Math.round(ex.a/mx*62));if(ib)ib.style.setProperty('--h',Math.round(ex.b/mx*62));if(ti)ti.setAttribute('d',ex.ic);
   }
   function render(t){
     var name='back',u=1,i;
@@ -838,13 +900,18 @@ if(fac){(function(){
     else if(name==='gauge'||name==='print')p=P2.getPointAtLength(a2.gauge);
     else if(name==='toKeep')p=P2.getPointAtLength(a2.gauge+(a2.clock-a2.gauge)*io(u));
     else if(name==='keep')p=P2.getPointAtLength(a2.clock);
-    else{p=P2.getPointAtLength(a2.clock+(a2.end-a2.clock)*io(u)*.5);op=1-u*1.3}
+    else if(name==='toLake')p=P2.getPointAtLength(a2.clock+(a2.lake-a2.clock)*io(u));
+    else if(name==='lake')p=P2.getPointAtLength(a2.lake);
+    else{p=P2.getPointAtLength(a2.lake+(a2.end-a2.lake)*io(u)*.5);op=1-u*1.3}
     cap.setAttribute('transform','translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+')');cap.setAttribute('opacity',done?0:Math.max(0,op).toFixed(2));
     cap.setAttribute('class','me-cap '+(after('sprint')?'s3':after('check')?'s1':'s0'));
     lc.classList.toggle('on',from('check'));
     var su=name==='side'?u:after('side')?1:0;
     la.classList.toggle('on',su>.25);lb.classList.toggle('on',su>.45);
-    rows.setAttribute('class','rows'+(su>.5?' a':'')+(su>.65?' b':'')+(su>.8?' c':''));
+    svg.style.setProperty('--sb',io(clamp((su-.3)/.5)).toFixed(3));svg.style.setProperty('--ln',su>.85?1:0);
+    var d0=T0.person[0]+.5,du=clamp((t-d0)/(T0.sprint[0]+.5-d0)),DP=ex.route==='coach'?DU:DL,dl=DP.getTotalLength();
+    dust.forEach(function(s,k){var v=du*1.9-k*.034;if(v<=0||v>=1||du>=1){s.setAttribute('opacity',0);return}var q=DP.getPointAtLength(dl*v),wob=Math.sin(k*2.4+v*9)*9;s.setAttribute('transform','translate('+(q.x+wob*.6).toFixed(1)+' '+(q.y+wob).toFixed(1)+') rotate('+(v*300+k*40).toFixed(0)+') scale('+(1+((k*7)%5)/3.2).toFixed(2)+')');s.setAttribute('opacity',Math.min(1,(1-v)*3,v*6).toFixed(2))});
+    svg.style.setProperty('--lk',(name==='lake'?io(clamp(u/.45)):after('lake')?1:0).toFixed(3));
     var set=from('person')&&(name!=='person'||u>.45);
     svg.style.setProperty('--lev',set?(ex.route==='coach'?'-38deg':'52deg'):'0deg');svg.style.setProperty('--sw',set?(ex.route==='coach'?'-50deg':'50deg'):'0deg');
     var wn=name==='sprint'?Math.floor(u*8.99):after('sprint')?8:0;
@@ -858,16 +925,17 @@ if(fac){(function(){
     if(!done)say(name);
     if(from('print')&&tray.classList.contains('wait')){fill();tray.classList.remove('wait')}
     var sw=svg.getBoundingClientRect().width,cw=view.clientWidth;
-    svg.style.transform=sw>cw+2?'translate3d('+Math.max(cw-sw,Math.min(0,cw/2-p.x*sw/1400)).toFixed(1)+'px,0,0)':'';
+    svg.style.transform=sw>cw+2?'translate3d('+Math.max(cw-sw,Math.min(0,cw/2-p.x*sw/1560)).toFixed(1)+'px,0,0)':'';
   }
   function finish(){
+    var wasLocked=locked;locked=false;fac.classList.remove('locked');
     fac.classList.remove('run');render(END);fill();tray.classList.remove('wait');
     if(status)status.textContent='Done. The result is below. Press another problem to run it again.';
-    if(byUser&&!RM){var r=tray.getBoundingClientRect();if(r.bottom>w.innerHeight)tray.scrollIntoView({behavior:'smooth',block:'end'})}
+    if((byUser||wasLocked)&&!RM){var r=tray.getBoundingClientRect();if(r.bottom>w.innerHeight)tray.scrollIntoView({behavior:'smooth',block:'end'})}
   }
   function step(now){var t=(now-start)/1000;if(t>=END){finish();return}render(t);raf=requestAnimationFrame(step)}
   function run(n,user){
-    cancelAnimationFrame(raf);cur=n;ex=EX[n];byUser=!!user;
+    cancelAnimationFrame(raf);cur=n;ex=EX[n];byUser=!!user;if(user)auto=true;var ic=cap.querySelector('.ic');if(ic)ic.setAttribute('d',ex.ic);
     btns.forEach(function(b,k){b.setAttribute('aria-pressed',+b.getAttribute('data-ex')===n?'true':'false')});
     if(RM){finish();return}
     tray.classList.add('wait');fac.classList.add('run');
@@ -875,10 +943,20 @@ if(fac){(function(){
     start=performance.now();raf=requestAnimationFrame(step);
   }
   btns.forEach(function(b){b.addEventListener('click',function(){run(+b.getAttribute('data-ex'),true)})});
-  if(!RM&&'IntersectionObserver' in w){
+  /* on a desktop the page holds still for the first run, so nobody scrolls past it */
+  var hold=function(e){if(!locked)return;if(e.type==='keydown'&&['ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End'].indexOf(e.key)<0)return;e.preventDefault()};
+  w.addEventListener('wheel',hold,{passive:false});w.addEventListener('touchmove',hold,{passive:false});w.addEventListener('keydown',hold);
+  if(skip)skip.addEventListener('click',function(){cancelAnimationFrame(raf);finish()});
+  if(!RM){
     tray.classList.add('wait');
-    var seen=new IntersectionObserver(function(es){if(es[0].isIntersecting){seen.disconnect();if(!fac.classList.contains('run'))run(0,false)}},{threshold:.5});
-    seen.observe(view);
+    var desk=w.matchMedia('(min-width:901px) and (min-height:620px)');
+    jobs.push(function(){
+      if(auto)return;
+      var r=pick.getBoundingClientRect(),top=hd.offsetHeight+14;
+      if(desk.matches){
+        if(r.top<=top+40&&r.top>-200){auto=true;w.scrollTo({top:w.pageYOffset+r.top-top,behavior:'smooth'});locked=true;fac.classList.add('locked');run(0,false);setTimeout(function(){locked=false;fac.classList.remove('locked')},(END+1.5)*1000)}
+      }else{var v=view.getBoundingClientRect();if(v.top<w.innerHeight*.45&&v.bottom>0){auto=true;run(0,false)}}
+    });
   }
 })()}
 req();w.addEventListener('load',req);
