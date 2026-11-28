@@ -1175,3 +1175,14 @@ body::after{content:"";position:fixed;inset:0;z-index:200;background:var(--d3,#1
 .fy-sprint .big{font:400 25px var(--display);letter-spacing:0;text-transform:none;fill:#fff}
 .fy-sprint .s{font-size:10px;text-anchor:middle}
 .fy-sprint .sun{fill:var(--sun)}
+
+/* next: trust, the six promises as numbered cards, each with its own sign */
+.prom2{display:grid;gap:14px;counter-reset:pr}
+.prom2 li{counter-increment:pr;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:clamp(18px,2vw,28px);border-radius:20px;background:rgba(255,255,255,.07);border:1px solid var(--deep-line)}
+.prom2 li::after{content:"0" counter(pr);position:absolute;right:18px;top:16px;font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--on-deep-3)}
+.prom2-ic{width:52px;height:52px;border-radius:50%;background:rgba(233,160,127,.16);display:grid;place-items:center;flex:none}
+.prom2-ic svg{width:26px;height:26px;fill:none;stroke:var(--sun);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.prom2 h3{font:400 clamp(24px,2.2vw,32px)/1.08 var(--display);color:var(--on-deep);letter-spacing:-.008em;padding-right:28px;text-wrap:balance}
+.prom2 p{margin-top:8px;font-size:16px;line-height:1.5;color:var(--on-deep-2);max-width:30em}
+@media (min-width:761px){.prom2{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+@media (min-width:1101px){.prom2{grid-template-columns:repeat(3,minmax(0,1fr))}.prom2 li{grid-template-columns:minmax(0,1fr);gap:22px;min-height:230px;align-content:space-between}}
