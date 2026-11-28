@@ -416,7 +416,8 @@
 .me-band b{font:400 clamp(21px,1.8vw,27px)/1.1 var(--display);margin-right:auto}
 .me-band .me-mar{width:42px;height:42px;box-shadow:none}
 .me-ticket .eg{font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:6px 9px;opacity:.85}
-.me-tin{display:grid;gap:18px;padding:clamp(18px,2vw,26px)}
+.me-tin{display:grid;gap:clamp(20px,2.4vw,32px);padding:clamp(18px,2vw,26px)}
+.me-res{display:grid;gap:18px;min-width:0}
 .me-ticket .q{font:400 clamp(26px,2.5vw,38px)/1.08 var(--display);color:#14201e;letter-spacing:-.01em;text-wrap:balance}
 .me-viz{display:grid;gap:20px;align-items:end}
 .me-bars{display:flex;align-items:flex-end;gap:14px;height:clamp(170px,17vw,230px);border-bottom:2px solid #14201e;padding-inline:6px}
@@ -434,7 +435,7 @@
 .me-ticket dd{margin:0}
 .me-stamp{justify-self:start;font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#1c8f6e;border:2.5px solid #1c8f6e;border-radius:8px;padding:9px 12px;transform:rotate(-7deg);transition:transform .4s var(--ease) 1.3s,opacity .3s 1.3s}
 .me-tray.wait .me-stamp{transform:rotate(-7deg) scale(2.2);opacity:0}
-.me-ticket .note{font-size:14px;line-height:1.45;border-top:1px dashed #b9b0a0;padding-top:14px}
+.me-ticket .note{display:block;font:400 14px/1.45 var(--sans);box-shadow:none;border-top:1px dashed #b9b0a0;padding:14px 0 0;color:#46524f;opacity:1;background:none;border-radius:0;border-left:0;border-right:0;border-bottom:0;margin:0;-webkit-backdrop-filter:none;backdrop-filter:none}
 @media (min-width:641px){.me-viz{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,40px)}}
 .me-ticket.fund{background:#101f31;color:var(--on-deep-2);border:1px solid var(--deep-line);padding:clamp(18px,2vw,26px);gap:16px}
 .me-ticket.fund header{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -486,6 +487,32 @@
 @keyframes me-glow{50%{opacity:.6}}
 .me-skip{all:unset;cursor:pointer;margin-left:auto;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--on-deep-3);border:1px solid var(--deep-line);border-radius:999px;padding:9px 13px;display:none}
 .me-fac.locked .me-skip{display:block}.me-skip:hover{color:#fff;border-color:var(--on-deep-3)}
+
+.me-who{display:grid;gap:14px;align-content:start;justify-items:start;padding:18px;border-radius:16px;background:#f0e9dc}
+.me-ticket[data-route="coach"] .me-who{background:#f8e1d4}
+.me-who img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid var(--raised);box-shadow:0 10px 24px -12px rgba(19,28,39,.6)}
+.me-who b{display:block;font:400 clamp(24px,2vw,30px)/1.05 var(--display);color:#14201e}
+.me-who span{display:block;margin-top:6px;font-size:14px;line-height:1.4;color:#46524f}
+.me-who ul{display:grid;gap:6px;margin-top:14px}
+.me-who li{font-size:14px;line-height:1.35;color:#14201e;padding-left:16px;position:relative}
+.me-who li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--clay)}
+.me-work h4{margin:0 0 10px;font:500 10.5px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#5e6a67}
+.me-work ol{display:grid;gap:8px;counter-reset:w}
+.me-work ol li{counter-increment:w;display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;font-size:15.5px;color:#14201e}
+.me-work ol li::before{content:counter(w);width:22px;height:22px;border-radius:50%;background:#14201e;color:#fff;font:500 11px/22px var(--mono);text-align:center}
+.me-ba{gap:0}
+.me-ticket .me-ba div{grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:baseline}
+.me-ba .b dd{font-weight:600}
+.me-gap{display:grid;gap:14px;align-content:end}
+.me-gap>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
+.me-gap span{grid-column:1/-1;font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#5e6a67}
+.me-gap b{font:400 clamp(44px,4.6vw,72px)/1 var(--display);color:#14201e;letter-spacing:-.03em;min-width:.9em}
+.me-gap u{position:relative;display:block;height:34px;border-radius:99px;background:#ece5d8;text-decoration:none}
+.me-gap i{position:absolute;top:5px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#9cc0de,#4d7ea8);left:calc(50% - var(--g) - 12px);transition:left 1.2s var(--ease) .4s}
+.me-gap i+i{background:radial-gradient(circle at 34% 30%,#f6c9b2,#e9a07f);left:calc(50% + var(--g) - 12px)}
+.me-gap .b u{background:rgba(95,224,185,.3)}
+.me-tray.wait .me-gap .b i{left:calc(50% - 40% - 12px)}.me-tray.wait .me-gap .b i+i{left:calc(50% + 40% - 12px)}
+@media (min-width:1001px){.me-tin{grid-template-columns:minmax(0,3.6fr) minmax(0,8.4fr)}.me-tray{grid-template-columns:minmax(0,8.4fr) minmax(0,3.6fr)!important}}
 </style>
 </head>
 <body>
@@ -641,16 +668,11 @@
       <article class="me-ticket" data-route="expert">
         <div class="me-band"><span class="me-mar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3v3l8 12v3M16 3v3L8 18v3"/></svg></span><b data-f="lead">A Sprint with an expert</b><span class="eg">Example</span></div>
         <div class="me-tin">
-          <p class="q" data-f="q">“Nine months of runway: raise or cut?”</p>
-          <div class="me-viz">
-            <div class="me-bars"><div class="a"><b data-f="a">9</b><i style="--h:37"></i><span>Start</span></div><div class="b"><b data-f="b">15</b><i style="--h:62"></i><span>End</span></div></div>
-            <div class="me-facts">
-              <p class="me-unit" data-f="unit">months of runway</p>
-              <dl><div><dt>Solved with</dt><dd data-f="who">A fractional CFO, from Shadow Leaders</dd></div><div><dt>One goal</dt><dd data-f="goal">Extend the runway</dd></div></dl>
-              <span class="me-stamp">Measured</span>
-            </div>
-          </div>
-          <p class="note">One Sprint: six to eight weeks, five minutes a week. Measured at the start and the end. We promise the work, not the outcome.</p>
+          <div class="me-who"><img src="img/people/reinier-kobus.jpg" alt="" width="300" height="300"><div><b>Reinier Kobus</b><span>Finance, strategy and M&amp;A expert, Shadow Leaders</span><ul><li>Thirty years running a global P&amp;L</li><li>Ten years at PwC, audit and forensic advisory</li><li>Compliance leadership at Siemens</li></ul></div></div>
+          <div class="me-res"><p class="q">“Nine months of runway: raise or cut?”</p>
+            <div class="me-viz"><div class="me-bars"><div class="a"><b>9</b><i style="--h:37"></i><span>Start</span></div><div class="b"><b>15</b><i style="--h:62"></i><span>End</span></div></div><div class="me-facts"><p class="me-unit">months of runway</p><dl><div><dt>One goal</dt><dd>Extend the runway</dd></div></dl><span class="me-stamp">Measured</span></div></div>
+            <div class="me-work"><h4>What they did in the Sprint</h4><ol><li>Rebuilt the 18-month plan</li><li>Cut two cost lines</li><li>Prepared the bridge round</li></ol></div>
+            <p class="note me-note">Matched by a person who knows your problem. One Sprint: six to eight weeks, five minutes a week. We promise the work, not the outcome.</p></div>
         </div>
       </article>
       <article class="me-ticket fund">
@@ -854,11 +876,27 @@ if(fac){(function(){
   var status=fac.querySelector('.me-status span'),tray=fac.querySelector('.me-tray'),btns=$$('.me-btn',fac),read=svg.querySelector('.me-read'),rows=svg.querySelector('.rows');
   var la=svg.querySelector('.l-a'),lb=svg.querySelector('.l-b'),lc=svg.querySelector('.l-check'),wkU=$$('.wk-u circle',svg),wkL=$$('.wk-l circle',svg);
   var EX=[
-    {route:'expert',lead:'A Sprint with an expert',q:'“Nine months of runway: raise or cut?”',who:'A fractional CFO, from Shadow Leaders',short:'a fractional CFO',goal:'Extend the runway',a:9,b:15,unit:'months of runway',ic:'M7 3h10M7 21h10M8 3v3l8 12v3M16 3v3L8 18v3'},
-    {route:'expert',lead:'A Sprint with an expert',q:'“Our first sales hire isn’t working.”',who:'A sales lead, from Shadow Leaders',short:'a sales lead',goal:'A first sales hire who closes',a:3,b:7,unit:'qualified deals a month',ic:'M4 18l5-6 4 3 7-9M15 6h5v5'},
-    {route:'coach',lead:'A Sprint with a founder coach',q:'“Who decides what?”',who:'A founder coach',short:'',goal:'Decide faster, with less friction',a:6,b:1,unit:'decisions stuck for more than a week',ic:'M12 21v-7M12 14L6 5M12 14l6-9M4 8l2-3 3 1M20 8l-2-3-3 1'},
-    {route:'coach',lead:'A Sprint with a founder coach',q:'“We are building slightly different companies.”',who:'A founder coach',short:'',goal:'One shared plan for the next twelve months',a:2,b:5,unit:'of our five priorities, named the same by both',ic:'M4 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M10 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0'}
+    {route:'expert',lead:'A Sprint with an expert',q:'“Nine months of runway: raise or cut?”',short:'a finance expert',goal:'Extend the runway',a:9,b:15,unit:'months of runway',ic:'M7 3h10M7 21h10M8 3v3l8 12v3M16 3v3L8 18v3',
+      img:'img/people/reinier-kobus.jpg',name:'Reinier Kobus',role:'Finance, strategy and M&A expert, Shadow Leaders',tags:['Thirty years running a global P&L','Ten years at PwC, audit and forensic advisory','Compliance leadership at Siemens'],did:['Rebuilt the 18-month plan','Cut two cost lines','Prepared the bridge round']},
+    {route:'expert',lead:'A Sprint with an expert',q:'“Our first sales hire isn’t working.”',short:'a sales expert',goal:'A first sales hire who closes',a:3,b:7,unit:'qualified deals a month',ic:'M4 18l5-6 4 3 7-9M15 6h5v5',
+      img:'img/people/craig-pritsky.jpg',name:'Craig Pritsky',role:'Sales and business development expert, Shadow Leaders',tags:['Turns founder-led selling into repeatable revenue','Sharpens the ICP and use cases','Builds pipeline and ROI cases'],did:['Sharpened the ideal customer','Rebuilt the first thirty days for the hire','Sat in on four discovery calls']},
+    {route:'coach',lead:'A Sprint with a founder coach',q:'“Who decides what?”',short:'',goal:'Decide faster, with less friction',a:6,b:1,unit:'decisions stuck for more than a week',ic:'M12 21v-7M12 14L6 5M12 14l6-9M4 8l2-3 3 1M20 8l-2-3-3 1',
+      img:'img/people/coach-example-1.jpg',name:'A founder coach',role:'Example profile. Stock photo, not a real coach.',tags:['How you decide','Who does what','Where you want to go'],before:'Decisions reopened every week.',after:'One owner per decision.',keep:'A thirty-minute decision meeting, every Monday.'},
+    {route:'coach',lead:'A Sprint with a founder coach',q:'“We are building slightly different companies.”',short:'',goal:'One shared plan for the next twelve months',a:2,b:5,unit:'of our five priorities, named the same by both',ic:'M4 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M10 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0',
+      img:'img/people/coach-example-2.jpg',name:'A founder coach',role:'Example profile. Stock photo, not a real coach.',tags:['How you decide','Who does what','Where you want to go'],before:'Two versions of the plan.',after:'One page, agreed by both.',keep:'Read the page together, on the first Monday of each month.'}
   ];
+  function build(e){
+    var mx=Math.max(e.a,e.b),li=function(a){return a.map(function(x){return '<li>'+x+'</li>'}).join('')};
+    var viz=e.route==='expert'
+      ?'<div class="me-bars"><div class="a"><b>'+e.a+'</b><i style="--h:'+Math.round(e.a/mx*62)+'"></i><span>Start</span></div><div class="b"><b>'+e.b+'</b><i style="--h:'+Math.round(e.b/mx*62)+'"></i><span>End</span></div></div>'
+      :'<div class="me-gap"><div><span>Start</span><b>'+e.a+'</b><u style="--g:40%"><i></i><i></i></u></div><div class="b"><span>End</span><b>'+e.b+'</b><u style="--g:7%"><i></i><i></i></u></div></div>';
+    var work=e.route==='expert'
+      ?'<div class="me-work"><h4>What they did in the Sprint</h4><ol>'+li(e.did)+'</ol></div>'
+      :'<div class="me-work"><h4>What changed between the two of them</h4><dl class="me-ba"><div><dt>Before</dt><dd>'+e.before+'</dd></div><div class="b"><dt>After</dt><dd>'+e.after+'</dd></div><div><dt>They keep doing</dt><dd>'+e.keep+'</dd></div></dl></div>';
+    return '<div class="me-who"><img src="'+e.img+'" alt="" width="400" height="400"><div><b>'+e.name+'</b><span>'+e.role+'</span><ul>'+li(e.tags)+'</ul></div></div>'
+      +'<div class="me-res"><p class="q">'+e.q+'</p><div class="me-viz">'+viz+'<div class="me-facts"><p class="me-unit">'+e.unit+'</p><dl><div><dt>One goal</dt><dd>'+e.goal+'</dd></div></dl><span class="me-stamp">Measured</span></div></div>'+work
+      +'<p class="note me-note">Matched by a person who knows your problem. One Sprint: six to eight weeks, five minutes a week. We promise the work, not the outcome.</p></div>';
+  }
   var DU=svg.querySelector('#meDU'),DL=svg.querySelector('#meDL'),dust=$$('.me-dust path',svg),hd=d.querySelector('.top'),pick=fac.querySelector('.me-pick'),skip=fac.querySelector('.me-skip'),locked=false,auto=false;
   var lenAt=function(p,x,y){var L=p.getTotalLength(),best=0,bd=1e12;for(var i=0;i<=600;i++){var q=p.getPointAtLength(L*i/600),dd=(q.x-x)*(q.x-x)+(q.y-y)*(q.y-y);if(dd<bd){bd=dd;best=L*i/600}}return best};
   var a1={hop:lenAt(P1,90,190),check:lenAt(P1,280,360),side:lenAt(P1,540,360),person:lenAt(P1,680,360),end:P1.getTotalLength()};
@@ -876,10 +914,9 @@ if(fac){(function(){
     if(status&&status.textContent!==s)status.textContent=s;
   }
   function fill(){
-    var f=function(k,v){var el=tray.querySelector('[data-f="'+k+'"]');if(el)el.textContent=v};
-    f('q',ex.q);f('who',ex.who);f('goal',ex.goal);f('a',ex.a);f('b',ex.b);f('unit',ex.unit);f('lead',ex.lead);
-    var tk=tray.querySelector('.me-ticket'),mx=Math.max(ex.a,ex.b),ia=tray.querySelector('.me-bars .a i'),ib=tray.querySelector('.me-bars .b i'),ti=tray.querySelector('.me-band path');
-    tk.setAttribute('data-route',ex.route);if(ia)ia.style.setProperty('--h',Math.round(ex.a/mx*62));if(ib)ib.style.setProperty('--h',Math.round(ex.b/mx*62));if(ti)ti.setAttribute('d',ex.ic);
+    var tk=tray.querySelector('.me-ticket'),tin=tray.querySelector('.me-tin'),lead=tray.querySelector('[data-f="lead"]'),ti=tray.querySelector('.me-band path');
+    tk.setAttribute('data-route',ex.route);if(lead)lead.textContent=ex.lead;if(ti)ti.setAttribute('d',ex.ic);
+    if(tin){tin.innerHTML=build(ex);void tin.offsetHeight}
   }
   function render(t){
     var name='back',u=1,i;
