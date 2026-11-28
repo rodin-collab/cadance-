@@ -95,7 +95,7 @@
 @media (min-width:1001px){
 .fx-wk-story{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,104px);align-items:start}
 .fx-wk-text{gap:0}
-.fx-wk-text>div{min-height:78vh;display:flex;flex-direction:column;justify-content:center;transition:opacity .5s}
+.fx-wk-text>div{min-height:46vh;display:flex;flex-direction:column;justify-content:center;transition:opacity .5s}
 .fx-wk[data-on] .fx-wk-text>div:not(.on){opacity:.28}
 .fx-wk-text figure{display:none}
 .fx-wk-stack{display:block;position:sticky;top:calc(var(--top) + 4vh);height:calc(100vh - var(--top) - 8vh);max-height:820px}
@@ -155,6 +155,17 @@
 .fzb-ticks i{height:6px;border-radius:9px;background:var(--panel-line)}.fzb-ticks i.d{background:var(--signal)}
 @media (min-width:641px){.fzb-items{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}}
 @media (min-width:1001px){.fzb{grid-template-columns:minmax(0,4.4fr) minmax(0,7.6fr);gap:clamp(28px,4vw,64px)}}
+/* one compact section: what you get, what it takes, free to start */
+.fxg-3{display:grid;gap:0;margin-top:clamp(24px,3.4vw,48px)}
+.fxg-3 li{border-top:1.5px solid var(--ink);padding-block:18px 22px;display:grid;gap:8px;align-content:start}
+.fxg-3 .h3{font-size:clamp(26px,2.6vw,38px);line-height:1.02}
+.fxg-3 p{font-size:16px;line-height:1.5;max-width:24em}
+.fxg-row{display:grid;gap:14px;margin-top:clamp(18px,2.4vw,32px)}
+.fxg-row>div{background:var(--raised);border:1px solid var(--line);border-radius:18px;padding:18px 22px;display:grid;gap:8px}
+.fxg-row span{font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--clay)}
+.fxg-row p{font-size:16.5px;line-height:1.45;color:var(--ink)}
+@media (min-width:901px){.fxg-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,48px)}.fxg-row{grid-template-columns:repeat(2,minmax(0,1fr))}.fx-two{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.fxg+.fzb-band{padding-top:0}
 </style>
 </head>
 <body>
@@ -213,10 +224,9 @@
       <p class="big fx-none" data-rv>None of this is a crisis. It is what building a company looks like. It only gets bigger when nobody looks at it.</p>
     </div>
     <div class="stack-l">
-      <ul class="hx-facts" data-rv-kids>
+      <ul class="hx-facts fx-two" data-rv-kids>
         <li class="stat rule"><p class="n"><span data-count="49">49</span><u>%</u></p><p>of founders turn to their co-founder when it gets hard.</p><p class="m">Startup Snapshot, 400+ founders, 2023</p></li>
         <li class="stat rule"><p class="n"><span data-count="10">10</span><u>%</u></p><p>turn to their investors.</p><p class="m">Startup Snapshot, 400+ founders, 2023</p></li>
-        <li class="stat rule"><p class="n"><span data-count="23">23</span><u>%</u></p><p>of VC-backed founding teams lose a co-founder within three years.</p><p class="m">Carta, 22,352 founders, 2025</p></li>
       </ul>
       <p class="big fx-lean" data-rv>So the person you lean on most is also the relationship most worth looking after.</p>
     </div>
@@ -278,33 +288,18 @@
   </div>
 </section>
 
-<section class="band deep sec hx-sys" id="system">
+<section class="band sec fxg" id="gets">
   <div class="wrap">
-    <header class="hd"><h2 class="h2 hx-h2" data-rv>Not just coaching. One system.</h2></header>
-    <div class="hx-sys-grid">
-      <div class="hx-planes" data-draw aria-hidden="true">
-        <div class="hx-pl p3"><svg viewBox="0 0 200 200"><circle cx="19" cy="37" r="4.2" fill="var(--on-deep-3)"/><circle cx="37" cy="37" r="4.2" fill="var(--on-deep-3)"/><circle cx="55" cy="37" r="4.2" fill="var(--on-deep-3)"/><circle cx="73" cy="37" r="4.2" fill="var(--on-deep-3)"/><circle cx="91" cy="37" r="4.2" fill="var(--on-deep-3)"/><circle cx="109" cy="37" r="4.2" fill="var(--on-deep-3)"/><circle cx="127" cy="37" r="4.2" fill="var(--on-deep-3)"/><circle cx="145" cy="37" r="4.2" fill="var(--on-deep-3)"/><circle cx="163" cy="37" r="4.2" fill="var(--on-deep-3)"/><circle cx="181" cy="37" r="4.2" fill="var(--on-deep-3)"/><circle cx="19" cy="55" r="4.2" fill="var(--on-deep-3)"/><circle cx="37" cy="55" r="4.2" fill="var(--on-deep-3)"/><circle cx="55" cy="55" r="4.2" fill="var(--on-deep-3)"/><circle cx="73" cy="55" r="4.2" fill="var(--on-deep-3)"/><circle cx="91" cy="55" r="4.2" fill="var(--on-deep-3)"/><circle cx="109" cy="55" r="4.2" fill="var(--on-deep-3)"/><circle cx="127" cy="55" r="4.2" fill="var(--on-deep-3)"/><circle cx="145" cy="55" r="4.2" fill="var(--on-deep-3)"/><circle cx="163" cy="55" r="4.2" fill="var(--on-deep-3)"/><circle cx="181" cy="55" r="4.2" fill="var(--on-deep-3)"/><circle cx="19" cy="73" r="4.2" fill="var(--on-deep-3)"/><circle cx="37" cy="73" r="4.2" fill="var(--on-deep-3)"/><circle cx="55" cy="73" r="4.2" fill="var(--on-deep-3)"/><circle cx="73" cy="73" r="4.2" fill="var(--on-deep-3)"/><circle cx="91" cy="73" r="4.2" fill="var(--on-deep-3)"/><circle cx="109" cy="73" r="4.2" fill="var(--on-deep-3)"/><circle cx="127" cy="73" r="4.2" fill="var(--on-deep-3)"/><circle cx="145" cy="73" r="4.2" fill="var(--on-deep-3)"/><circle cx="163" cy="73" r="4.2" fill="var(--on-deep-3)"/><circle cx="181" cy="73" r="4.2" fill="var(--on-deep-3)"/><circle cx="19" cy="91" r="4.2" fill="var(--on-deep-3)"/><circle cx="37" cy="91" r="4.2" fill="var(--on-deep-3)"/><circle cx="55" cy="91" r="4.2" fill="var(--on-deep-3)"/><circle cx="73" cy="91" r="4.2" fill="var(--on-deep-3)"/><circle cx="91" cy="91" r="4.2" fill="var(--on-deep-3)"/><circle cx="109" cy="91" r="4.2" fill="var(--on-deep-3)"/><circle cx="127" cy="91" r="4.2" fill="var(--on-deep-3)"/><circle cx="145" cy="91" r="4.2" fill="var(--on-deep-3)"/><circle cx="163" cy="91" r="4.2" fill="var(--on-deep-3)"/><circle cx="181" cy="91" r="4.2" fill="var(--on-deep-3)"/><circle cx="19" cy="109" r="4.2" fill="var(--on-deep-3)"/><circle cx="37" cy="109" r="4.2" fill="var(--on-deep-3)"/><circle cx="55" cy="109" r="4.2" fill="var(--on-deep-3)"/><circle cx="73" cy="109" r="4.2" fill="var(--on-deep-3)"/><circle cx="91" cy="109" r="4.2" fill="var(--on-deep-3)"/><circle cx="109" cy="109" r="4.2" fill="var(--on-deep-3)"/><circle cx="127" cy="109" r="4.2" fill="var(--on-deep-3)"/><circle cx="145" cy="109" r="4.2" fill="var(--on-deep-3)"/><circle cx="163" cy="109" r="4.2" fill="var(--on-deep-3)"/><circle cx="181" cy="109" r="4.2" fill="var(--on-deep-3)"/><circle cx="19" cy="127" r="4.2" fill="var(--on-deep-3)"/><circle cx="37" cy="127" r="4.2" fill="var(--on-deep-3)"/><circle cx="55" cy="127" r="4.2" fill="var(--on-deep-3)"/><circle cx="73" cy="127" r="4.2" fill="var(--on-deep-3)"/><circle cx="91" cy="127" r="4.2" fill="var(--on-deep-3)"/><circle cx="109" cy="127" r="4.2" fill="var(--on-deep-3)"/><circle cx="127" cy="127" r="4.2" fill="var(--on-deep-3)"/><circle cx="145" cy="127" r="4.2" fill="var(--on-deep-3)"/><circle cx="163" cy="127" r="4.2" fill="var(--on-deep-3)"/><circle cx="181" cy="127" r="4.2" fill="var(--on-deep-3)"/><circle cx="19" cy="145" r="4.2" fill="var(--on-deep-3)"/><circle cx="37" cy="145" r="4.2" fill="var(--on-deep-3)"/><circle cx="55" cy="145" r="4.2" fill="var(--on-deep-3)"/><circle cx="73" cy="145" r="4.2" fill="var(--on-deep-3)"/><circle cx="91" cy="145" r="4.2" fill="var(--on-deep-3)"/><circle cx="109" cy="145" r="4.2" fill="var(--on-deep-3)"/><circle cx="127" cy="145" r="4.2" fill="var(--on-deep-3)"/><circle cx="145" cy="145" r="4.2" fill="var(--on-deep-3)"/><circle cx="163" cy="145" r="4.2" fill="var(--on-deep-3)"/><circle cx="181" cy="145" r="4.2" fill="var(--on-deep-3)"/><circle cx="19" cy="163" r="4.2" fill="var(--on-deep-3)"/><circle cx="37" cy="163" r="4.2" fill="var(--on-deep-3)"/><circle cx="55" cy="163" r="4.2" fill="var(--on-deep-3)"/><circle cx="73" cy="163" r="4.2" fill="var(--on-deep-3)"/><circle cx="91" cy="163" r="4.2" fill="var(--on-deep-3)"/><circle cx="109" cy="163" r="4.2" fill="var(--on-deep-3)"/><circle cx="127" cy="163" r="4.2" fill="var(--on-deep-3)"/><circle cx="145" cy="163" r="4.2" fill="var(--on-deep-3)"/><circle cx="163" cy="163" r="4.2" fill="var(--on-deep-3)"/><circle cx="181" cy="163" r="4.2" fill="var(--on-deep-3)"/></svg></div>
-        <div class="hx-pl p2"><svg viewBox="0 0 200 200" fill="none" stroke="var(--sun)" stroke-width="3"><circle cx="78" cy="100" r="42"/><circle cx="122" cy="100" r="42"/><circle cx="100" cy="100" r="5" fill="var(--sun)" stroke="none"/></svg></div>
-        <div class="hx-pl p1"><svg viewBox="0 0 200 200" fill="none" stroke="var(--signal)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 112 H62 L80 62 L104 152 L122 112 H186"/><circle cx="14" cy="112" r="5" fill="var(--signal)" stroke="none"/><circle cx="186" cy="112" r="5" fill="var(--signal)" stroke="none"/></svg></div>
-      </div>
-      <ul class="hx-parts" data-rv-kids>
-        <li data-hot="1"><h3 class="h3">Cadence Intelligence</h3><p class="hx-body">asks the questions, remembers what you said, and gives you a five-minute check-in each week and short exercises between sessions, so the work keeps moving.</p></li>
-        <li data-hot="2"><h3 class="h3">Founder coaches</h3><p class="hx-body">work with the two of you: how you decide, who does what, where you want to go.</p></li>
-        <li data-hot="3"><h3 class="h3">The Shadow Leaders network</h3><p class="hx-body">brings about 80 senior experts for the company itself: a fractional CFO for your runway, a sales lead for your first sales hire, a hiring lead for your senior team.</p></li>
-      </ul>
-    </div>
-    <p class="hx-three" data-rv-kids><span>The system finds the problem.</span><span>The people help you solve it.</span><span>You see what moved.</span></p>
-  </div>
-</section>
-
-<section class="band sec" id="gets">
-  <div class="wrap">
-    <header class="hd"><h2 class="h2 hx-h2" data-rv>What you get</h2></header>
-    <ul class="hx-gets" data-rv-kids>
-      <li><h3 class="h3">Clarity.</h3><p class="hx-body">You know what is really holding you back, and whether your co-founder sees it the same way.</p></li>
-      <li><h3 class="h3">Help that fits.</h3><p class="hx-body">One person, matched to your problem, who has been where you are.</p></li>
-      <li><h3 class="h3">Progress you can see.</h3><p class="hx-body">One number, measured at the start and at the end.</p></li>
+    <h2 class="h2 hx-h2" data-rv>What you get</h2>
+    <ul class="fxg-3" data-rv-kids>
+      <li><h3 class="h3">Clarity.</h3><p>You know what is really holding you back, and whether your co-founder sees it the same way.</p></li>
+      <li><h3 class="h3">Help that fits.</h3><p>One person, matched to your problem, who has been where you are.</p></li>
+      <li><h3 class="h3">Progress you can see.</h3><p>One number, measured at the start and at the end.</p></li>
     </ul>
+    <div class="fxg-row" data-rv>
+      <div><span>What it takes</span><p><b>15 minutes</b> for the Check, <b>30 minutes</b> for the conversation, <b>six hours</b> over a Sprint.</p></div>
+      <div><span>Free to start</span><p>The Check and the conversation cost you nothing. When your fund works with Cadence, it supports the Sprints.</p></div>
+    </div>
   </div>
 </section>
 
@@ -356,18 +351,6 @@
   </div>
 </section>
 
-<section class="band sec" id="takes">
-  <div class="wrap">
-    <header class="hd"><h2 class="h2 hx-h2" data-rv>What it takes</h2><p class="ld" data-rv>A few hours, spread over months.</p></header>
-    <ul class="fx-takes" data-rv-kids>
-      <li><span>The Check</span><b>15 minutes</b></li>
-      <li><span>The conversation</span><b>30 minutes</b></li>
-      <li><span>A Sprint</span><b>Six hours <small>with your coach or expert, and five minutes a week</small></b></li>
-    </ul>
-    <p class="big" style="margin-top:clamp(28px,4vw,56px)" data-rv>You can start alone. Your co-founder joins when they are ready.</p>
-  </div>
-</section>
-
 <section class="band deep sec fx-mine water" id="yours">
   <div class="wrap">
     <h2 class="h2 hx-h2" data-rv>Your answers are yours</h2>
@@ -378,13 +361,6 @@
       <li><b>You</b><p>can download or delete everything, at any time.</p></li>
     </ul>
     <div class="fx-ai" data-rv><p class="hx-body">Cadence Intelligence asks and listens. It never scores you or labels you. Every judgement comes from a person.</p><p><a class="lk" href="trust.html">How we handle data</a></p></div>
-  </div>
-</section>
-
-<section class="band raised sec fx-free" id="free">
-  <div class="wrap stack-l">
-    <h2 class="h2 hx-h2" data-rv>Free to start</h2>
-    <p data-rv>The Check and the conversation cost you nothing. When your fund works with Cadence, it supports the Sprints. If your fund isn’t with us yet, start anyway.</p>
   </div>
 </section>
 
