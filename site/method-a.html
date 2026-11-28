@@ -570,6 +570,10 @@
 .mo .me-svg .ai-star{animation:me-twk 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes me-twk{50%{opacity:.35}}
 @media (max-width:900px){.me-svg .ci text{font-size:12px!important}}
+
+.me-fac.pinned .me-pin::after{content:"";display:block;height:220vh}
+.me-fac.pinned .me-stage{position:sticky;top:calc(var(--top) + env(safe-area-inset-top,0px) - var(--pk,0px));padding-bottom:10px}
+@media (max-width:900px){.me-fac.pinned .me-svg{height:min(calc(100vh - var(--top) - 110px),480px)}}
 </style>
 </head>
 <body>
@@ -819,7 +823,7 @@ if(fac){(function(){
       +'<div class="mk-viz">'+viz+'<p class="mk-unit">'+e.unit+'</p></div>'
       +'<div class="mk-work"><h4>'+e.head+'</h4>'+work+'<span class="me-stamp">Measured</span></div>';
   }
-  var DU=svg.querySelector('#meDU'),DL=svg.querySelector('#meDL'),dust=$$('.me-dust path',svg),hd=d.querySelector('.top'),pick=fac.querySelector('.me-pick'),skip=fac.querySelector('.me-skip'),locked=false,auto=false;
+  var DU=svg.querySelector('#meDU'),DL=svg.querySelector('#meDL'),dust=$$('.me-dust path',svg),hd=d.querySelector('.top'),pick=fac.querySelector('.me-pick'),skip=fac.querySelector('.me-skip'),locked=false,auto=false,unpin=function(){};
   var lenAt=function(p,x,y){var L=p.getTotalLength(),best=0,bd=1e12;for(var i=0;i<=600;i++){var q=p.getPointAtLength(L*i/600),dd=(q.x-x)*(q.x-x)+(q.y-y)*(q.y-y);if(dd<bd){bd=dd;best=L*i/600}}return best};
   var a1={hop:lenAt(P1,90,190),check:lenAt(P1,280,360),side:lenAt(P1,540,360),person:lenAt(P1,680,360),end:P1.getTotalLength()};
   var bU={mid:lenAt(PU,880,240),end:PU.getTotalLength()},bL={mid:lenAt(PL,880,475),end:PL.getTotalLength()};
@@ -887,14 +891,14 @@ if(fac){(function(){
     svg.style.transform=sw>cw+2?'translate3d('+Math.max(cw-sw,Math.min(0,cw/2-p.x*sw/1560)).toFixed(1)+'px,0,0)':'';
   }
   function finish(){
-    var wasLocked=locked;locked=false;fac.classList.remove('locked');
+    unpin();
     fac.classList.remove('run');render(END);fill();tray.classList.remove('wait');
     if(status)status.textContent='Done. The result is below. Press another problem to run it again.';
-    if((byUser||wasLocked)&&!RM){var r=tray.getBoundingClientRect();if(r.bottom>w.innerHeight)tray.scrollIntoView({behavior:'smooth',block:'end'})}
+    if(byUser&&!RM){var r=tray.getBoundingClientRect();if(r.bottom>w.innerHeight)tray.scrollIntoView({behavior:'smooth',block:'end'})}
   }
   function step(now){var t=(now-start)/1000;if(t>=END){finish();return}render(t);raf=requestAnimationFrame(step)}
   function run(n,user){
-    cancelAnimationFrame(raf);cur=n;ex=EX[n];byUser=!!user;if(user)auto=true;var ic=cap.querySelector('.ic');if(ic)ic.setAttribute('d',ex.ic);
+    cancelAnimationFrame(raf);cur=n;ex=EX[n];byUser=!!user;if(user)unpin();var ic=cap.querySelector('.ic');if(ic)ic.setAttribute('d',ex.ic);
     btns.forEach(function(b,k){b.setAttribute('aria-pressed',+b.getAttribute('data-ex')===n?'true':'false')});
     if(RM){finish();return}
     tray.classList.add('wait');fac.classList.add('run');
@@ -902,37 +906,26 @@ if(fac){(function(){
     start=performance.now();raf=requestAnimationFrame(step);
   }
   btns.forEach(function(b){b.addEventListener('click',function(){run(+b.getAttribute('data-ex'),true)})});
-  /* on a desktop the page stops on the machine for the first run: it cannot be scrolled past */
-  var lockY=0,desk=w.matchMedia('(min-width:901px)');
-  function target(){return Math.round(w.pageYOffset+pick.getBoundingClientRect().top-hd.offsetHeight-14)}
-  function engage(){
-    if(auto||RM||!desk.matches)return false;
-    auto=true;lockY=target();w.scrollTo(0,lockY);locked=true;fac.classList.add('locked');run(0,false);
-    setTimeout(function(){locked=false;fac.classList.remove('locked')},(END+1.5)*1000);
-    return true;
-  }
-  var hold=function(e){
-    if(e.type==='keydown'&&['ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End'].indexOf(e.key)<0)return;
-    if(locked){e.preventDefault();return}
-    /* about to scroll onto or past the machine: stop there instead */
-    if(!auto&&!RM&&desk.matches){
-      var dy=e.type==='wheel'?e.deltaY:e.type==='keydown'?(e.key==='ArrowUp'||e.key==='PageUp'||e.key==='Home'?-1:w.innerHeight*.8):0;
-      if(dy>0&&w.pageYOffset<target()&&w.pageYOffset+dy>=target()-4){e.preventDefault();engage()}
-    }
+  /* the first run cannot be scrolled past: the machine stays pinned on the screen (plain sticky, no scroll blocking)
+     while a stretch of page scrolls by. Scrolling moves the problem through the machine; standing still plays it. */
+  var pin=fac.querySelector('.me-pin'),stage=fac.querySelector('.me-stage'),stat=fac.querySelector('.me-status'),first=!RM&&!!pin,autoT0=0,pk=0,small=w.matchMedia('(max-width:900px)');
+  function setPk(){pk=small.matches?Math.max(0,Math.round(stat.getBoundingClientRect().top-stage.getBoundingClientRect().top-10)):0;stage.style.setProperty('--pk',pk+'px')}
+  unpin=function(){
+    if(!first)return;first=false;
+    var off=hd.offsetHeight-pk,r=pin.getBoundingClientRect(),stuck=r.top<off,topDoc=w.pageYOffset+r.top;
+    fac.classList.remove('pinned');
+    if(stuck)w.scrollTo(0,Math.max(0,Math.round(topDoc-off)));
   };
-  w.addEventListener('wheel',hold,{passive:false});w.addEventListener('touchmove',hold,{passive:false});w.addEventListener('keydown',hold);
-  w.addEventListener('scroll',function(){
-    if(locked){if(Math.abs(w.pageYOffset-lockY)>1)w.scrollTo(0,lockY);return}
-    /* reached it some other way (scrollbar, a jump): still stop on it */
-    if(!auto&&!RM&&desk.matches){var t=target(),y=w.pageYOffset;if(y>=t-4&&y<t+fac.offsetHeight*.6)engage()}
-  },{passive:true});
-  if(skip)skip.addEventListener('click',function(){cancelAnimationFrame(raf);finish()});
-  if(!RM){
-    tray.classList.add('wait');
-    jobs.push(function(){
-      if(auto||desk.matches)return;
-      var v=view.getBoundingClientRect();if(v.top<w.innerHeight*.45&&v.bottom>0){auto=true;run(0,false)}
-    });
+  if(first){
+    fac.classList.add('pinned');tray.classList.add('wait');setPk();w.addEventListener('resize',function(){if(first)setPk()});w.addEventListener('load',function(){if(first)setPk()});
+    var guard=function(){
+      if(!first)return;
+      var off=hd.offsetHeight-pk,r=pin.getBoundingClientRect(),total=r.height-stage.offsetHeight;
+      /* never past the end of the pinned stretch until the run is done */
+      if(off-r.top>total){w.scrollTo(0,Math.round(w.pageYOffset+r.top-off+total));r=pin.getBoundingClientRect()}
+      if(r.top<=off+2&&!autoT0){autoT0=1;run(0,false)}
+    };
+    w.addEventListener('scroll',guard,{passive:true});jobs.push(guard);
   }
 })()}
 req();w.addEventListener('load',req);
