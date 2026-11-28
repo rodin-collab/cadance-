@@ -559,6 +559,17 @@
 .mk-viz,.mk-work{border-left:1px dashed #b9b0a0;padding-left:clamp(18px,2.4vw,36px)}
 }
 @media (max-width:640px){.me-lead{display:none}.mk-fund{flex-wrap:wrap}.mk-jar{order:-1}}
+
+.me-svg .ci rect{fill:var(--panel);stroke:var(--signal);stroke-width:1.5}
+.me-svg .ci text{fill:var(--signal);font-size:12px;letter-spacing:.08em}
+.me-svg .wave{fill:none;stroke:var(--signal);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.me-svg[data-phase="check"] .wave{opacity:1;filter:drop-shadow(0 0 5px var(--signal))}
+.mo .me-svg[data-phase="check"] .wave{stroke-dasharray:1;animation:me-wave .7s linear infinite}
+@keyframes me-wave{from{stroke-dashoffset:1}to{stroke-dashoffset:-1}}
+.me-svg .ai-star{fill:var(--signal)}
+.mo .me-svg .ai-star{animation:me-twk 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes me-twk{50%{opacity:.35}}
+@media (max-width:900px){.me-svg .ci text{font-size:12px!important}}
 </style>
 </head>
 <body>
@@ -615,13 +626,13 @@
   <g class="mach m-check">
     <rect class="chim" x="318" y="204" width="28" height="48"/><rect class="b2" x="312" y="198" width="40" height="10" rx="4"/>
     <rect class="bd" x="190" y="250" width="180" height="180" rx="18"/><path class="b2" d="M190 268 a18 18 0 0 1 18 -18 h144 a18 18 0 0 1 18 18 v24 h-180 Z"/>
-    <text class="pl-t" x="270" y="278">The Check</text><circle class="lamp l-check" cx="350" cy="272" r="7"/>
+    <text class="pl-t" x="270" y="278">The Check</text><path class="ai-star" transform="translate(212 272) scale(1.5)" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z"/><circle class="lamp l-check" cx="350" cy="272" r="7"/>
     <circle class="port" cx="280" cy="358" r="46"/><circle class="b3" cx="280" cy="358" r="36"/>
-    <g class="pips"><circle cx="262" cy="358" r="6"/><circle cx="280" cy="358" r="6"/><circle cx="298" cy="358" r="6"/></g>
+    <path class="wave" pathLength="1" d="M252 358 H266 L272 342 L282 376 L290 350 L294 358 H308"/>
     <circle class="rv" cx="202" cy="304" r="2.6"/><circle class="rv" cx="358" cy="304" r="2.6"/><circle class="rv" cx="202" cy="418" r="2.6"/><circle class="rv" cx="358" cy="418" r="2.6"/>
   </g>
   <g class="steam"><circle cx="332" cy="190" r="9"/><circle cx="326" cy="188" r="12"/><circle cx="338" cy="186" r="8"/></g>
-  <text class="lb c d" x="280" y="456">15 min · alone</text><g class="ci" transform="translate(251 458) scale(.48)"><title>Cadence Intelligence</title><path d="M12 78 A22 22 0 0 1 56 78 Z" fill="var(--sun)"/><path d="M8 78 H56 L66 46 L78 108 L88 78 H112" fill="none" stroke="var(--signal)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text class="lb c d" x="280" y="456">15 min · alone</text><g class="ci"><rect x="174" y="466" width="212" height="30" rx="15"/><g transform="translate(183 469) scale(.2)"><path d="M12 78 A22 22 0 0 1 56 78 Z" fill="var(--sun)"/><path d="M8 78 H56 L66 46 L78 108 L88 78 H112" fill="none" stroke="var(--signal)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g><text x="213" y="486">Cadence Intelligence</text></g>
 
   <!-- side by side -->
   <g class="mach m-side">

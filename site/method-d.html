@@ -559,6 +559,17 @@
 .mk-viz,.mk-work{border-left:1px dashed #b9b0a0;padding-left:clamp(18px,2.4vw,36px)}
 }
 @media (max-width:640px){.me-lead{display:none}.mk-fund{flex-wrap:wrap}.mk-jar{order:-1}}
+
+.me-svg .ci rect{fill:var(--panel);stroke:var(--signal);stroke-width:1.5}
+.me-svg .ci text{fill:var(--signal);font-size:12px;letter-spacing:.08em}
+.me-svg .wave{fill:none;stroke:var(--signal);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.me-svg[data-phase="check"] .wave{opacity:1;filter:drop-shadow(0 0 5px var(--signal))}
+.mo .me-svg[data-phase="check"] .wave{stroke-dasharray:1;animation:me-wave .7s linear infinite}
+@keyframes me-wave{from{stroke-dashoffset:1}to{stroke-dashoffset:-1}}
+.me-svg .ai-star{fill:var(--signal)}
+.mo .me-svg .ai-star{animation:me-twk 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes me-twk{50%{opacity:.35}}
+@media (max-width:900px){.me-svg .ci text{font-size:12px!important}}
 </style>
 </head>
 <body>
