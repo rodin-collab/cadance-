@@ -574,6 +574,32 @@
 .me-fac.pinned .me-pin::after{content:"";display:block;height:220vh}
 .me-fac.pinned .me-stage{position:sticky;top:calc(var(--top) + env(safe-area-inset-top,0px) - var(--pk,0px));padding-bottom:10px}
 @media (max-width:900px){.me-fac.pinned .me-svg{height:min(calc(100vh - var(--top) - 110px),480px)}}
+
+/* option 1: the marble line */
+.mh1 .mz-hero-in{padding-block:clamp(36px,6vw,84px) 0;gap:clamp(18px,2.4vw,30px)}
+.mh1-body{position:relative;padding-left:clamp(34px,5vw,84px);display:grid;gap:clamp(18px,2.4vw,30px);padding-bottom:clamp(96px,11vw,150px)}
+.mh1-body::before{content:"";position:absolute;left:11px;top:.4em;bottom:58px;width:2px;background:linear-gradient(rgba(95,224,185,.9),rgba(95,224,185,.25))}
+.mh1 .mz-h1{--fs:clamp(40px,7vw,116px);font-size:var(--fs);max-width:none;position:static}
+.mh1 .ln{display:block;position:relative}
+.mh1 .ln::before{content:"";position:absolute;left:calc(clamp(34px,5vw,84px)*-1 + 4px);top:.42em;width:16px;height:16px;border-radius:50%;background:var(--panel);border:2px solid var(--signal);box-sizing:border-box}
+.mh1 .ln b{display:block;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--signal);margin:0 0 4px}
+.mh1 .ln+.ln b{margin-top:14px}
+.mh1-marble{position:absolute;left:3px;top:0;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff,#dfe6ee 62%,#b9c6d6);box-shadow:0 0 0 5px rgba(95,224,185,.22),0 0 22px rgba(95,224,185,.8)}
+.mo .mh1-marble,.mh1-marble{animation:mh-fall 7s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes mh-fall{0%{top:-10px;opacity:0}6%{opacity:1}100%{top:calc(100% - 70px);opacity:1}}
+.mh1-hop{position:absolute;left:-17px;bottom:0;display:flex;align-items:center;gap:16px;font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--on-deep-2)}
+.mh1-hop svg{width:58px;height:58px;flex:none}
+@media (min-width:901px){
+.mh1 .ln{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center}
+.mh1 .ln b,.mh1 .ln+.ln b{margin:0}
+.mh1 .ln::before{top:calc(50% - 8px)}
+.mh1-marble{animation-name:mh-stops}
+@keyframes mh-stops{0%{top:-10px;opacity:0}5%{opacity:1}14%,26%{top:calc(var(--fs)*.475 - 5px)}38%,50%{top:calc(var(--fs)*1.425 - 5px)}62%,74%{top:calc(var(--fs)*2.375 - 5px)}100%{top:calc(100% - 70px)}}
+}
+@media (prefers-reduced-motion:reduce){.mh1-marble{animation:none;top:calc(100% - 70px)}}
+
+.mh1.mz-hero::after{display:none}
+.me-flow.mh1-next{padding-top:clamp(28px,4vw,56px)}
 </style>
 </head>
 <body>
