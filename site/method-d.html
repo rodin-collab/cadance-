@@ -913,19 +913,36 @@ if(fac){(function(){
     start=performance.now();raf=requestAnimationFrame(step);
   }
   btns.forEach(function(b){b.addEventListener('click',function(){run(+b.getAttribute('data-ex'),true)})});
-  /* on a desktop the page holds still for the first run, so nobody scrolls past it */
-  var hold=function(e){if(!locked)return;if(e.type==='keydown'&&['ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End'].indexOf(e.key)<0)return;e.preventDefault()};
+  /* on a desktop the page stops on the machine for the first run: it cannot be scrolled past */
+  var lockY=0,desk=w.matchMedia('(min-width:901px)');
+  function target(){return Math.round(w.pageYOffset+pick.getBoundingClientRect().top-hd.offsetHeight-14)}
+  function engage(){
+    if(auto||RM||!desk.matches)return false;
+    auto=true;lockY=target();w.scrollTo(0,lockY);locked=true;fac.classList.add('locked');run(0,false);
+    setTimeout(function(){locked=false;fac.classList.remove('locked')},(END+1.5)*1000);
+    return true;
+  }
+  var hold=function(e){
+    if(e.type==='keydown'&&['ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End'].indexOf(e.key)<0)return;
+    if(locked){e.preventDefault();return}
+    /* about to scroll onto or past the machine: stop there instead */
+    if(!auto&&!RM&&desk.matches){
+      var dy=e.type==='wheel'?e.deltaY:e.type==='keydown'?(e.key==='ArrowUp'||e.key==='PageUp'||e.key==='Home'?-1:w.innerHeight*.8):0;
+      if(dy>0&&w.pageYOffset<target()&&w.pageYOffset+dy>=target()-4){e.preventDefault();engage()}
+    }
+  };
   w.addEventListener('wheel',hold,{passive:false});w.addEventListener('touchmove',hold,{passive:false});w.addEventListener('keydown',hold);
+  w.addEventListener('scroll',function(){
+    if(locked){if(Math.abs(w.pageYOffset-lockY)>1)w.scrollTo(0,lockY);return}
+    /* reached it some other way (scrollbar, a jump): still stop on it */
+    if(!auto&&!RM&&desk.matches){var t=target(),y=w.pageYOffset;if(y>=t-4&&y<t+fac.offsetHeight*.6)engage()}
+  },{passive:true});
   if(skip)skip.addEventListener('click',function(){cancelAnimationFrame(raf);finish()});
   if(!RM){
     tray.classList.add('wait');
-    var desk=w.matchMedia('(min-width:901px) and (min-height:620px)');
     jobs.push(function(){
-      if(auto)return;
-      var r=pick.getBoundingClientRect(),top=hd.offsetHeight+14;
-      if(desk.matches){
-        if(r.top<=top+40&&r.top>-200){auto=true;w.scrollTo({top:w.pageYOffset+r.top-top,behavior:'smooth'});locked=true;fac.classList.add('locked');run(0,false);setTimeout(function(){locked=false;fac.classList.remove('locked')},(END+1.5)*1000)}
-      }else{var v=view.getBoundingClientRect();if(v.top<w.innerHeight*.45&&v.bottom>0){auto=true;run(0,false)}}
+      if(auto||desk.matches)return;
+      var v=view.getBoundingClientRect();if(v.top<w.innerHeight*.45&&v.bottom>0){auto=true;run(0,false)}
     });
   }
 })()}
