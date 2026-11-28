@@ -1055,7 +1055,7 @@ if(fac){(function(){
     unpin();
     fac.classList.remove('run');render(END);fill();tray.classList.remove('wait');
     if(status)status.textContent='Done. The result is below. Press another problem to run it again.';
-    if(byUser&&!RM){var r=tray.getBoundingClientRect();if(r.bottom>w.innerHeight)tray.scrollIntoView({behavior:'smooth',block:'end'})}
+    if(!RM)setTimeout(function(){var r=tray.getBoundingClientRect(),room=w.innerHeight-hd.offsetHeight-16;if(r.bottom>w.innerHeight||r.top<hd.offsetHeight){if(r.height>room)w.scrollTo({top:w.pageYOffset+r.top-hd.offsetHeight-16,behavior:'smooth'});else tray.scrollIntoView({behavior:'smooth',block:'end'})}},350)
   }
   function step(now){var t=(now-start)/1000;if(t>=END){finish();return}render(t);raf=requestAnimationFrame(step)}
   function run(n,user){
