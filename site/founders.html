@@ -166,6 +166,59 @@
 .fxg-row p{font-size:16.5px;line-height:1.45;color:var(--ink)}
 @media (min-width:901px){.fxg-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,48px)}.fxg-row{grid-template-columns:repeat(2,minmax(0,1fr))}.fx-two{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .fxg+.fzb-band{padding-top:0}
+/* press an item and its app screen opens inside the banner */
+.fzb-items li{display:block}
+.fzb-items button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr) 22px;gap:2px 14px;align-items:center;padding:12px 14px;border-radius:16px;border:1px solid var(--panel-line);transition:border-color .25s,background .25s}
+.fzb-items button>:first-child{grid-row:1/3}
+.fzb-items button .fzb-plus{grid-row:1/3;grid-column:3;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--signal);position:relative;box-sizing:border-box;transition:transform .35s var(--ease),background .25s}
+.fzb-plus::before,.fzb-plus::after{content:"";position:absolute;left:4px;right:4px;top:8.5px;height:1.5px;background:var(--signal)}
+.fzb-plus::after{transform:rotate(90deg)}
+.fzb-items button:hover{border-color:var(--signal)}
+.fzb-items button:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.fzb-items button[aria-expanded="true"]{border-color:var(--signal);background:rgba(95,224,185,.1)}
+.fzb-items button[aria-expanded="true"] .fzb-plus{transform:rotate(45deg);background:rgba(95,224,185,.2)}
+.fzb-panel{grid-column:1/-1;border-top:1px solid var(--panel-line);padding-top:18px;position:relative}
+.mo .fzb-panel{animation:fzb-open .55s var(--ease)}
+@keyframes fzb-open{from{opacity:0;transform:translateY(-10px)}}
+.fzb-eg{position:absolute;right:0;top:18px;font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--panel-line);border-radius:999px;padding:6px 9px;color:var(--on-deep-2)}
+.fzb-panel .fz-scr{padding:0;border:0;max-width:900px;margin-inline:auto}
+.mo .fzb-panel .fz-chips li.on{animation:fz-pick .5s var(--ease) both;animation-delay:calc(var(--k)*.4s + .35s)}
+@media (max-width:640px){.fzb-eg{position:static;display:inline-block;margin-bottom:12px}}
+.fz-scrs{display:grid}
+.fz-scr{padding:clamp(18px,2.2vw,30px);display:grid;gap:16px;align-content:start;min-width:0}
+.fz-scr+.fz-scr{border-top:1px solid var(--panel-line)}
+.fz-scr header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.fz-scr header b{font:400 26px/1 var(--display);color:#fff}
+.fz-scr header span,.fz-card>span{font:500 10.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--panel-mute)}
+.fz-q{justify-self:start;max-width:26em;padding:12px 16px;border-radius:4px 16px 16px 16px;background:var(--panel-2);border:1px solid var(--panel-line);font:400 clamp(19px,1.6vw,23px)/1.2 var(--display);color:#fff}
+.fz-chips{display:flex;flex-wrap:wrap;gap:8px}
+.fz-chips li{font-size:14.5px;padding:9px 14px;border-radius:999px;border:1px solid var(--panel-line);color:var(--on-deep-2)}
+.fz-chips li.on{border-color:var(--signal);color:#06231a;background:var(--signal);box-shadow:0 0 18px rgba(95,224,185,.45)}
+@keyframes fz-pick{from{background:transparent;color:var(--on-deep-2);border-color:var(--panel-line);box-shadow:none;transform:scale(.94)}}
+.fz-ans{justify-self:end;width:min(100%,360px);display:grid;gap:12px;padding:14px 16px;border-radius:16px 4px 16px 16px;background:rgba(95,224,185,.1);border:1px solid rgba(95,224,185,.4)}
+.fz-wave{display:flex;align-items:center;gap:4px;height:36px}
+.fz-wave i{flex:1;border-radius:9px;background:var(--signal);height:calc(var(--h)*1%)}
+.mo .fz-wave i{animation:fz-wv 1.1s ease-in-out infinite;animation-delay:calc(var(--d)*-.09s)}
+@keyframes fz-wv{50%{transform:scaleY(.35)}}
+.fz-red{display:grid;gap:7px}.fz-red i{display:block;height:8px;border-radius:9px;background:rgba(240,244,248,.25);width:var(--w)}
+.fz-scr footer{display:flex;align-items:center;gap:8px;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--signal)}
+.fz-scr footer svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.fz-grid{display:grid;gap:12px}
+.fz-card{background:var(--panel-2);border:1px solid var(--panel-line);border-radius:16px;padding:16px 18px;display:grid;gap:10px;align-content:start;min-width:0}
+.fz-card p{font-size:15.5px;line-height:1.4;color:var(--on-deep)}
+.fz-card.fzc-line p,.fz-card.fzc-deep p{font:400 clamp(22px,2vw,28px)/1.12 var(--display);color:#fff}
+.fz-card.fzc-cnt b{font:400 clamp(64px,6vw,92px)/.85 var(--display);letter-spacing:-.03em;color:var(--signal)}
+.fz-card.fzc-deep{border-color:rgba(95,224,185,.5);background:rgba(95,224,185,.08)}
+.fz-card .r{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.045);font-size:14.5px;color:var(--on-deep)}
+.fz-card .r u{text-decoration:none}
+.fz-card .r em{font:500 10.5px/1 var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--signal);white-space:nowrap}
+.fz-card .r.hot{background:rgba(233,160,127,.14);box-shadow:inset 0 0 0 1px var(--sun)}.fz-card .r.hot em{color:var(--sun)}
+.fz-ticks{display:flex;gap:6px}.fz-ticks i{flex:1;height:6px;border-radius:9px;background:var(--panel-line)}.fz-ticks i.d{background:var(--signal)}
+.fz-spark{width:100%;max-width:240px;overflow:visible}
+.fz-spark path{fill:none;stroke:var(--signal);stroke-width:3;stroke-linecap:round}
+.fz-spark .proj{stroke-dasharray:3 7;opacity:.6}
+.fz-spark circle{fill:#0b1522;stroke:var(--signal);stroke-width:3}.fz-spark .now{fill:var(--signal)}
+@media (min-width:641px){.fz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fz-card.fzc-two,.fz-card.fzc-deep{grid-row:span 2}}
 </style>
 </head>
 <body>
@@ -322,10 +375,35 @@
         <h2>A place of your own, between the sessions.</h2>
       </div>
       <ul class="fzb-items">
-        <li><div class="fzb-wave" aria-hidden="true"><i style="--h:35"></i><i style="--h:70"></i><i style="--h:100"></i><i style="--h:55"></i><i style="--h:85"></i><i style="--h:45"></i><i style="--h:75"></i><i style="--h:30"></i><i style="--h:60"></i><i style="--h:90"></i><i style="--h:50"></i><i style="--h:35"></i></div><b>The interview</b><span>Fifteen minutes, alone</span></li>
-        <li><em aria-hidden="true">4</em><b>Your result</b><span>Your own line and one count</span></li>
-        <li><div class="fzb-ticks" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i></div><b>Each week</b><span>One question, a step deeper</span></li>
+        <li><button type="button" data-fzb="0" aria-expanded="false" aria-controls="fzb-panel"><div class="fzb-wave" aria-hidden="true"><i style="--h:35"></i><i style="--h:70"></i><i style="--h:100"></i><i style="--h:55"></i><i style="--h:85"></i><i style="--h:45"></i><i style="--h:75"></i><i style="--h:30"></i><i style="--h:60"></i><i style="--h:90"></i><i style="--h:50"></i><i style="--h:35"></i></div><b>The interview</b><span>Fifteen minutes, alone</span><i class="fzb-plus" aria-hidden="true"></i></button></li>
+        <li><button type="button" data-fzb="1" aria-expanded="false" aria-controls="fzb-panel"><em aria-hidden="true">4</em><b>Your result</b><span>Your own line and one count</span><i class="fzb-plus" aria-hidden="true"></i></button></li>
+        <li><button type="button" data-fzb="2" aria-expanded="false" aria-controls="fzb-panel"><div class="fzb-ticks" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i></div><b>Each week</b><span>One question, a step deeper</span><i class="fzb-plus" aria-hidden="true"></i></button></li>
       </ul>
+      <div class="fzb-panel" id="fzb-panel" hidden><p class="fzb-eg">Example screen</p><div hidden class="fz-scr fzs1">
+          <header><b>The Check</b><span>Part 1 of 2 · the company and you</span></header>
+          <p class="fz-q">Which three areas are hardest right now?</p>
+          <ul class="fz-chips"><li>Hiring</li><li class="on" style="--k:0">Runway</li><li>Sales</li><li>The product</li><li class="on" style="--k:1">How we decide</li><li class="on" style="--k:2">Who does what</li><li>The next round</li><li>Pace</li></ul>
+          <p class="fz-q">Tell me about the hardest one.</p>
+          <div class="fz-ans"><div class="fz-wave" aria-hidden="true"><i style="--h:30;--d:0"></i><i style="--h:60;--d:1"></i><i style="--h:90;--d:2"></i><i style="--h:45;--d:3"></i><i style="--h:75;--d:4"></i><i style="--h:100;--d:5"></i><i style="--h:55;--d:6"></i><i style="--h:35;--d:7"></i><i style="--h:80;--d:8"></i><i style="--h:60;--d:9"></i><i style="--h:40;--d:10"></i><i style="--h:70;--d:11"></i><i style="--h:95;--d:12"></i><i style="--h:50;--d:13"></i><i style="--h:30;--d:14"></i><i style="--h:65;--d:15"></i><i style="--h:85;--d:16"></i><i style="--h:45;--d:17"></i><i style="--h:60;--d:18"></i><i style="--h:35;--d:19"></i></div><div class="fz-red" aria-hidden="true"><i style="--w:100%"></i><i style="--w:72%"></i></div></div>
+          <footer><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Only you see your words</footer>
+        </div><div hidden class="fz-scr fzs2">
+          <header><b>Your result</b><span>The two of you · with a yes from both</span></header>
+          <div class="fz-grid">
+            <div class="fz-card fzc-line"><span>Your own line</span><p>“We keep reopening decisions.”</p></div>
+            <div class="fz-card fzc-cnt"><span>One count</span><b>4</b><p>decisions open for more than two weeks</p></div>
+            <div class="fz-card fzc-two"><span>Side by side</span>
+              <div class="r ok"><u>Hiring</u><em>Agree</em></div><div class="r ok"><u>The roadmap</u><em>Agree</em></div><div class="r hot"><u>Who decides on pricing</u><em>A question</em></div></div>
+            <div class="fz-card fzc-wk"><span>One thing this week</span><p>Write down open decisions every Friday.</p></div>
+          </div>
+        </div><div hidden class="fz-scr fzs3">
+          <header><b>Your Sprint</b><span>Week 3 of 8 · five minutes</span></header>
+          <div class="fz-ticks" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="fz-grid">
+            <div class="fz-card fzc-cnt"><span>Your count</span><svg class="fz-spark" viewBox="0 0 200 70" aria-hidden="true"><path d="M8 14 L72 30 L136 46" /><path class="proj" d="M136 46 L192 58"/><circle cx="8" cy="14" r="5"/><circle cx="72" cy="30" r="5"/><circle class="now" cx="136" cy="46" r="7"/></svg><p>4 at the start. 2 this week.</p></div>
+            <div class="fz-card fzc-deep"><span>One question, a step deeper</span><p>“When did one of you last change the other’s mind?”</p></div>
+            <div class="fz-card fzc-wk"><span>Before your next session</span><p>A short exercise: list the three decisions only one of you should make.</p></div>
+          </div>
+        </div></div>
     </div>
   </div>
 </section>
@@ -428,6 +506,16 @@ if(sys){[].slice.call(sys.querySelectorAll('.hx-parts li')).forEach(function(li)
   li.addEventListener('pointerleave',function(){sys.removeAttribute('data-hot')});
 })}
 })();
+</script>
+<script>
+/* founders: press an item in the Cadence Intelligence banner to open its app screen */
+(function(){var bs=[].slice.call(document.querySelectorAll('[data-fzb]')),p=document.getElementById('fzb-panel');if(!p)return;
+var ss=[].slice.call(p.querySelectorAll('.fz-scr'));
+bs.forEach(function(b){b.addEventListener('click',function(){var n=+b.getAttribute('data-fzb'),open=b.getAttribute('aria-expanded')==='true';
+bs.forEach(function(x){x.setAttribute('aria-expanded','false')});ss.forEach(function(s){s.hidden=true});
+if(open){p.hidden=true;return}
+b.setAttribute('aria-expanded','true');p.hidden=true;void p.offsetHeight;ss[n].hidden=false;p.hidden=false;
+var r=p.getBoundingClientRect();if(r.bottom>innerHeight)p.scrollIntoView({behavior:'smooth',block:'nearest'})})})})();
 </script>
 </body>
 </html>
