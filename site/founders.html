@@ -125,13 +125,17 @@
 
 /* your answers are yours: under the waterline */
 .fx-mine{background:linear-gradient(var(--d2),var(--d4))}
-.fx-who{display:grid;gap:14px;margin-top:clamp(28px,4vw,56px)}
-.fx-who li{background:rgba(255,255,255,.06);border:1px solid var(--deep-line);border-radius:20px;padding:clamp(20px,2vw,28px);display:flex;flex-direction:column;gap:14px}
+.fx-mine-in{display:grid;gap:clamp(28px,4vw,48px)}
+.fx-who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+.fx-who li{display:grid;gap:12px;align-content:start;border-top:1px solid var(--deep-line);padding-top:18px}
 .fx-who b{font:500 11.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sun)}
-.fx-who p{font:400 clamp(22px,1.9vw,28px)/1.18 var(--display);color:var(--on-deep)}
-.fx-ai{margin-top:clamp(28px,4vw,56px);display:grid;gap:18px;max-width:44em}
-@media (min-width:1001px){.fx-who{grid-template-columns:repeat(4,minmax(0,1fr))}.fx-who li{min-height:240px;justify-content:space-between}.fx-who li:nth-child(even){transform:translateY(28px)}}
-@media (min-width:641px) and (max-width:1000px){.fx-who{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fx-who p{font:400 clamp(21px,1.9vw,28px)/1.15 var(--display);color:var(--on-deep)}
+.fx-see{display:flex;gap:5px}
+.fx-see i{width:22px;height:6px;border-radius:3px;background:rgba(255,255,255,.14)}
+.fx-see i.on{background:var(--signal)}
+.fx-ai{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline}
+.fx-ai p:first-child{color:var(--on-deep-2)}
+@media (min-width:901px){.fx-mine-in{grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:end}.fx-who{grid-template-columns:repeat(4,minmax(0,1fr))}.fx-ai{grid-column:1/-1}}
 
 /* free, why, closing */
 .fx-free p{font:400 clamp(28px,4vw,60px)/1.06 var(--display);letter-spacing:-.016em;color:var(--ink);max-width:21em;text-wrap:balance}
@@ -463,15 +467,15 @@
 </section>
 
 <section class="band deep sec fx-mine water" id="yours">
-  <div class="wrap">
-    <h2 class="h2 hx-h2" data-rv>Your answers are yours</h2>
-    <ul class="fx-who" data-rv-kids>
-      <li><b>Your fund</b><p>sees only counts across five teams or more. Never your name or your words.</p></li>
-      <li><b>Your co-founder</b><p>sees what you both agree to share, side by side. Never your words.</p></li>
-      <li><b>Your coach</b><p>reads your notes only with your yes.</p></li>
-      <li><b>You</b><p>can download or delete everything, at any time.</p></li>
+  <div class="wrap fx-mine-in">
+    <h2 class="h2 hx-h2" data-rv>Your answers are yours.</h2>
+    <ul class="fx-who" data-rv-kids aria-label="Who sees what">
+      <li><span class="fx-see" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span><b>Your fund</b><p>A count, from five teams up.</p></li>
+      <li><span class="fx-see" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span><b>Your co-founder</b><p>Only what you both share.</p></li>
+      <li><span class="fx-see" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>Your coach</b><p>Only with your yes.</p></li>
+      <li><span class="fx-see" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><b>You</b><p>Everything. Delete any time.</p></li>
     </ul>
-    <div class="fx-ai" data-rv><p class="hx-body">Cadence Intelligence asks and listens. It never scores you or labels you. Every judgement comes from a person.</p><p><a class="lk" href="trust.html">How we handle data</a></p></div>
+    <div class="fx-ai" data-rv><p>Cadence Intelligence never scores or labels you.</p><p><a class="lk" href="trust.html">How we handle data</a></p></div>
   </div>
 </section>
 
