@@ -602,6 +602,15 @@
 
 .mh1.mz-hero::after{display:none}
 .me-flow.mh1-next{padding-top:clamp(28px,4vw,56px)}
+/* closing: one compact banner with two buttons */
+.mzc-band{padding-block:0 clamp(40px,5vw,72px)}
+.mzc{background:var(--d3);border-radius:24px;padding:clamp(22px,2.6vw,36px) clamp(22px,3vw,44px);display:grid;gap:20px;align-items:center;--ink:var(--on-deep)}
+.mzc h2{font:400 clamp(28px,3vw,44px)/1.05 var(--display);letter-spacing:-.012em;color:#fff;text-wrap:balance}
+.mzc-btns{display:flex;flex-wrap:wrap;gap:12px}
+.mzc .btn-line{border-color:#fff;color:#fff}
+.mzc .btn-line:hover{background:#fff;color:var(--d3)}
+.mzc-band .mz-lake{margin-top:18px;font-size:16px}
+@media (min-width:1001px){.mzc{grid-template-columns:minmax(0,1fr) auto;gap:40px}}
 </style>
 </head>
 <body>
@@ -816,37 +825,13 @@
   </div>
 </section>
 
-<section class="band tint sec" id="rules">
+<section class="band mz-end mzc-band" id="start">
   <div class="wrap">
-    <h2 class="h2 mz-h2" data-rv>Four rules hold it together.</h2>
-    <ol class="mz-rules" data-rv-kids>
-      <li><h3>Private by default.</h3><p>Funds see counts across five teams or more. Never a team, a founder or a word.</p></li>
-      <li><h3>AI asks, people judge.</h3><p>Cadence Intelligence asks and listens. Every judgement comes from a person, with the founder’s yes.</p></li>
-      <li><h3>One problem at a time.</h3><p>One goal, one number, a start and an end. Then it is done.</p></li>
-      <li><h3>Measured at the start and the end.</h3><p>We promise the work, not the outcome.</p></li>
-    </ol>
-    <p style="margin-top:clamp(20px,3vw,36px)" data-rv><a class="lk" href="trust.html">How we handle data</a></p>
-  </div>
-</section>
-
-<section class="band raised sec" id="why">
-  <div class="wrap">
-    <h2 class="h2 mz-h2" data-rv>Nothing here is new. It is just rarely done.</h2>
-    <ul class="mz-why" data-rv-kids>
-      <li class="stat rule"><p class="n"><span data-count="8.1" data-dec="1">8.1</span><u>%</u></p><p>Owners who met in small peer groups every month for a year grew revenue 8.1% more.</p><p class="m">Cai &amp; Szeidl, Quarterly Journal of Economics, 2,820 firms, 2018</p></li>
-      <li class="stat rule"><p class="n"><span data-count="28">28</span><u>%</u></p><p>Startups advised by peers with a structured way of managing people grew 28% larger.</p><p class="m">Chatterji, Delecourt, Hasan &amp; Koning, Strategic Management Journal, 100 startups, 2019</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="band sec mz-end" id="start">
-  <div class="wrap">
-    <h2 class="h2 mz-h2" style="font-size:clamp(40px,7vw,116px);max-width:11em" data-rv>Start with step one. Fifteen minutes.</h2>
-    <div class="mz-doors" data-rv-kids>
-      <div class="mz-door"><p class="mz-lab" style="--accent:var(--clay)">For founders</p><h3>Start with your own Check.</h3><p class="mz-body">Fifteen minutes, private, free.</p><a class="btn btn-clay" href="https://app.founderscadence.com/start" target="_blank" rel="noopener">Start your free Check <i>→</i></a></div>
-      <div class="mz-door fu"><p class="mz-lab">For funds</p><h3>See the pattern, never the person.</h3><a class="btn btn-clay" href="pulse.html">Start a free Portfolio Pulse <i>→</i></a></div>
+    <div class="mzc" data-rv>
+      <h2>Start with step one. Fifteen minutes.</h2>
+      <div class="mzc-btns"><a class="btn btn-clay" href="https://app.founderscadence.com/start" target="_blank" rel="noopener">Start your free Check <i>→</i></a><a class="btn btn-line" href="pulse.html">Start a free Portfolio Pulse</a></div>
     </div>
-    <p class="mz-lake" data-rv>Once a year, a few pairs go deeper at the lake. <a class="lk" href="weekend.html">See the weekend</a></p>
+    <p class="mz-lake">Once a year, a few pairs go deeper at the lake. <a class="lk" href="weekend.html">See the weekend</a></p>
   </div>
 </section>
 <span class="wline" aria-hidden="true"><svg viewBox="0 0 1680 14" preserveAspectRatio="none" class="a-wave"><path d="M0 7 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
