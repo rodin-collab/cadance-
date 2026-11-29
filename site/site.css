@@ -1300,3 +1300,7 @@ body::after{content:"";position:fixed;inset:0;z-index:200;background:var(--d3,#1
 .ph2-sub{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:clamp(28px,4vw,72px)}
 .ph2-sub .ld{max-width:33em}.ph2-sub .row{flex-wrap:nowrap;flex:none}
 }
+
+/* next: who is behind it, two quotes of equal weight */
+@media (min-width:1001px){.hx-people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hx-person blockquote{font-size:clamp(24px,2.4vw,36px)}
