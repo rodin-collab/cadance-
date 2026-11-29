@@ -1186,3 +1186,27 @@ body::after{content:"";position:fixed;inset:0;z-index:200;background:var(--d3,#1
 .prom2 p{margin-top:8px;font-size:16px;line-height:1.5;color:var(--on-deep-2);max-width:30em}
 @media (min-width:761px){.prom2{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
 @media (min-width:1101px){.prom2{grid-template-columns:repeat(3,minmax(0,1fr))}.prom2 li{grid-template-columns:minmax(0,1fr);gap:22px;min-height:230px;align-content:space-between}}
+
+/* next: Pulse dashboard, the Cadence impact tile: one number a fund can quote */
+.tile.impact{border-color:var(--signal);background:linear-gradient(120deg,rgba(95,224,185,.14),rgba(95,224,185,.03) 55%),var(--panel-2);gap:18px}
+.impact-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.impact-h b{display:flex;align-items:center;gap:10px;font:400 26px/1 var(--display);color:#fff}
+.impact-h svg{width:26px;height:26px}
+.impact-b{display:grid;gap:22px;align-items:center}
+.impact-ring{position:relative;width:132px;height:132px;flex:none}
+.impact-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.impact-ring circle{fill:none;stroke:var(--panel-line);stroke-width:11}
+.impact-ring .v{stroke:var(--signal);stroke-linecap:butt;transition:stroke-dasharray 1.4s var(--ease) .3s}
+.mo .pre .impact-ring .v{stroke-dasharray:0 6}
+.impact-ring p{position:absolute;inset:0;display:grid;place-content:center;justify-items:center}
+.impact-ring p b{font:400 54px/.9 var(--display);color:#fff}
+.impact-ring p span{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--panel-mute)}
+.impact-t{font:400 clamp(26px,2.8vw,40px)/1.08 var(--display);color:#fff;letter-spacing:-.01em;max-width:11em;text-wrap:balance}
+.impact-t em{font-style:normal;color:var(--signal)}
+.impact-f{display:grid;gap:8px}
+.impact-f li{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:10px;position:relative;padding:9px 12px;border-radius:10px;font-size:14px;color:var(--panel-text);isolation:isolate}
+.impact-f li::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:10px;background:rgba(255,255,255,.07);z-index:-1}
+.impact-f li.on::before{background:rgba(95,224,185,.28)}
+.impact-f b{font:400 26px/1 var(--display);color:var(--signal)}
+@media (min-width:901px){.impact-b{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px)}}
+@media (max-width:700px){.dash-grid .t12.impact{display:flex}.impact-ring{width:112px;height:112px}}
