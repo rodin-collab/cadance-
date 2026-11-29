@@ -126,24 +126,16 @@
 /* your answers are yours: under the waterline */
 .fx-mine{background:linear-gradient(var(--d2),var(--d4))}
 .fx-mine-in{display:grid;gap:clamp(28px,4vw,48px)}
-.fx-mine-hd{display:grid;gap:14px;max-width:40em}
-.fx-mine-hd p{color:var(--on-deep-2)}
-.fx-lens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.fx-lens li{display:grid;grid-template-rows:auto 1fr;gap:12px}
-.fx-lens b{font:500 11.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sun)}
-.fx-scr{position:relative;min-height:150px;border-radius:16px;padding:18px;background:rgba(255,255,255,.07);border:1px solid var(--deep-line);display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden}
-.fx-scr q{quotes:none;font:400 clamp(18px,1.55vw,22px)/1.2 var(--display);color:var(--on-deep)}
-.fx-scr q.x{color:transparent;background:rgba(240,244,248,.16);border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;user-select:none}
-.fx-scr .lock{align-self:flex-start;display:inline-flex;gap:7px;align-items:center;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--panel-text,#e9eff5);background:rgba(14,26,40,.7);border:1px solid var(--deep-line);border-radius:999px;padding:6px 11px}
-.fx-scr .lock svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2}
-.fx-scr .n{font:400 clamp(44px,4.4vw,64px)/.9 var(--display);color:var(--signal)}
-.fx-scr .m{font:500 11px/1.45 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--on-deep-3)}
-.fx-lens li.you .fx-scr{background:rgba(255,255,255,.12);border-color:rgba(240,244,248,.4)}
-.fx-eg{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--on-deep-3)}
+.fx-who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+.fx-who li{display:grid;gap:12px;align-content:start;border-top:1px solid var(--deep-line);padding-top:18px}
+.fx-who b{font:500 11.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sun)}
+.fx-who p{font:400 clamp(21px,1.9vw,28px)/1.15 var(--display);color:var(--on-deep)}
+.fx-see{display:flex;gap:5px}
+.fx-see i{width:22px;height:6px;border-radius:3px;background:rgba(255,255,255,.14)}
+.fx-see i.on{background:var(--signal)}
 .fx-ai{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline}
 .fx-ai p:first-child{color:var(--on-deep-2)}
-@media (max-width:900px){.fx-scr{padding:16px}.fx-scr .lock{font-size:9.5px;letter-spacing:.04em;padding:6px 9px;white-space:nowrap}}
-@media (min-width:901px){.fx-lens{grid-template-columns:repeat(4,minmax(0,1fr))}.fx-scr{min-height:170px}}
+@media (min-width:901px){.fx-mine-in{grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:end}.fx-who{grid-template-columns:repeat(4,minmax(0,1fr))}.fx-ai{grid-column:1/-1}}
 
 /* free, why, closing */
 .fx-free p{font:400 clamp(28px,4vw,60px)/1.06 var(--display);letter-spacing:-.016em;color:var(--ink);max-width:21em;text-wrap:balance}
@@ -154,7 +146,6 @@
 @media (min-width:901px){.fx-why{grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4vw,64px)}}
 .btn-ink{background:var(--ink);color:var(--paper)}
 .btn-ink:hover{background:#000}
-.fx-end .row .btn{min-width:230px}
 
 /* Cadence Intelligence: one small dark banner */
 .fzb-band{padding-block:0 clamp(56px,7vw,104px)}
@@ -476,17 +467,14 @@
 
 <section class="band deep sec fx-mine water" id="yours">
   <div class="wrap fx-mine-in">
-    <div class="fx-mine-hd">
-      <h2 class="h2 hx-h2" data-rv>Your answers are yours.</h2>
-      <p data-rv>One answer, as each person sees it. <span class="fx-eg">Example</span></p>
-    </div>
-    <ul class="fx-lens" data-rv-kids aria-label="One example answer, as each person sees it">
-      <li class="you"><b>You</b><div class="fx-scr"><q>We disagree on who leads sales.</q><q>And I’m running on empty.</q></div></li>
-      <li><b>Your co-founder</b><div class="fx-scr"><q>We disagree on who leads sales.</q><q class="x" aria-label="hidden">And I’m running on empty.</q></div></li>
-      <li><b>Your coach</b><div class="fx-scr"><q class="x" aria-label="hidden">We disagree on who leads sales.</q><span class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Opens with your yes</span></div></li>
-      <li><b>Your fund</b><div class="fx-scr"><span class="n">6</span><span class="m">teams name “who leads what”.<br>Shown from five teams up.</span></div></li>
+    <h2 class="h2 hx-h2" data-rv>Your answers are yours.</h2>
+    <ul class="fx-who" data-rv-kids aria-label="Who sees what">
+      <li><span class="fx-see" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span><b>Your fund</b><p>A count, from five teams up.</p></li>
+      <li><span class="fx-see" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span><b>Your co-founder</b><p>Only what you both share.</p></li>
+      <li><span class="fx-see" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>Your coach</b><p>Only with your yes.</p></li>
+      <li><span class="fx-see" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><b>You</b><p>Everything. Delete any time.</p></li>
     </ul>
-    <div class="fx-ai" data-rv><p>Cadence Intelligence never scores or labels you. You can delete everything, any time.</p><p><a class="lk" href="trust.html">How we handle data</a></p></div>
+    <div class="fx-ai" data-rv><p>Cadence Intelligence never scores or labels you.</p><p><a class="lk" href="trust.html">How we handle data</a></p></div>
   </div>
 </section>
 
@@ -503,13 +491,6 @@
   </div>
 </section>
 
-<section class="band hx-end fx-end" id="go">
-  <div class="wrap">
-    <h2 class="hx-endh" data-rv>Fifteen minutes to see where you really stand.</h2>
-    <div class="row" data-rv><a class="btn btn-clay" href="https://app.founderscadence.com/start" target="_blank" rel="noopener">Start your free Check <i>→</i></a><a class="btn btn-ink" href="weekend.html">The weekend</a></div>
-    <p data-rv><a class="lk" href="index.html">Run a fund?</a></p>
-  </div>
-</section>
 <span class="wline" aria-hidden="true"><svg viewBox="0 0 1680 14" preserveAspectRatio="none" class="a-wave"><path d="M0 7 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
 </main><footer class="band deep close water"><div class="wrap"><div class="close-routes"><a href="https://app.founderscadence.com/start" target="_blank" rel="noopener"><span class="eb">Founders</span><b>Start your free Check <i>→</i></b></a><a href="pulse.html"><span class="eb">Funds</span><b>Start a free Portfolio Pulse <i>→</i></b></a></div><p class="statement" aria-label="The pattern, never the person."><span>The pattern,</span><span>never the person.</span></p><div class="foot"><div><a class="brand" href="index.html"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M28 66 A32 32 0 0 1 92 66 Z" fill="var(--sun)"/><line x1="16" y1="76" x2="104" y2="76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="30" y1="90" x2="90" y2="90" stroke="var(--on-deep-3)" stroke-width="6" stroke-linecap="round"/><line x1="46" y1="104" x2="74" y2="104" stroke="var(--on-deep-3)" stroke-width="6" stroke-linecap="round"/></svg>Cadence</a><small>The independent development arm for VC portfolios.</small></div><div><h4>For funds</h4><ul><li><a href="index.html">Home</a></li><li><a href="pulse.html">Free Portfolio Pulse</a></li></ul></div><div><h4>For founders</h4><ul><li><a href="founders.html">Founders</a></li><li><a href="weekend.html">The weekend</a></li></ul></div><div><h4>Both</h4><ul><li><a href="method.html">The method</a></li><li><a href="trust.html">Trust</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/aviso-legal.html">Aviso legal</a></li></ul></div></div></div></footer></div><script src="site.js"></script>
 <script>
