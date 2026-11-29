@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DRAFT hero · For founders · Cadence</title>
+<title>For founders · Cadence</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="description" content="Cadence is a private place for you and your co-founder. You say what is really going on. We bring someone who has solved it before. Your investor never reads a word.">
 <link rel="stylesheet" href="/fonts/fonts.css">
@@ -35,87 +35,26 @@
 .fx-lake{flex:1;height:auto;min-height:min(46vh,36vw);margin-top:clamp(-20px,-1.5vh,-6px)}
 }
 
-/* ===== DRAFT: hero animation (sunrise · rowing · sailing boats) ===== */
-/* 3 · sunrise: sun climbs from behind the hills, glow and sheen warm up, reflection draws line by line */
-.mo .fx-sunc{animation:fx-sunup 2.8s cubic-bezier(.22,.7,.18,1) both .1s}
-@keyframes fx-sunup{from{transform:translateY(300px)}}
-.mo .fx-glow{animation:fx-fade 2.6s ease-out both .5s}
-.mo .fx-sheen{animation:fx-fade 2.2s ease-out both 1.3s}
-@keyframes fx-fade{from{opacity:0}}
-.fx-ref line{transform-box:fill-box;transform-origin:center}
-.mo .fx-ref line{animation:fx-draw 1.1s cubic-bezier(.2,.7,.2,1) both}
-.mo .fx-ref line:nth-child(1){animation-delay:1.5s}
-.mo .fx-ref line:nth-child(2){animation-delay:1.75s}
-.mo .fx-ref line:nth-child(3){animation-delay:2s}
-@keyframes fx-draw{from{transform:scaleX(0)}}
-.fx-hero{position:relative}
-.fx-hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(70% 60% at 56% 62%,rgba(233,160,127,.20),rgba(233,160,127,0) 70%)}
-.mo .fx-hero::before{animation:fx-fade 3.2s ease-out both .4s}
-/* 1 · rowing: one stroke every 4.2 s, starting once the boat has arrived */
-.fx-oar{transform-box:view-box}
-.fx-oar.l{transform-origin:596px 178px}.fx-oar.r{transform-origin:694px 178px}
-.mo .fx-oar.l{animation:fx-row-l 4.2s ease-in-out infinite 2.8s}
-.mo .fx-oar.r{animation:fx-row-r 4.2s ease-in-out infinite 2.8s}
-@keyframes fx-row-l{0%,100%{transform:rotate(0)}38%{transform:rotate(-6deg)}54%{transform:rotate(30deg)}84%{transform:rotate(27deg)}}
-@keyframes fx-row-r{0%,100%{transform:rotate(0)}38%{transform:rotate(6deg)}54%{transform:rotate(-30deg)}84%{transform:rotate(-27deg)}}
-.fx-crew{transform-box:view-box;transform-origin:645px 186px}
-.mo .fx-crew{animation:fx-lean 4.2s ease-in-out infinite 2.8s}
-@keyframes fx-lean{0%,100%{transform:translateX(0)}38%{transform:translateX(-3px)}60%{transform:translateX(2px)}}
-.mo .fx-surge{animation:fx-surge 4.2s ease-in-out infinite 2.8s}
-@keyframes fx-surge{0%,100%{transform:translateX(0)}40%{transform:translateX(-9px)}75%{transform:translateX(-3px)}}
-.fx-rip ellipse{fill:none;stroke:var(--on-deep);stroke-width:1.6;opacity:0;transform-box:fill-box;transform-origin:center}
-.mo .fx-rip ellipse{animation:fx-rip 4.2s ease-out infinite 2.8s}
-.mo .fx-rip ellipse.b{animation-delay:3.05s}
-@keyframes fx-rip{0%{transform:scale(.25);opacity:.75}45%{transform:scale(1.7);opacity:0}100%{opacity:0}}
-.fx-wake line{stroke:var(--on-deep);stroke-width:2;stroke-linecap:round;opacity:0}
-.mo .fx-wake line{animation:fx-wake 4.2s ease-out infinite 3.1s}
-.mo .fx-wake line:nth-child(2){animation-delay:3.3s}
-@keyframes fx-wake{0%{opacity:0;transform:translateX(0)}15%{opacity:.35}70%{opacity:0;transform:translateX(70px)}100%{opacity:0}}
-/* 5 · the boats on the horizon sail slowly; one leaves, another arrives */
-.mo .fx-sail.a{animation:fx-sail-a 46s ease-in-out infinite alternate}
-.mo .fx-sail.b{animation:fx-sail-b 58s ease-in-out infinite alternate}
-.mo .fx-sail.c{animation:fx-sail-c 34s linear infinite}
-.mo .fx-sail.d{animation:fx-sail-d 34s linear infinite}
-@keyframes fx-sail-a{to{transform:translateX(140px)}}
-@keyframes fx-sail-b{to{transform:translateX(-120px)}}
-@keyframes fx-sail-c{0%{transform:translateX(0);opacity:1}45%{opacity:1}50%{transform:translateX(-90px);opacity:0}100%{transform:translateX(-90px);opacity:0}}
-@keyframes fx-sail-d{0%,50%{transform:translateX(90px);opacity:0}55%{opacity:1}100%{transform:translateX(0);opacity:1}}
-.fx-sail.d{opacity:0}
-@media (max-width:900px){.fx-lake{height:clamp(380px,104vw,460px)}
-.fx-sees b{font-size:26px;margin-bottom:8px}.fx-sees span{font-size:10.5px}.fx-sees{bottom:76px}
-.fx-view button{font-size:10.5px;padding:8px 11px}}
-
+/* the unsaid comes up: on arrival, three problems rise from the water, hold, and sink back */
+.fx-say{opacity:0}
+.fx-say rect{fill:rgba(255,255,255,.16);stroke:var(--on-deep);stroke-opacity:.6}
+.fx-say text{font:500 23px var(--sans);fill:var(--on-deep);letter-spacing:-.01em}
+.mo .fx-say{animation:fx-say 7.4s cubic-bezier(.2,.7,.2,1) both 1.6s}
+.mo .fx-say.s2{animation-delay:2.3s}.mo .fx-say.s3{animation-delay:3s}
+@keyframes fx-say{0%{opacity:0;transform:translateY(130px);filter:blur(6px)}
+  22%{opacity:1;transform:translateY(0);filter:blur(0)}
+  70%{opacity:1;transform:translateY(0);filter:blur(0)}
+  100%{opacity:0;transform:translateY(90px);filter:blur(6px)}}
+.fx-say.s1>g{transform:translate(170px,292px) rotate(-2deg)}
+.fx-say.s2>g{transform:translate(1110px,300px) rotate(2deg)}
+.fx-say.s3>g{transform:translate(330px,392px) rotate(1deg)}
+@media (max-width:900px){
+.fx-say text{font-size:30px}
+.fx-say.s1>g{transform:translate(440px,296px) rotate(-2deg)}
+.fx-say.s2>g{transform:translate(640px,384px) rotate(2deg)}
+.fx-say.s3>g{transform:translate(470px,472px) rotate(1deg)}}
+/* the boat never sits on the intro text on wide screens */
 @media (min-width:901px){.fx-lake{min-height:max(min(46vh,36vw),30vw);margin-top:0}}
-/* cards: unsaid sentences, blurred under the water; one at a time rises, sharpens, becomes a marble for the sun */
-.fx-card{transition:filter .9s ease,opacity .9s ease}
-.fx-card rect{fill:rgba(255,255,255,.12);stroke:var(--on-deep);stroke-opacity:.45}
-.fx-card text{font:500 23px var(--sans);fill:var(--on-deep);letter-spacing:-.01em}
-.fx-card{filter:blur(3.2px);opacity:.42}
-.fx-card.up{filter:blur(0);opacity:1}
-.fx-card.up rect{fill:rgba(255,255,255,.2);stroke-opacity:.8}
-.fx-marble{fill:var(--clay);stroke:var(--sun);stroke-width:3}
-.mo .fx-glow.pulse{animation:fx-pulse 1.1s ease-out}
-@keyframes fx-pulse{40%{opacity:1;transform:scale(1.12)}}
-.fx-glow{transform-box:fill-box;transform-origin:center}
-/* fund view */
-.fx-lake .fx-fog{position:absolute;left:0;right:0;bottom:0;pointer-events:none;opacity:0;transition:opacity .9s ease;
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(rgba(40,70,96,.25),rgba(14,26,40,.45))}
-.fx-lake.fund .fx-fog{opacity:1}
-.fx-lake.fund .fx-card{filter:blur(12px);opacity:.12}
-.fx-sees{position:absolute;left:50%;bottom:clamp(70px,16%,140px);transform:translate(-50%,8px);opacity:0;transition:opacity .6s ease .35s,transform .6s ease .35s;
-  text-align:center;color:var(--on-deep);pointer-events:none;width:max-content;max-width:calc(100% - 32px)}
-.fx-lake.fund .fx-sees{opacity:1;transform:translate(-50%,0)}
-.fx-sees b{display:block;font:400 clamp(30px,3.8vw,56px)/1 var(--display);letter-spacing:-.01em;margin-bottom:10px}
-.fx-sees span{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--signal)}
-.fx-view{position:absolute;z-index:3;bottom:18px;left:max(16px,calc((100% - var(--wrap,1200px))/2));display:inline-flex;padding:4px;gap:2px;border-radius:999px;
-  background:rgba(14,26,24,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18)}
-.fx-view button{font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);background:none;border:0;
-  padding:9px 14px;border-radius:999px;cursor:pointer;transition:background .3s,color .3s}
-.fx-view button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
-.fx-view button:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
-/* text never sits on the boat */
-@media (min-width:901px){.fx-hero-sub .ld{max-width:min(34em,46vw)}}
 @media (max-width:900px){.fx-hero-sub .btn-line{border:0;min-height:0;padding:0 0 3px;border-radius:0;background:linear-gradient(var(--clay),var(--clay)) 0 100%/100% 1.5px no-repeat;align-self:center}}
 
 /* the problem: what you carry, under the boat */
@@ -332,33 +271,28 @@
         <linearGradient id="fxMist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--paper)" stop-opacity="0"/><stop offset="1" stop-color="var(--paper)" stop-opacity=".4"/></linearGradient>
         <clipPath id="fxSky"><rect x="-1600" y="-800" width="4800" height="1050"/></clipPath>
       </defs>
-      <g class="fx-lay" data-px="-8"><g clip-path="url(#fxSky)"><g data-mv="0,150"><circle class="fx-glow" cx="900" cy="250" r="430" fill="url(#fxGlow)"/><circle class="fx-sunc" cx="900" cy="250" r="150" fill="var(--clay)"/></g></g></g>
+      <g class="fx-lay" data-px="-8"><g clip-path="url(#fxSky)"><g data-mv="0,150"><circle cx="900" cy="250" r="430" fill="url(#fxGlow)"/><circle class="fx-sunc" cx="900" cy="250" r="150" fill="var(--clay)"/></g></g></g>
       <g class="fx-lay" data-px="-16"><g class="hx-hills" data-mv="-50,0">
         <path d="M-1600 250 V220 C-1300 200 -1000 206 -800 218 C-560 190 -380 200 -200 222 C-40 188 160 178 330 214 C500 232 640 200 800 216 C980 182 1180 176 1380 210 C1600 194 1900 200 2400 222 C2700 206 2900 210 3200 224 V250 Z" fill="var(--water-soft)" opacity=".55"/>
         <path d="M-1600 250 V238 C-1200 226 -900 232 -620 240 C-380 220 -150 222 60 238 C300 226 520 230 760 240 C1000 222 1240 224 1500 238 C1800 228 2200 230 3200 240 V250 Z" fill="var(--water)" opacity=".3"/>
         <rect x="-1600" y="170" width="4800" height="80" fill="url(#fxMist)"/>
-        <g opacity=".75" fill="var(--ink)"><g class="fx-sail a"><g transform="translate(250 250) scale(.3)"><circle cx="-17" cy="-52" r="9"/><path d="M-33 -24 A16 16 0 0 1 -1 -24 Z"/><circle cx="17" cy="-52" r="9"/><path d="M1 -24 A16 16 0 0 1 33 -24 Z"/><path d="M-62 -24 H62 L46 -1 H-46 Z"/></g></g><g class="fx-sail b"><g transform="translate(1390 250) scale(.36)"><circle cx="-17" cy="-52" r="9"/><path d="M-33 -24 A16 16 0 0 1 -1 -24 Z"/><circle cx="17" cy="-52" r="9"/><path d="M1 -24 A16 16 0 0 1 33 -24 Z"/><path d="M-62 -24 H62 L46 -1 H-46 Z"/></g></g><g class="fx-sail c"><g transform="translate(1250 250) scale(.24)"><circle cx="-17" cy="-52" r="9"/><path d="M-33 -24 A16 16 0 0 1 -1 -24 Z"/><circle cx="17" cy="-52" r="9"/><path d="M1 -24 A16 16 0 0 1 33 -24 Z"/><path d="M-62 -24 H62 L46 -1 H-46 Z"/></g></g><g class="fx-sail d"><g transform="translate(470 250) scale(.26)"><circle cx="-17" cy="-52" r="9"/><path d="M-33 -24 A16 16 0 0 1 -1 -24 Z"/><circle cx="17" cy="-52" r="9"/><path d="M1 -24 A16 16 0 0 1 33 -24 Z"/><path d="M-62 -24 H62 L46 -1 H-46 Z"/></g></g></g>
+        <g opacity=".75" fill="var(--ink)"><g transform="translate(250 250) scale(.3)"><circle cx="-17" cy="-52" r="9"/><path d="M-33 -24 A16 16 0 0 1 -1 -24 Z"/><circle cx="17" cy="-52" r="9"/><path d="M1 -24 A16 16 0 0 1 33 -24 Z"/><path d="M-62 -24 H62 L46 -1 H-46 Z"/></g><g transform="translate(1390 250) scale(.36)"><circle cx="-17" cy="-52" r="9"/><path d="M-33 -24 A16 16 0 0 1 -1 -24 Z"/><circle cx="17" cy="-52" r="9"/><path d="M1 -24 A16 16 0 0 1 33 -24 Z"/><path d="M-62 -24 H62 L46 -1 H-46 Z"/></g><g transform="translate(1250 250) scale(.24)"><circle cx="-17" cy="-52" r="9"/><path d="M-33 -24 A16 16 0 0 1 -1 -24 Z"/><circle cx="17" cy="-52" r="9"/><path d="M1 -24 A16 16 0 0 1 33 -24 Z"/><path d="M-62 -24 H62 L46 -1 H-46 Z"/></g></g>
       </g></g>
       <rect x="-1600" y="250" width="4800" height="400" fill="url(#fxW)"/>
-      <ellipse class="fx-sheen" cx="900" cy="266" rx="560" ry="170" fill="url(#fxSheen)"/>
-      <g class="a-dr fx-ref" stroke="var(--sun)" stroke-width="8" stroke-linecap="round"><line x1="740" y1="286" x2="1060" y2="286"/><line x1="800" y1="322" x2="1000" y2="322" opacity=".7"/><line x1="850" y1="358" x2="950" y2="358" opacity=".45"/></g>
+      <ellipse cx="900" cy="266" rx="560" ry="170" fill="url(#fxSheen)"/>
+      <g class="a-dr" stroke="var(--sun)" stroke-width="8" stroke-linecap="round"><line x1="740" y1="286" x2="1060" y2="286"/><line x1="800" y1="322" x2="1000" y2="322" opacity=".7"/><line x1="850" y1="358" x2="950" y2="358" opacity=".45"/></g>
       <g class="a-dr2" stroke="var(--on-deep)" stroke-width="2" stroke-linecap="round" opacity=".13"><line x1="-300" y1="300" x2="260" y2="300"/><line x1="1240" y1="312" x2="1820" y2="312"/><line x1="80" y1="420" x2="640" y2="420"/><line x1="1080" y1="470" x2="1660" y2="470"/><line x1="-200" y1="540" x2="420" y2="540"/></g>
-      <g class="fx-lay" data-px="-44"><g class="fx-un" data-mv="0,-120"><g class="fx-card" data-i="0"><g transform="translate(250 410) rotate(-3)"><rect width="300" height="58" rx="14"/><text x="20" y="37">We disagree on the next hire.</text></g></g><g class="fx-card" data-i="1"><g transform="translate(1130 330) rotate(4)"><rect width="300" height="58" rx="14"/><text x="20" y="37">I’m running on empty.</text></g></g><g class="fx-card" data-i="2"><g transform="translate(470 470) rotate(2)"><rect width="300" height="58" rx="14"/><text x="20" y="37">Who decides, in the end?</text></g></g><g class="fx-card" data-i="3"><g transform="translate(1040 450) rotate(-2)"><rect width="300" height="58" rx="14"/><text x="20" y="37">The runway talk keeps moving to next week.</text></g></g><g class="fx-card" data-i="4"><g transform="translate(700 400) rotate(1)"><rect width="300" height="58" rx="14"/><text x="20" y="37">Are we building the same company?</text></g></g></g></g>
-      <g class="fx-lay" data-px="-30"><g class="fx-boat"><g class="fx-surge">
-        <g class="fx-wake"><line x1="980" y1="262" x2="1030" y2="262"/><line x1="990" y1="276" x2="1060" y2="276"/></g>
-        <g class="a-bob"><g transform="translate(-9 -69) scale(1.3)">
-        <g class="fx-rip"><ellipse cx="562" cy="245" rx="22" ry="5"/><ellipse class="b" cx="562" cy="245" rx="34" ry="7"/><ellipse cx="728" cy="245" rx="22" ry="5"/><ellipse class="b" cx="728" cy="245" rx="34" ry="7"/></g>
-        <g class="fx-crew"><circle cx="610" cy="142" r="14" fill="var(--ink)"/><path d="M585.5 186 A24.5 24.5 0 0 1 634.5 186 Z" fill="var(--ink)"/>
-        <circle cx="680" cy="142" r="14" fill="var(--water)"/><path d="M655.5 186 A24.5 24.5 0 0 1 704.5 186 Z" fill="var(--water)"/></g>
-        <g class="fx-oar l"><line x1="596" y1="178" x2="572" y2="230" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><line x1="572" y1="230" x2="554" y2="268" stroke="var(--on-deep-3)" stroke-width="5" stroke-linecap="round"/></g>
-        <g class="fx-oar r"><line x1="694" y1="178" x2="718" y2="230" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><line x1="718" y1="230" x2="736" y2="268" stroke="var(--on-deep-3)" stroke-width="5" stroke-linecap="round"/></g>
+      <g class="fx-lay" data-px="-44"><g class="fx-un" data-mv="0,-120"><g transform="translate(650 370) rotate(-4)" opacity="0.36"><rect width="230" height="84" rx="14" fill="rgba(255,255,255,.14)" stroke="var(--on-deep)" stroke-opacity=".5"/><rect x="18" y="18" width="194" height="9" rx="4.500" fill="var(--on-deep)" opacity=".7"/><rect x="18" y="37" width="155" height="9" rx="4.500" fill="var(--on-deep)" opacity=".7"/><rect x="18" y="56" width="106" height="9" rx="4.500" fill="var(--on-deep)" opacity=".7"/></g><g transform="translate(930 400) rotate(3)" opacity="0.30"><rect width="250" height="84" rx="14" fill="rgba(255,255,255,.14)" stroke="var(--on-deep)" stroke-opacity=".5"/><rect x="18" y="18" width="214" height="9" rx="4.500" fill="var(--on-deep)" opacity=".7"/><rect x="18" y="37" width="171" height="9" rx="4.500" fill="var(--on-deep)" opacity=".7"/><rect x="18" y="56" width="117" height="9" rx="4.500" fill="var(--on-deep)" opacity=".7"/></g><g transform="translate(770 462) rotate(-2)" opacity="0.22"><rect width="210" height="84" rx="14" fill="rgba(255,255,255,.14)" stroke="var(--on-deep)" stroke-opacity=".5"/><rect x="18" y="18" width="174" height="9" rx="4.500" fill="var(--on-deep)" opacity=".7"/><rect x="18" y="37" width="139" height="9" rx="4.500" fill="var(--on-deep)" opacity=".7"/><rect x="18" y="56" width="95" height="9" rx="4.500" fill="var(--on-deep)" opacity=".7"/></g><g transform="translate(1090 345) rotate(5)" opacity="0.26"><rect width="190" height="84" rx="14" fill="rgba(255,255,255,.14)" stroke="var(--on-deep)" stroke-opacity=".5"/><rect x="18" y="18" width="154" height="9" rx="4.500" fill="var(--on-deep)" opacity=".7"/><rect x="18" y="37" width="123" height="9" rx="4.500" fill="var(--on-deep)" opacity=".7"/><rect x="18" y="56" width="84" height="9" rx="4.500" fill="var(--on-deep)" opacity=".7"/></g><g transform="translate(520 440) rotate(2)" opacity="0.18"><rect width="180" height="84" rx="14" fill="rgba(255,255,255,.14)" stroke="var(--on-deep)" stroke-opacity=".5"/><rect x="18" y="18" width="144" height="9" rx="4.500" fill="var(--on-deep)" opacity=".7"/><rect x="18" y="37" width="115" height="9" rx="4.500" fill="var(--on-deep)" opacity=".7"/><rect x="18" y="56" width="79" height="9" rx="4.500" fill="var(--on-deep)" opacity=".7"/></g></g></g>
+      <g class="fx-says" aria-hidden="true"><g class="fx-say s1"><g><rect width="320" height="60" rx="15"/><text x="21" y="38">We disagree on the next hire.</text></g></g><g class="fx-say s2"><g><rect width="320" height="60" rx="15"/><text x="21" y="38">I’m running on empty.</text></g></g><g class="fx-say s3"><g><rect width="320" height="60" rx="15"/><text x="21" y="38">Who decides, in the end?</text></g></g></g>
+      <g class="fx-lay" data-px="-30"><g class="fx-boat"><g class="a-bob"><g transform="translate(-9 -69) scale(1.3)">
+        <circle cx="610" cy="142" r="14" fill="var(--ink)"/><path d="M585.5 186 A24.5 24.5 0 0 1 634.5 186 Z" fill="var(--ink)"/>
+        <circle cx="680" cy="142" r="14" fill="var(--water)"/><path d="M655.5 186 A24.5 24.5 0 0 1 704.5 186 Z" fill="var(--water)"/>
+        <line x1="596" y1="178" x2="572" y2="230" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><line x1="572" y1="230" x2="554" y2="268" stroke="var(--on-deep-3)" stroke-width="5" stroke-linecap="round"/>
+        <line x1="694" y1="178" x2="718" y2="230" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><line x1="718" y1="230" x2="736" y2="268" stroke="var(--on-deep-3)" stroke-width="5" stroke-linecap="round"/>
         <path d="M536 190 H754 L728 228 H562 Z" fill="var(--ink)"/>
-      </g></g></g></g></g>
+      </g></g></g></g>
       <line x1="-1600" y1="250" x2="3200" y2="250" stroke="var(--ink)" stroke-width="4"/>
-    <g class="fx-marbles"></g></svg>
-    <div class="fx-fog" aria-hidden="true"></div>
-    <p class="fx-sees" aria-live="polite"><b>Your fund sees a count. Never your words.</b><span>5 teams or more · counts only · never a word</span></p>
-    <div class="fx-view" role="group" aria-label="Whose view"><button type="button" aria-pressed="true" data-v="founder">Founder view</button><button type="button" aria-pressed="false" data-v="fund">Fund view</button></div>
+    </svg>
   </div>
 </section>
 
@@ -573,57 +507,7 @@
   </div>
 </section>
 <span class="wline" aria-hidden="true"><svg viewBox="0 0 1680 14" preserveAspectRatio="none" class="a-wave"><path d="M0 7 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
-</main><footer class="band deep close water"><div class="wrap"><div class="close-routes"><a href="https://app.founderscadence.com/start" target="_blank" rel="noopener"><span class="eb">Founders</span><b>Start your free Check <i>→</i></b></a><a href="pulse.html"><span class="eb">Funds</span><b>Start a free Portfolio Pulse <i>→</i></b></a></div><p class="statement" aria-label="The pattern, never the person."><span>The pattern,</span><span>never the person.</span></p><div class="foot"><div><a class="brand" href="index.html"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M28 66 A32 32 0 0 1 92 66 Z" fill="var(--sun)"/><line x1="16" y1="76" x2="104" y2="76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="30" y1="90" x2="90" y2="90" stroke="var(--on-deep-3)" stroke-width="6" stroke-linecap="round"/><line x1="46" y1="104" x2="74" y2="104" stroke="var(--on-deep-3)" stroke-width="6" stroke-linecap="round"/></svg>Cadence</a><small>The independent development arm for VC portfolios.</small></div><div><h4>For funds</h4><ul><li><a href="index.html">Home</a></li><li><a href="pulse.html">Free Portfolio Pulse</a></li></ul></div><div><h4>For founders</h4><ul><li><a href="founders.html">Founders</a></li><li><a href="weekend.html">The weekend</a></li></ul></div><div><h4>Both</h4><ul><li><a href="method.html">The method</a></li><li><a href="trust.html">Trust</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/aviso-legal.html">Aviso legal</a></li></ul></div></div></div></footer></div><script src="site.js"></script><script>
-/* DRAFT: the unsaid rises; the fund view fogs it over */
-(function(){
-var d=document,w=window,RM=!!(w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches);
-var lake=d.querySelector('.fx-lake'),svg=lake.querySelector('.fx-scene'),NS='http://www.w3.org/2000/svg';
-var cards=[].slice.call(lake.querySelectorAll('.fx-card'));
-var SM=w.matchMedia('(max-width:900px)').matches,TOP=SM?300:262;
-if(SM){svg.setAttribute('viewBox','440 60 720 540');svg.setAttribute('preserveAspectRatio','xMidYMax slice');
-  var mp=[[560,520,-2],[600,380,2],[520,450,1],[580,560,-1],[540,600,2]];
-  cards.forEach(function(c,i){c.firstChild.setAttribute('transform','translate('+mp[i][0]+' '+mp[i][1]+') rotate('+mp[i][2]+')')})}
-cards.forEach(function(c){var r=c.querySelector('rect'),t=c.querySelector('text');r.setAttribute('width',Math.ceil(t.getComputedTextLength()+40))});
-/* fog sits from the waterline down */
-var fog=lake.querySelector('.fx-fog'),view=lake.querySelector('.fx-view');
-function place(){var m=svg.getScreenCTM(),lt=lake.getBoundingClientRect().top;var y=m.f+250*m.d-lt;fog.style.top=y+'px';}
-place();w.addEventListener('resize',place);w.addEventListener('load',place);
-var fund=false;
-view.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;fund=b.getAttribute('data-v')==='fund';
-  lake.classList.toggle('fund',fund);[].forEach.call(view.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b)})});
-if(RM)return;
-var mg=lake.querySelector('.fx-marbles'),sun=lake.querySelector('.fx-sunc'),glow=lake.querySelector('.fx-glow'),k=0,busy=false;
-function toLocal(el,x,y){var p=svg.createSVGPoint();p.x=x;p.y=y;return p.matrixTransform(el.getScreenCTM().inverse())}
-function visible(c){var r=c.getBoundingClientRect(),L=lake.getBoundingClientRect();return r.left>L.left+8&&r.right<L.right-8}
-function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
-function tween(ms,f,done){var t0=performance.now();(function s(n){var t=Math.min(1,(n-t0)/ms);f(t);if(t<1)requestAnimationFrame(s);else if(done)done()})(t0)}
-function next(){
-  if(busy||fund||d.hidden){return}
-  var pool=cards.filter(visible);if(!pool.length)return;
-  var c=pool[k++%pool.length];busy=true;
-  var inner=c.firstChild,bb=c.getBBox();var lift=(TOP-bb.y);  /* card top just under the waterline */
-  c.classList.add('up');
-  tween(1700,function(t){c.setAttribute('transform','translate(0 '+(lift*ease(t)).toFixed(1)+')')},function(){
-    setTimeout(function(){
-      /* the card folds into a marble */
-      var r=c.getBoundingClientRect(),sx=r.left+r.width/2,sy=r.top+r.height/2;
-      tween(500,function(t){c.style.opacity=1-t;});
-      var s=sun.getBoundingClientRect(),tx=s.left+s.width/2,ty=s.top+s.height*.14;
-      var p0=toLocal(mg,sx,sy),p2=toLocal(mg,tx,ty),p1={x:(p0.x+p2.x)/2,y:Math.min(p0.y,p2.y)-160};
-      var m=d.createElementNS(NS,'circle');m.setAttribute('class','fx-marble');m.setAttribute('r',0);mg.appendChild(m);
-      tween(1500,function(t){var e=ease(t),u=1-e;var x=u*u*p0.x+2*u*e*p1.x+e*e*p2.x,y=u*u*p0.y+2*u*e*p1.y+e*e*p2.y;
-        m.setAttribute('cx',x.toFixed(1));m.setAttribute('cy',y.toFixed(1));m.setAttribute('r',(t<.15?t/.15*13:13*(1-Math.max(0,t-.85)/.15)).toFixed(1))},function(){
-        mg.removeChild(m);glow.classList.remove('pulse');void glow.getBBox();glow.classList.add('pulse');
-        /* the card returns to the deep, blurred again */
-        c.classList.remove('up');c.style.transition='none';c.setAttribute('transform','translate(0 60)');c.style.opacity='0';
-        requestAnimationFrame(function(){c.style.transition='';tween(1400,function(t){c.style.opacity='';c.setAttribute('transform','translate(0 '+(60*(1-ease(t))).toFixed(1)+')')},function(){busy=false})});
-      });
-    },2100);
-  });
-}
-setTimeout(function(){next();setInterval(next,6800)},3400);
-})();
-</script>
+</main><footer class="band deep close water"><div class="wrap"><div class="close-routes"><a href="https://app.founderscadence.com/start" target="_blank" rel="noopener"><span class="eb">Founders</span><b>Start your free Check <i>→</i></b></a><a href="pulse.html"><span class="eb">Funds</span><b>Start a free Portfolio Pulse <i>→</i></b></a></div><p class="statement" aria-label="The pattern, never the person."><span>The pattern,</span><span>never the person.</span></p><div class="foot"><div><a class="brand" href="index.html"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M28 66 A32 32 0 0 1 92 66 Z" fill="var(--sun)"/><line x1="16" y1="76" x2="104" y2="76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="30" y1="90" x2="90" y2="90" stroke="var(--on-deep-3)" stroke-width="6" stroke-linecap="round"/><line x1="46" y1="104" x2="74" y2="104" stroke="var(--on-deep-3)" stroke-width="6" stroke-linecap="round"/></svg>Cadence</a><small>The independent development arm for VC portfolios.</small></div><div><h4>For funds</h4><ul><li><a href="index.html">Home</a></li><li><a href="pulse.html">Free Portfolio Pulse</a></li></ul></div><div><h4>For founders</h4><ul><li><a href="founders.html">Founders</a></li><li><a href="weekend.html">The weekend</a></li></ul></div><div><h4>Both</h4><ul><li><a href="method.html">The method</a></li><li><a href="trust.html">Trust</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/aviso-legal.html">Aviso legal</a></li></ul></div></div></div></footer></div><script src="site.js"></script><script>/* size each card to its sentence */[].forEach.call(document.querySelectorAll('.fx-say'),function(c){var t=c.querySelector('text');try{c.querySelector('rect').setAttribute('width',Math.ceil(t.getComputedTextLength()+42))}catch(e){}});</script>
 <script>
 /* Founders page: the layers of the lake follow the pointer, and the weekend pictures follow the story. */
 (function(){
