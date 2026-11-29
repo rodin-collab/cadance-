@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DRAFT hero · For founders · Cadence</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="description" content="Cadence is a private place for you and your co-founder. You say what is really going on. We bring someone who has solved it before. Your investor never reads a word.">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Founders page. Same lake as the home page, seen from closer: one boat, two people.
+   fx- is this page's own; hx- pieces are shared with the home page (index.html). */
+.fx-hero{overflow:hidden;overflow:clip}
+.fx-hero-in{position:relative;z-index:2;display:grid;gap:18px;padding-block:26px 0}
+.fx-h1{font-size:clamp(40px,11.4vw,76px);line-height:.98;max-width:12em}
+.fx-h1 em{display:block}
+.fx-hero-sub{display:flex;flex-direction:column;gap:20px}
+.fx-hero-sub .ld{font-size:clamp(17px,1.5vw,21px)}
+.fx-lake{position:relative;height:clamp(270px,74vw,360px);margin-top:10px}
+.fx-scene{position:absolute;inset:0;width:100%;height:100%;max-width:none;overflow:visible}
+.mo .fx-sunc{animation:hx-rise 2.4s var(--ease) both .1s}
+.mo .fx-boat{animation:fx-glide 2.6s var(--ease) both .2s}
+@keyframes fx-glide{from{transform:translateX(420px);opacity:0}}
+.mo .fx-un{animation:fx-sink 2.4s var(--ease) both .9s}
+@keyframes fx-sink{from{opacity:0;transform:translateY(-50px)}}
+.fx-lay{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+@media (min-width:901px){
+.fx-hero{min-height:calc(100svh - var(--top));display:flex;flex-direction:column}
+.fx-hero-in{gap:clamp(14px,2.6vh,30px);padding-block:clamp(16px,3.6vh,48px) 0}
+.fx-h1{font-size:clamp(52px,min(6.6vw,11.2vh),126px);line-height:.93;letter-spacing:-.028em;max-width:none}
+.fx-hero-sub{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:clamp(28px,4vw,72px)}
+.fx-hero-sub .ld{max-width:34em}
+.fx-hero-sub .row{flex-wrap:nowrap;flex:none}
+.fx-lake{flex:1;height:auto;min-height:min(46vh,36vw);margin-top:clamp(-20px,-1.5vh,-6px)}
+}
+
+/* ===== DRAFT: hero animation (sunrise · rowing · sailing boats) ===== */
+/* 3 · sunrise: sun climbs from behind the hills, glow and sheen warm up, reflection draws line by line */
+.mo .fx-sunc{animation:fx-sunup 2.8s cubic-bezier(.22,.7,.18,1) both .1s}
+@keyframes fx-sunup{from{transform:translateY(300px)}}
+.mo .fx-glow{animation:fx-fade 2.6s ease-out both .5s}
+.mo .fx-sheen{animation:fx-fade 2.2s ease-out both 1.3s}
+@keyframes fx-fade{from{opacity:0}}
+.fx-ref line{transform-box:fill-box;transform-origin:center}
+.mo .fx-ref line{animation:fx-draw 1.1s cubic-bezier(.2,.7,.2,1) both}
+.mo .fx-ref line:nth-child(1){animation-delay:1.5s}
+.mo .fx-ref line:nth-child(2){animation-delay:1.75s}
+.mo .fx-ref line:nth-child(3){animation-delay:2s}
+@keyframes fx-draw{from{transform:scaleX(0)}}
+.fx-hero{position:relative}
+.fx-hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(70% 60% at 56% 62%,rgba(233,160,127,.20),rgba(233,160,127,0) 70%)}
+.mo .fx-hero::before{animation:fx-fade 3.2s ease-out both .4s}
+/* 1 · rowing: one stroke every 4.2 s, starting once the boat has arrived */
+.fx-oar{transform-box:view-box}
+.fx-oar.l{transform-origin:596px 178px}.fx-oar.r{transform-origin:694px 178px}
+.mo .fx-oar.l{animation:fx-row-l 4.2s ease-in-out infinite 2.8s}
+.mo .fx-oar.r{animation:fx-row-r 4.2s ease-in-out infinite 2.8s}
+@keyframes fx-row-l{0%,100%{transform:rotate(0)}38%{transform:rotate(-6deg)}54%{transform:rotate(30deg)}84%{transform:rotate(27deg)}}
+@keyframes fx-row-r{0%,100%{transform:rotate(0)}38%{transform:rotate(6deg)}54%{transform:rotate(-30deg)}84%{transform:rotate(-27deg)}}
+.fx-crew{transform-box:view-box;transform-origin:645px 186px}
+.mo .fx-crew{animation:fx-lean 4.2s ease-in-out infinite 2.8s}
+@keyframes fx-lean{0%,100%{transform:translateX(0)}38%{transform:translateX(-3px)}60%{transform:translateX(2px)}}
+.mo .fx-surge{animation:fx-surge 4.2s ease-in-out infinite 2.8s}
+@keyframes fx-surge{0%,100%{transform:translateX(0)}40%{transform:translateX(-9px)}75%{transform:translateX(-3px)}}
+.fx-rip ellipse{fill:none;stroke:var(--on-deep);stroke-width:1.6;opacity:0;transform-box:fill-box;transform-origin:center}
+.mo .fx-rip ellipse{animation:fx-rip 4.2s ease-out infinite 2.8s}
+.mo .fx-rip ellipse.b{animation-delay:3.05s}
+@keyframes fx-rip{0%{transform:scale(.25);opacity:.75}45%{transform:scale(1.7);opacity:0}100%{opacity:0}}
+.fx-wake line{stroke:var(--on-deep);stroke-width:2;stroke-linecap:round;opacity:0}
+.mo .fx-wake line{animation:fx-wake 4.2s ease-out infinite 3.1s}
+.mo .fx-wake line:nth-child(2){animation-delay:3.3s}
+@keyframes fx-wake{0%{opacity:0;transform:translateX(0)}15%{opacity:.35}70%{opacity:0;transform:translateX(70px)}100%{opacity:0}}
+/* 5 · the boats on the horizon sail slowly; one leaves, another arrives */
+.mo .fx-sail.a{animation:fx-sail-a 46s ease-in-out infinite alternate}
+.mo .fx-sail.b{animation:fx-sail-b 58s ease-in-out infinite alternate}
+.mo .fx-sail.c{animation:fx-sail-c 34s linear infinite}
+.mo .fx-sail.d{animation:fx-sail-d 34s linear infinite}
+@keyframes fx-sail-a{to{transform:translateX(140px)}}
+@keyframes fx-sail-b{to{transform:translateX(-120px)}}
+@keyframes fx-sail-c{0%{transform:translateX(0);opacity:1}45%{opacity:1}50%{transform:translateX(-90px);opacity:0}100%{transform:translateX(-90px);opacity:0}}
+@keyframes fx-sail-d{0%,50%{transform:translateX(90px);opacity:0}55%{opacity:1}100%{transform:translateX(0);opacity:1}}
+.fx-sail.d{opacity:0}
+@media (max-width:900px){.fx-lake{height:clamp(380px,104vw,460px)}
+.fx-sees b{font-size:26px;margin-bottom:8px}.fx-sees span{font-size:10.5px}.fx-sees{bottom:76px}
+.fx-view button{font-size:10.5px;padding:8px 11px}}
+
+@media (min-width:901px){.fx-lake{min-height:max(min(46vh,36vw),30vw);margin-top:0}}
+/* cards: unsaid sentences, blurred under the water; one at a time rises, sharpens, becomes a marble for the sun */
+.fx-card{transition:filter .9s ease,opacity .9s ease}
+.fx-card rect{fill:rgba(255,255,255,.12);stroke:var(--on-deep);stroke-opacity:.45}
+.fx-card text{font:500 23px var(--sans);fill:var(--on-deep);letter-spacing:-.01em}
+.fx-card{filter:blur(3.2px);opacity:.42}
+.fx-card.up{filter:blur(0);opacity:1}
+.fx-card.up rect{fill:rgba(255,255,255,.2);stroke-opacity:.8}
+.fx-marble{fill:var(--clay);stroke:var(--sun);stroke-width:3}
+.mo .fx-glow.pulse{animation:fx-pulse 1.1s ease-out}
+@keyframes fx-pulse{40%{opacity:1;transform:scale(1.12)}}
+.fx-glow{transform-box:fill-box;transform-origin:center}
+/* fund view */
+.fx-lake .fx-fog{position:absolute;left:0;right:0;bottom:0;pointer-events:none;opacity:0;transition:opacity .9s ease;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(rgba(40,70,96,.25),rgba(14,26,40,.45))}
+.fx-lake.fund .fx-fog{opacity:1}
+.fx-lake.fund .fx-card{filter:blur(12px);opacity:.12}
+.fx-sees{position:absolute;left:50%;bottom:clamp(70px,16%,140px);transform:translate(-50%,8px);opacity:0;transition:opacity .6s ease .35s,transform .6s ease .35s;
+  text-align:center;color:var(--on-deep);pointer-events:none;width:max-content;max-width:calc(100% - 32px)}
+.fx-lake.fund .fx-sees{opacity:1;transform:translate(-50%,0)}
+.fx-sees b{display:block;font:400 clamp(30px,3.8vw,56px)/1 var(--display);letter-spacing:-.01em;margin-bottom:10px}
+.fx-sees span{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--signal)}
+.fx-view{position:absolute;z-index:3;bottom:18px;left:max(16px,calc((100% - var(--wrap,1200px))/2));display:inline-flex;padding:4px;gap:2px;border-radius:999px;
+  background:rgba(14,26,24,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18)}
+.fx-view button{font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);background:none;border:0;
+  padding:9px 14px;border-radius:999px;cursor:pointer;transition:background .3s,color .3s}
+.fx-view button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+.fx-view button:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+/* text never sits on the boat */
+@media (min-width:901px){.fx-hero-sub .ld{max-width:min(34em,46vw)}}
+@media (max-width:900px){.fx-hero-sub .btn-line{border:0;min-height:0;padding:0 0 3px;border-radius:0;background:linear-gradient(var(--clay),var(--clay)) 0 100%/100% 1.5px no-repeat;align-self:center}}
+
+/* the problem: what you carry, under the boat */
+.fx-carry{display:grid;gap:14px}
+.fx-none{max-width:22em;margin-top:clamp(28px,3vw,44px)}
+.fx-lean{max-width:20em;border-top:1px solid var(--deep-line);padding-top:clamp(24px,3vw,40px)}
+@media (min-width:901px){
+.fx-carry{grid-template-columns:repeat(12,minmax(0,1fr));gap:0 20px;padding-bottom:30px}
+.fx-carry .hx-note:nth-child(1){grid-column:1/6;margin:0}.fx-carry .hx-note:nth-child(1)>div{transform:rotate(-1.6deg)}
+.fx-carry .hx-note:nth-child(2){grid-column:7/13;margin-top:70px}.fx-carry .hx-note:nth-child(2)>div{transform:rotate(1.4deg)}
+.fx-carry .hx-note:nth-child(3){grid-column:2/8;margin-top:26px}.fx-carry .hx-note:nth-child(3)>div{transform:rotate(1deg)}
+.fx-carry .hx-note:nth-child(4){grid-column:8/13;margin-top:84px}.fx-carry .hx-note:nth-child(4)>div{transform:rotate(-1.2deg)}
+}
+
+/* in between: your investor on the shore, the two of you on the water, Cadence on the line */
+.fx-between{padding-top:clamp(72px,9.5vw,148px);overflow:hidden;overflow:clip}
+.fx-between-in{display:grid;gap:24px}
+.fx-strip{display:block;width:100%;height:clamp(190px,26vw,360px);margin-top:clamp(28px,4vw,56px)}
+.fx-strip text{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;fill:var(--mute)}
+@media (max-width:900px){.fx-s-l{transform:translateX(335px)}.fx-s-r{transform:translateX(-300px)}.fx-strip text{font-size:19px}}
+@media (min-width:901px){.fx-between-in{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,104px);align-items:end}}
+
+/* three steps, each with its picture */
+.fx-steps>li{display:grid;gap:22px;padding-block:clamp(28px,4vw,60px);border-top:1.5px solid var(--ink)}
+.fx-steps .fx-st{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(16px,2.4vw,36px)}
+.fx-steps .h3{font-size:clamp(27px,3.2vw,48px);line-height:1.05;margin-bottom:14px}
+.fx-steps .lk{display:inline-block;margin-top:18px}
+.fx-mini{background:var(--raised);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2vw,28px);display:grid;gap:0;box-shadow:0 40px 70px -44px rgba(8,18,30,.45)}
+.fx-mini li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;align-items:baseline;padding-block:14px;border-top:1px solid var(--line)}
+.fx-mini li:first-child{border-top:0}
+.fx-mini b{font:400 clamp(26px,2.4vw,34px)/1 var(--display);color:var(--clay);letter-spacing:-.01em}
+.fx-mini span{font-size:15.5px;line-height:1.45;color:var(--ink)}
+.fx-steps .photo{aspect-ratio:16/10}
+@media (min-width:901px){.fx-steps>li{grid-template-columns:minmax(0,6.4fr) minmax(0,5.6fr);gap:clamp(32px,6vw,104px);align-items:center}}
+@media (max-width:700px){.fx-steps .fx-st{grid-template-columns:minmax(0,1fr);gap:10px}}
+
+/* the weekend: the showcase */
+.fx-wk{--ground:#efe6d6}
+.fx-wk-open{position:relative;min-height:min(92vh,900px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--d4)}
+.fx-wk-open .photo{position:absolute;inset:0;border-radius:0}
+.fx-wk-open .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,18,30,.92) 0%,rgba(8,18,30,.62) 46%,rgba(8,18,30,.08) 100%)}
+.fx-wk-open .wrap{position:relative;z-index:2;padding-block:clamp(120px,22vh,260px) clamp(32px,5vw,72px);display:grid;gap:20px}
+.fx-wk-lab{font:500 13px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#f7d2bf}
+.fx-wk-h{font:400 clamp(40px,7vw,116px)/.95 var(--display);letter-spacing:-.026em;color:#fff;text-wrap:balance;max-width:12em;text-shadow:0 2px 40px rgba(0,0,0,.35)}
+.fx-wk-story{display:grid;gap:8px;padding-block:clamp(48px,7vw,120px) clamp(28px,4vw,56px)}
+.fx-wk-text{display:grid;gap:clamp(28px,5vw,0px)}
+.fx-wk-text p{font-size:clamp(19px,1.75vw,26px);line-height:1.42;color:var(--ink);max-width:25em;text-wrap:pretty}
+.fx-wk-text figure{margin-top:18px}
+.fx-wk-text .photo{aspect-ratio:3/2}
+.fx-wk-stack{display:none}
+.fx-four{font:400 clamp(44px,9vw,152px)/.92 var(--display);letter-spacing:-.03em;color:var(--ink);padding-block:clamp(20px,3vw,48px) clamp(28px,4vw,56px)}
+.fx-four span{display:block}
+.fx-four span:nth-child(3){color:var(--clay);font-style:italic}
+.fx-wk-end{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;padding-bottom:clamp(64px,9vw,140px)}
+.btn-xl{min-height:68px;padding:0 38px;font-size:18px}
+@media (min-width:1001px){
+.fx-wk-story{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,104px);align-items:start}
+.fx-wk-text{gap:0}
+.fx-wk-text>div{min-height:46vh;display:flex;flex-direction:column;justify-content:center;transition:opacity .5s}
+.fx-wk[data-on] .fx-wk-text>div:not(.on){opacity:.28}
+.fx-wk-text figure{display:none}
+.fx-wk-stack{display:block;position:sticky;top:calc(var(--top) + 4vh);height:calc(100vh - var(--top) - 8vh);max-height:820px}
+.fx-wk-stack figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .8s var(--ease)}
+.fx-wk-stack figure.on{opacity:1}
+.fx-wk-stack .a{position:absolute;inset:0 12% 14% 0;border-radius:22px;overflow:hidden;box-shadow:0 50px 90px -50px rgba(8,18,30,.6);transform:translateY(40px) scale(.97);transition:transform 1.1s var(--ease)}
+.fx-wk-stack .b{position:absolute;right:0;bottom:0;width:46%;aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:6px solid var(--ground);box-shadow:0 40px 70px -40px rgba(8,18,30,.6);transform:translate(60px,60px);transition:transform 1.3s var(--ease) .08s}
+.fx-wk-stack figure.on .a,.fx-wk-stack figure.on .b{transform:none}
+.fx-wk-stack img{width:100%;height:100%;object-fit:cover}
+.fx-wk-stack figcaption{position:absolute;left:16px;top:16px;z-index:2;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--paper);color:var(--ink);padding:9px 12px;border-radius:999px}
+}
+
+/* what it takes */
+.fx-takes{display:grid}
+.fx-takes li{display:grid;gap:6px;padding-block:clamp(20px,2.6vw,36px);border-top:1.5px solid var(--ink)}
+.fx-takes span{font:600 17px/1.35 var(--sans);color:var(--ink)}
+.fx-takes b{font:400 clamp(30px,4.2vw,64px)/1 var(--display);color:var(--ink);letter-spacing:-.015em}
+.fx-takes b small{display:block;font-size:.5em;line-height:1.2;color:var(--body);letter-spacing:0;margin-top:8px}
+@media (min-width:901px){.fx-takes li{grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:baseline}}
+
+/* your answers are yours: under the waterline */
+.fx-mine{background:linear-gradient(var(--d2),var(--d4))}
+.fx-who{display:grid;gap:14px;margin-top:clamp(28px,4vw,56px)}
+.fx-who li{background:rgba(255,255,255,.06);border:1px solid var(--deep-line);border-radius:20px;padding:clamp(20px,2vw,28px);display:flex;flex-direction:column;gap:14px}
+.fx-who b{font:500 11.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sun)}
+.fx-who p{font:400 clamp(22px,1.9vw,28px)/1.18 var(--display);color:var(--on-deep)}
+.fx-ai{margin-top:clamp(28px,4vw,56px);display:grid;gap:18px;max-width:44em}
+@media (min-width:1001px){.fx-who{grid-template-columns:repeat(4,minmax(0,1fr))}.fx-who li{min-height:240px;justify-content:space-between}.fx-who li:nth-child(even){transform:translateY(28px)}}
+@media (min-width:641px) and (max-width:1000px){.fx-who{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* free, why, closing */
+.fx-free p{font:400 clamp(28px,4vw,60px)/1.06 var(--display);letter-spacing:-.016em;color:var(--ink);max-width:21em;text-wrap:balance}
+.fx-why{display:grid;gap:22px;align-items:start}
+.fx-why img{width:clamp(84px,10vw,148px);height:clamp(84px,10vw,148px);border-radius:50%;object-fit:cover}
+.fx-why blockquote{font:400 clamp(30px,4.6vw,72px)/1.04 var(--display);letter-spacing:-.02em;color:var(--ink);text-wrap:balance;max-width:17em}
+.fx-why p b{color:var(--ink);font-weight:600}
+@media (min-width:901px){.fx-why{grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4vw,64px)}}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:#000}
+.fx-end .row .btn{min-width:230px}
+
+/* Cadence Intelligence: one small dark banner */
+.fzb-band{padding-block:0 clamp(56px,7vw,104px)}
+.fzb{--signal:#5fe0b9;background:var(--panel);color:var(--on-deep-2);border-radius:24px;padding:clamp(20px,2.4vw,32px) clamp(20px,2.8vw,40px);display:grid;gap:22px;align-items:center}
+.fzb-lab{display:flex;align-items:center;gap:9px;font:500 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--signal);margin-bottom:12px}
+.fzb-lab svg{width:22px;height:22px}
+.fzb h2{font:400 clamp(26px,2.5vw,36px)/1.08 var(--display);letter-spacing:-.01em;color:#fff;max-width:13em;text-wrap:balance}
+.fzb-items{display:grid;gap:14px}
+.fzb-items li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 14px;align-items:center}
+.fzb-items li>:first-child{grid-row:1/3}
+.fzb-items b{font:600 15.5px/1.2 var(--sans);color:#fff;align-self:end}
+.fzb-items span{font-size:14px;line-height:1.3;align-self:start}
+.fzb-items em{font:400 44px/1 var(--display);font-style:normal;color:var(--signal);text-align:center}
+.fzb-wave{display:flex;align-items:center;gap:2.5px;height:30px}
+.fzb-wave i{flex:1;border-radius:9px;background:var(--signal);height:calc(var(--h)*1%)}
+.fzb-ticks{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.fzb-ticks i{height:6px;border-radius:9px;background:var(--panel-line)}.fzb-ticks i.d{background:var(--signal)}
+@media (min-width:641px){.fzb-items{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}}
+@media (min-width:1001px){.fzb{grid-template-columns:minmax(0,4.4fr) minmax(0,7.6fr);gap:clamp(28px,4vw,64px)}}
+/* one compact section: what you get, what it takes, free to start */
+.fxg-3{display:grid;gap:0;margin-top:clamp(24px,3.4vw,48px)}
+.fxg-3 li{border-top:1.5px solid var(--ink);padding-block:18px 22px;display:grid;gap:8px;align-content:start}
+.fxg-3 .h3{font-size:clamp(26px,2.6vw,38px);line-height:1.02}
+.fxg-3 p{font-size:16px;line-height:1.5;max-width:24em}
+.fxg-row{display:grid;gap:14px;margin-top:clamp(18px,2.4vw,32px)}
+.fxg-row>div{background:var(--raised);border:1px solid var(--line);border-radius:18px;padding:18px 22px;display:grid;gap:8px}
+.fxg-row span{font:500 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--clay)}
+.fxg-row p{font-size:16.5px;line-height:1.45;color:var(--ink)}
+@media (min-width:901px){.fxg-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,48px)}.fxg-row{grid-template-columns:repeat(2,minmax(0,1fr))}.fx-two{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.fxg+.fzb-band{padding-top:0}
+/* press an item and its app screen opens inside the banner */
+.fzb-items li{display:block}
+.fzb-items button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr) 22px;gap:2px 14px;align-items:center;padding:12px 14px;border-radius:16px;border:1px solid var(--panel-line);transition:border-color .25s,background .25s}
+.fzb-items button>:first-child{grid-row:1/3}
+.fzb-items button .fzb-plus{grid-row:1/3;grid-column:3;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--signal);position:relative;box-sizing:border-box;transition:transform .35s var(--ease),background .25s}
+.fzb-plus::before,.fzb-plus::after{content:"";position:absolute;left:4px;right:4px;top:8.5px;height:1.5px;background:var(--signal)}
+.fzb-plus::after{transform:rotate(90deg)}
+.fzb-items button:hover{border-color:var(--signal)}
+.fzb-items button:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.fzb-items button[aria-expanded="true"]{border-color:var(--signal);background:rgba(95,224,185,.1)}
+.fzb-items button[aria-expanded="true"] .fzb-plus{transform:rotate(45deg);background:rgba(95,224,185,.2)}
+.fzb-panel{grid-column:1/-1;border-top:1px solid var(--panel-line);padding-top:18px;position:relative}
+.mo .fzb-panel{animation:fzb-open .55s var(--ease)}
+@keyframes fzb-open{from{opacity:0;transform:translateY(-10px)}}
+.fzb-eg{position:absolute;right:0;top:18px;font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--panel-line);border-radius:999px;padding:6px 9px;color:var(--on-deep-2)}
+.fzb-panel .fz-scr{padding:0;border:0;max-width:900px;margin-inline:auto}
+.mo .fzb-panel .fz-chips li.on{animation:fz-pick .5s var(--ease) both;animation-delay:calc(var(--k)*.4s + .35s)}
+@media (max-width:640px){.fzb-eg{position:static;display:inline-block;margin-bottom:12px}}
+.fz-scrs{display:grid}
+.fz-scr{padding:clamp(18px,2.2vw,30px);display:grid;gap:16px;align-content:start;min-width:0}
+.fz-scr+.fz-scr{border-top:1px solid var(--panel-line)}
+.fz-scr header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.fz-scr header b{font:400 26px/1 var(--display);color:#fff}
+.fz-scr header span,.fz-card>span{font:500 10.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--panel-mute)}
+.fz-q{justify-self:start;max-width:26em;padding:12px 16px;border-radius:4px 16px 16px 16px;background:var(--panel-2);border:1px solid var(--panel-line);font:400 clamp(19px,1.6vw,23px)/1.2 var(--display);color:#fff}
+.fz-chips{display:flex;flex-wrap:wrap;gap:8px}
+.fz-chips li{font-size:14.5px;padding:9px 14px;border-radius:999px;border:1px solid var(--panel-line);color:var(--on-deep-2)}
+.fz-chips li.on{border-color:var(--signal);color:#06231a;background:var(--signal);box-shadow:0 0 18px rgba(95,224,185,.45)}
+@keyframes fz-pick{from{background:transparent;color:var(--on-deep-2);border-color:var(--panel-line);box-shadow:none;transform:scale(.94)}}
+.fz-ans{justify-self:end;width:min(100%,360px);display:grid;gap:12px;padding:14px 16px;border-radius:16px 4px 16px 16px;background:rgba(95,224,185,.1);border:1px solid rgba(95,224,185,.4)}
+.fz-wave{display:flex;align-items:center;gap:4px;height:36px}
+.fz-wave i{flex:1;border-radius:9px;background:var(--signal);height:calc(var(--h)*1%)}
+.mo .fz-wave i{animation:fz-wv 1.1s ease-in-out infinite;animation-delay:calc(var(--d)*-.09s)}
+@keyframes fz-wv{50%{transform:scaleY(.35)}}
+.fz-red{display:grid;gap:7px}.fz-red i{display:block;height:8px;border-radius:9px;background:rgba(240,244,248,.25);width:var(--w)}
+.fz-scr footer{display:flex;align-items:center;gap:8px;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--signal)}
+.fz-scr footer svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.fz-grid{display:grid;gap:12px}
+.fz-card{background:var(--panel-2);border:1px solid var(--panel-line);border-radius:16px;padding:16px 18px;display:grid;gap:10px;align-content:start;min-width:0}
+.fz-card p{font-size:15.5px;line-height:1.4;color:var(--on-deep)}
+.fz-card.fzc-line p,.fz-card.fzc-deep p{font:400 clamp(22px,2vw,28px)/1.12 var(--display);color:#fff}
+.fz-card.fzc-cnt b{font:400 clamp(64px,6vw,92px)/.85 var(--display);letter-spacing:-.03em;color:var(--signal)}
+.fz-card.fzc-deep{border-color:rgba(95,224,185,.5);background:rgba(95,224,185,.08)}
+.fz-card .r{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.045);font-size:14.5px;color:var(--on-deep)}
+.fz-card .r u{text-decoration:none}
+.fz-card .r em{font:500 10.5px/1 var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--signal);white-space:nowrap}
+.fz-card .r.hot{background:rgba(233,160,127,.14);box-shadow:inset 0 0 0 1px var(--sun)}.fz-card .r.hot em{color:var(--sun)}
+.fz-ticks{display:flex;gap:6px}.fz-ticks i{flex:1;height:6px;border-radius:9px;background:var(--panel-line)}.fz-ticks i.d{background:var(--signal)}
+.fz-spark{width:100%;max-width:240px;overflow:visible}
+.fz-spark path{fill:none;stroke:var(--signal);stroke-width:3;stroke-linecap:round}
+.fz-spark .proj{stroke-dasharray:3 7;opacity:.6}
+.fz-spark circle{fill:#0b1522;stroke:var(--signal);stroke-width:3}.fz-spark .now{fill:var(--signal)}
+@media (min-width:641px){.fz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fz-card.fzc-two,.fz-card.fzc-deep{grid-row:span 2}}
+</style>
+<link rel="canonical" href="https://founderscadence.com/founders">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cadence">
+<meta property="og:url" content="https://founderscadence.com/founders">
+<meta property="og:title" content="For founders · Cadence">
+<meta property="og:description" content="Cadence is a private place for you and your co-founder. You say what is really going on. We bring someone who has solved it before. Your investor never reads a word.">
+<meta property="og:image" content="https://founderscadence.com/img/share/founders.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="For founders · Cadence">
+<meta name="twitter:description" content="Cadence is a private place for you and your co-founder. You say what is really going on. We bring someone who has solved it before. Your investor never reads a word.">
+<meta name="twitter:image" content="https://founderscadence.com/img/share/founders.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://founderscadence.com/#organization", "name": "Cadence", "alternateName": "Founders Cadence", "url": "https://founderscadence.com/", "logo": "https://founderscadence.com/img/signature/cadence-mark.png", "description": "Cadence is an independent, neutral place between venture funds and their founding teams. Founders tell Cadence what is really going on, in private, and work on one problem at a time with a founder coach or an expert who has solved it before. Funds see counts across five teams or more, never a team.", "founder": {"@type": "Person", "name": "Rodin Affourtit"}, "location": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES"}}, "sameAs": ["https://www.linkedin.com/company/founderscadance"], "knowsAbout": ["co-founder relationships", "founder coaching", "VC portfolio support", "founding team alignment"]}</script>
+</head>
+<body>
+<script>try{if(sessionStorage.getItem('tide'))document.documentElement.classList.add('arrive')}catch(e){}</script><div class="page" data-page="founders"><header class="top"><a class="skip" href="#main">Skip to content</a><div class="wrap top-in"><a class="brand" href="index.html" aria-label="Cadence, home"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M28 66 A32 32 0 0 1 92 66 Z" fill="var(--clay)"/><line x1="16" y1="76" x2="104" y2="76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="30" y1="90" x2="90" y2="90" stroke="var(--water)" stroke-width="6" stroke-linecap="round"/><line x1="46" y1="104" x2="74" y2="104" stroke="var(--water)" stroke-width="6" stroke-linecap="round"/></svg>Cadence</a><nav class="nav" aria-label="Site"><a href="index.html">For funds</a><a href="founders.html" aria-current="page">For founders</a><a href="method.html">The method</a><a href="weekend.html">The weekend</a><a href="trust.html">Trust</a><a href="about.html">About</a></nav><a class="btn btn-clay btn-sm" href="https://app.founderscadence.com/start" target="_blank" rel="noopener">Start your free Check</a><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div><div class="top-prog" aria-hidden="true"><i></i><svg class="top-boat" viewBox="0 0 26 14"><path d="M1 5 H25 L21 13 H5 Z" fill="currentColor"/><circle cx="10" cy="3" r="2.4" fill="currentColor"/><circle cx="16" cy="3" r="2.4" fill="currentColor"/></svg></div></header><div class="sheet"><nav aria-label="Menu"><a href="index.html">For funds</a><a href="founders.html" aria-current="page">For founders</a><a href="method.html">The method</a><a href="weekend.html">The weekend</a><a href="trust.html">Trust</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav><a class="btn btn-clay" href="https://app.founderscadence.com/start" target="_blank" rel="noopener">Start your free Check</a><p>The pattern, never the person.</p></div><main id="main"><section class="band fx-hero" id="top">
+  <div class="wrap fx-hero-in">
+    <h1 class="h1 fx-h1">The problems you don’t put in the board deck. <em>Say them here first.</em></h1>
+    <div class="fx-hero-sub">
+      <p class="ld">Cadence is a private place for you and your co-founder. You say what is really going on. We bring someone who has solved it before. Your investor never reads a word.</p>
+      <div class="row"><a class="btn btn-clay" href="https://app.founderscadence.com/start" target="_blank" rel="noopener">Start your free Check <i>→</i></a><a class="btn btn-line" href="#how">See how it works</a></div>
+    </div>
+  </div>
+  <div class="fx-lake">
+    <svg class="fx-scene" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Two founders in one rowing boat at sunrise. Under the water, below the boat, a few private notes that nobody else can read.">
+      <defs>
+        <linearGradient id="fxW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--d1)"/><stop offset=".5" stop-color="var(--d2)"/><stop offset="1" stop-color="var(--d3)"/></linearGradient>
+        <radialGradient id="fxGlow"><stop offset="0" stop-color="var(--sun)" stop-opacity=".6"/><stop offset=".45" stop-color="var(--sun)" stop-opacity=".18"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient>
+        <radialGradient id="fxSheen"><stop offset="0" stop-color="var(--sun)" stop-opacity=".4"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient>
+        <linearGradient id="fxMist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--paper)" stop-opacity="0"/><stop offset="1" stop-color="var(--paper)" stop-opacity=".4"/></linearGradient>
+        <clipPath id="fxSky"><rect x="-1600" y="-800" width="4800" height="1050"/></clipPath>
+      </defs>
+      <g class="fx-lay" data-px="-8"><g clip-path="url(#fxSky)"><g data-mv="0,150"><circle class="fx-glow" cx="900" cy="250" r="430" fill="url(#fxGlow)"/><circle class="fx-sunc" cx="900" cy="250" r="150" fill="var(--clay)"/></g></g></g>
+      <g class="fx-lay" data-px="-16"><g class="hx-hills" data-mv="-50,0">
+        <path d="M-1600 250 V220 C-1300 200 -1000 206 -800 218 C-560 190 -380 200 -200 222 C-40 188 160 178 330 214 C500 232 640 200 800 216 C980 182 1180 176 1380 210 C1600 194 1900 200 2400 222 C2700 206 2900 210 3200 224 V250 Z" fill="var(--water-soft)" opacity=".55"/>
+        <path d="M-1600 250 V238 C-1200 226 -900 232 -620 240 C-380 220 -150 222 60 238 C300 226 520 230 760 240 C1000 222 1240 224 1500 238 C1800 228 2200 230 3200 240 V250 Z" fill="var(--water)" opacity=".3"/>
+        <rect x="-1600" y="170" width="4800" height="80" fill="url(#fxMist)"/>
+        <g opacity=".75" fill="var(--ink)"><g class="fx-sail a"><g transform="translate(250 250) scale(.3)"><circle cx="-17" cy="-52" r="9"/><path d="M-33 -24 A16 16 0 0 1 -1 -24 Z"/><circle cx="17" cy="-52" r="9"/><path d="M1 -24 A16 16 0 0 1 33 -24 Z"/><path d="M-62 -24 H62 L46 -1 H-46 Z"/></g></g><g class="fx-sail b"><g transform="translate(1390 250) scale(.36)"><circle cx="-17" cy="-52" r="9"/><path d="M-33 -24 A16 16 0 0 1 -1 -24 Z"/><circle cx="17" cy="-52" r="9"/><path d="M1 -24 A16 16 0 0 1 33 -24 Z"/><path d="M-62 -24 H62 L46 -1 H-46 Z"/></g></g><g class="fx-sail c"><g transform="translate(1250 250) scale(.24)"><circle cx="-17" cy="-52" r="9"/><path d="M-33 -24 A16 16 0 0 1 -1 -24 Z"/><circle cx="17" cy="-52" r="9"/><path d="M1 -24 A16 16 0 0 1 33 -24 Z"/><path d="M-62 -24 H62 L46 -1 H-46 Z"/></g></g><g class="fx-sail d"><g transform="translate(470 250) scale(.26)"><circle cx="-17" cy="-52" r="9"/><path d="M-33 -24 A16 16 0 0 1 -1 -24 Z"/><circle cx="17" cy="-52" r="9"/><path d="M1 -24 A16 16 0 0 1 33 -24 Z"/><path d="M-62 -24 H62 L46 -1 H-46 Z"/></g></g></g>
+      </g></g>
+      <rect x="-1600" y="250" width="4800" height="400" fill="url(#fxW)"/>
+      <ellipse class="fx-sheen" cx="900" cy="266" rx="560" ry="170" fill="url(#fxSheen)"/>
+      <g class="a-dr fx-ref" stroke="var(--sun)" stroke-width="8" stroke-linecap="round"><line x1="740" y1="286" x2="1060" y2="286"/><line x1="800" y1="322" x2="1000" y2="322" opacity=".7"/><line x1="850" y1="358" x2="950" y2="358" opacity=".45"/></g>
+      <g class="a-dr2" stroke="var(--on-deep)" stroke-width="2" stroke-linecap="round" opacity=".13"><line x1="-300" y1="300" x2="260" y2="300"/><line x1="1240" y1="312" x2="1820" y2="312"/><line x1="80" y1="420" x2="640" y2="420"/><line x1="1080" y1="470" x2="1660" y2="470"/><line x1="-200" y1="540" x2="420" y2="540"/></g>
+      <g class="fx-lay" data-px="-44"><g class="fx-un" data-mv="0,-120"><g class="fx-card" data-i="0"><g transform="translate(250 410) rotate(-3)"><rect width="300" height="58" rx="14"/><text x="20" y="37">We disagree on the next hire.</text></g></g><g class="fx-card" data-i="1"><g transform="translate(1130 330) rotate(4)"><rect width="300" height="58" rx="14"/><text x="20" y="37">I’m running on empty.</text></g></g><g class="fx-card" data-i="2"><g transform="translate(470 470) rotate(2)"><rect width="300" height="58" rx="14"/><text x="20" y="37">Who decides, in the end?</text></g></g><g class="fx-card" data-i="3"><g transform="translate(1040 450) rotate(-2)"><rect width="300" height="58" rx="14"/><text x="20" y="37">The runway talk keeps moving to next week.</text></g></g><g class="fx-card" data-i="4"><g transform="translate(700 400) rotate(1)"><rect width="300" height="58" rx="14"/><text x="20" y="37">Are we building the same company?</text></g></g></g></g>
+      <g class="fx-lay" data-px="-30"><g class="fx-boat"><g class="fx-surge">
+        <g class="fx-wake"><line x1="980" y1="262" x2="1030" y2="262"/><line x1="990" y1="276" x2="1060" y2="276"/></g>
+        <g class="a-bob"><g transform="translate(-9 -69) scale(1.3)">
+        <g class="fx-rip"><ellipse cx="562" cy="245" rx="22" ry="5"/><ellipse class="b" cx="562" cy="245" rx="34" ry="7"/><ellipse cx="728" cy="245" rx="22" ry="5"/><ellipse class="b" cx="728" cy="245" rx="34" ry="7"/></g>
+        <g class="fx-crew"><circle cx="610" cy="142" r="14" fill="var(--ink)"/><path d="M585.5 186 A24.5 24.5 0 0 1 634.5 186 Z" fill="var(--ink)"/>
+        <circle cx="680" cy="142" r="14" fill="var(--water)"/><path d="M655.5 186 A24.5 24.5 0 0 1 704.5 186 Z" fill="var(--water)"/></g>
+        <g class="fx-oar l"><line x1="596" y1="178" x2="572" y2="230" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><line x1="572" y1="230" x2="554" y2="268" stroke="var(--on-deep-3)" stroke-width="5" stroke-linecap="round"/></g>
+        <g class="fx-oar r"><line x1="694" y1="178" x2="718" y2="230" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><line x1="718" y1="230" x2="736" y2="268" stroke="var(--on-deep-3)" stroke-width="5" stroke-linecap="round"/></g>
+        <path d="M536 190 H754 L728 228 H562 Z" fill="var(--ink)"/>
+      </g></g></g></g></g>
+      <line x1="-1600" y1="250" x2="3200" y2="250" stroke="var(--ink)" stroke-width="4"/>
+    <g class="fx-marbles"></g></svg>
+    <div class="fx-fog" aria-hidden="true"></div>
+    <p class="fx-sees" aria-live="polite"><b>Your fund sees a count. Never your words.</b><span>5 teams or more · counts only · never a word</span></p>
+    <div class="fx-view" role="group" aria-label="Whose view"><button type="button" aria-pressed="true" data-v="founder">Founder view</button><button type="button" aria-pressed="false" data-v="fund">Fund view</button></div>
+  </div>
+</section>
+
+<section class="band deep hx-under water" id="problem">
+  <div class="wrap hx-under-in">
+    <div class="hx-gauge" data-draw aria-hidden="true"><span>What anyone sees</span><i></i><span>What you carry</span></div>
+    <h2 class="h2 hx-h2" data-rv>You carry more than anyone sees.</h2>
+    <div>
+      <ul class="hx-notes fx-carry">
+        <li class="hx-note" data-par="-46"><div><p>The hire that isn’t working, and nobody has said it yet.</p></div></li>
+        <li class="hx-note" data-par="34"><div><p>The runway conversation you keep moving to next week.</p></div></li>
+        <li class="hx-note" data-par="-70"><div><p>The decision you heard about after it was made.</p></div></li>
+        <li class="hx-note" data-par="22"><div><p>The feeling that the two of you are building slightly different companies.</p></div></li>
+      </ul>
+      <p class="big fx-none" data-rv>None of this is a crisis. It is what building a company looks like. It only gets bigger when nobody looks at it.</p>
+    </div>
+    <div class="stack-l">
+      <ul class="hx-facts fx-two" data-rv-kids>
+        <li class="stat rule"><p class="n"><span data-count="49">49</span><u>%</u></p><p>of founders turn to their co-founder when it gets hard.</p><p class="m">Startup Snapshot, 400+ founders, 2023</p></li>
+        <li class="stat rule"><p class="n"><span data-count="10">10</span><u>%</u></p><p>turn to their investors.</p><p class="m">Startup Snapshot, 400+ founders, 2023</p></li>
+      </ul>
+      <p class="big fx-lean" data-rv>So the person you lean on most is also the relationship most worth looking after.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band fx-between" id="cadence">
+  <div class="wrap fx-between-in">
+    <h2 class="h2 hx-h2" data-rv>Cadence is the neutral place in between.</h2>
+    <p class="hx-body" data-rv>We are not your investor, and we don’t report to them. You can say here what you wouldn’t say in a board meeting, and sometimes what you haven’t yet said to each other. Then we help you do something about it.</p>
+  </div>
+  <svg class="fx-strip" viewBox="0 0 1600 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g data-mv="-60,0"><path d="M-800 230 V206 C-560 180 -380 190 -200 208 C-40 176 160 168 330 200 C500 216 640 190 800 204 C980 172 1180 166 1380 198 C1600 184 1900 190 2400 208 V230 Z" fill="var(--water-soft)" opacity=".5"/></g>
+    <g data-mv="-30,0"><g class="fx-s-l"><g transform="translate(150 120) scale(.62)">
+        <line x1="62" y1="177" x2="452" y2="177" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/>
+        <rect x="82" y="120" width="223" height="54" fill="var(--house)"/>
+        <path d="M100 88 H285 L325 122 H62 Z" fill="var(--clay)"/>
+        <rect x="100" y="136" width="30" height="26" fill="var(--ink)"/><rect x="145" y="136" width="30" height="26" fill="var(--ink)"/><rect x="240" y="136" width="47" height="26" fill="var(--ink)"/>
+        <path d="M195 174 V147 a12.5 12.5 0 0 1 25 0 V174 Z" fill="var(--ink)"/>
+        <circle cx="352" cy="98" r="22" fill="var(--leaf)"/><circle cx="379" cy="88" r="25" fill="var(--leaf)"/><circle cx="406" cy="96" r="22" fill="var(--leaf)"/><circle cx="423" cy="113" r="16" fill="var(--leaf)"/><circle cx="338" cy="112" r="14" fill="var(--leaf)"/><circle cx="382" cy="112" r="20" fill="var(--leaf)"/>
+        <circle cx="349" cy="100" r="8" fill="var(--leaf-soft)"/><circle cx="383" cy="106" r="13" fill="var(--leaf-soft)"/>
+        <path d="M360 174 C367 158 363 141 350 123 L360 116 C366 127 371 134 374 141 C378 131 386 121 395 112 L404 120 C393 135 388 153 392 174 Z" fill="var(--ink)"/>
+      </g><text x="290" y="100" text-anchor="middle">Your investor</text></g></g>
+    <rect x="-800" y="230" width="3200" height="110" fill="var(--d2)"/>
+    <g data-mv="0,0"><line x1="800" y1="230" x2="800" y2="150" stroke="var(--ink)" stroke-width="4"/><circle cx="800" cy="118" r="46" fill="var(--raised)" stroke="var(--ink)" stroke-width="3"/><g transform="translate(766 82) scale(.57)"><path d="M28 66 A32 32 0 0 1 92 66 Z" fill="var(--clay)"/><line x1="16" y1="76" x2="104" y2="76" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><line x1="30" y1="90" x2="90" y2="90" stroke="var(--water)" stroke-width="6" stroke-linecap="round"/><line x1="46" y1="104" x2="74" y2="104" stroke="var(--water)" stroke-width="6" stroke-linecap="round"/></g><path d="M776 230 H824 L816 250 H784 Z" fill="var(--clay)"/><text x="800" y="52" text-anchor="middle">Cadence</text></g>
+    <g data-mv="70,0"><g class="fx-s-r"><g class="a-bob"><g transform="translate(660 22) scale(.9)">
+      <circle cx="610" cy="142" r="14" fill="var(--ink)"/><path d="M585.5 186 A24.5 24.5 0 0 1 634.5 186 Z" fill="var(--ink)"/>
+      <circle cx="680" cy="142" r="14" fill="var(--water)"/><path d="M655.5 186 A24.5 24.5 0 0 1 704.5 186 Z" fill="var(--water)"/>
+      <path d="M536 190 H754 L728 228 H562 Z" fill="var(--ink)"/></g></g><text x="1240" y="118" text-anchor="middle">The two of you</text></g></g>
+    <line x1="-800" y1="230" x2="2400" y2="230" stroke="var(--ink)" stroke-width="4"/>
+  </svg>
+</section>
+
+<section class="band sec" id="how">
+  <div class="wrap">
+    <h2 class="h2 hx-h2" data-rv>How it works, in three steps.</h2>
+    <ol class="fx-steps" style="margin-top:clamp(28px,4vw,56px)">
+      <li data-rv><div class="fx-st"><span class="hx-n" aria-hidden="true">1</span><div>
+          <h3 class="h3">You each do a private Check.</h3>
+          <p class="hx-body">Fifteen minutes with our AI interviewer, alone. You see straight away what is hardest for you right now, in your own words. Then you get a free conversation with a person, and you leave with one step for this week.</p>
+        </div></div>
+        <ul class="fx-mini"><li><b>15 min</b><span>The Check, alone.</span></li><li><b>30 min</b><span>A free conversation with a person.</span></li><li><b>1 step</b><span>For this week.</span></li></ul>
+      </li>
+      <li data-rv><div class="fx-st"><span class="hx-n" aria-hidden="true">2</span><div>
+          <h3 class="h3">If one problem is worth it, you do a Sprint.</h3>
+          <p class="hx-body">Six to eight weeks on that one problem, with one goal and one number, and someone who has solved it before.</p>
+        </div></div>
+        <div class="fx-sprint"><svg class="fy-sprint" viewBox="0 0 400 300" role="img" aria-label="A Sprint drawn as a course: one goal, one number measured at the start and at the end, six to eight weeks in between, and someone who has solved it before alongside.">
+          <path class="lane" d="M52 236 C130 236 150 170 214 160 C284 150 300 92 352 84"/>
+          <path class="with" d="M52 252 C134 252 156 188 218 178 C288 168 306 110 352 100"/>
+          <path class="run" pathLength="1" d="M52 236 C130 236 150 170 214 160 C284 150 300 92 352 84"/>
+          <g class="wk"><circle cx="104" cy="229"/><circle cx="150" cy="197"/><circle cx="196" cy="166"/><circle cx="250" cy="150"/><circle cx="300" cy="116"/></g>
+          <circle class="node" cx="52" cy="236" r="9"/><circle class="node end" cx="352" cy="84" r="11"/>
+          <g class="goal" transform="translate(352 84)"><circle r="22"/><circle r="33"/></g>
+          <text x="52" y="278" text-anchor="middle">Start</text><text x="352" y="38" text-anchor="middle">End</text>
+          <text class="big" x="150" y="62">One goal.</text><text class="big" x="150" y="92">One number.</text>
+          <text class="s" x="196" y="226">Six to eight weeks</text>
+          <text class="s sun" x="226" y="262">With someone who has solved it before</text>
+        </svg></div>
+      </li>
+      <li data-rv><div class="fx-st"><span class="hx-n" aria-hidden="true">3</span><div>
+          <h3 class="h3">Once a year, the weekend.</h3>
+          <p class="hx-body">Three days at the lake with a few other founding pairs.</p>
+          <a class="lk" href="weekend.html">See the weekend</a>
+        </div></div>
+        <a class="photo par" href="weekend.html" aria-label="See the weekend"><img src="img/weekend/lakewalk.jpg" alt="A coach walks along the shore of Lake Banyoles with two founders, a notebook open in his hands." width="1800" height="1004" loading="lazy"><span class="cap">Lake Banyoles</span></a>
+      </li>
+    </ol>
+    <div class="row" style="margin-top:clamp(20px,3vw,40px)"><a class="hx-tease" href="method.html"><span class="hx-tease-line" aria-hidden="true"><i></i><i></i><i></i><b></b></span><span class="hx-tease-t"><b>See how the method works</b><small>Watch one problem go through</small></span></a></div>
+  </div>
+</section>
+
+<section class="band sec fxg" id="gets">
+  <div class="wrap">
+    <h2 class="h2 hx-h2" data-rv>What you get</h2>
+    <ul class="fxg-3" data-rv-kids>
+      <li><h3 class="h3">Clarity.</h3><p>You know what is really holding you back, and whether your co-founder sees it the same way.</p></li>
+      <li><h3 class="h3">Help that fits.</h3><p>One person, matched to your problem, who has been where you are.</p></li>
+      <li><h3 class="h3">Progress you can see.</h3><p>One number, measured at the start and at the end.</p></li>
+    </ul>
+    <div class="fxg-row" data-rv>
+      <div><span>What it takes</span><p><b>15 minutes</b> for the Check, <b>30 minutes</b> for the conversation, <b>six hours</b> over a Sprint.</p></div>
+      <div><span>Free to start</span><p>The Check and the conversation cost you nothing. When your fund works with Cadence, it supports the Sprints.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band fzb-band" id="app">
+  <div class="wrap">
+    <div class="fzb" data-rv>
+      <div class="fzb-t">
+        <p class="fzb-lab"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M12 78 A22 22 0 0 1 56 78 Z" fill="var(--sun)"/><path d="M8 78 H56 L66 46 L78 108 L88 78 H112" fill="none" stroke="var(--signal)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>Cadence Intelligence</p>
+        <h2>A place of your own, between the sessions.</h2>
+      </div>
+      <ul class="fzb-items">
+        <li><button type="button" data-fzb="0" aria-expanded="false" aria-controls="fzb-panel"><div class="fzb-wave" aria-hidden="true"><i style="--h:35"></i><i style="--h:70"></i><i style="--h:100"></i><i style="--h:55"></i><i style="--h:85"></i><i style="--h:45"></i><i style="--h:75"></i><i style="--h:30"></i><i style="--h:60"></i><i style="--h:90"></i><i style="--h:50"></i><i style="--h:35"></i></div><b>The interview</b><span>Fifteen minutes, alone</span><i class="fzb-plus" aria-hidden="true"></i></button></li>
+        <li><button type="button" data-fzb="1" aria-expanded="false" aria-controls="fzb-panel"><em aria-hidden="true">4</em><b>Your result</b><span>Your own line and one count</span><i class="fzb-plus" aria-hidden="true"></i></button></li>
+        <li><button type="button" data-fzb="2" aria-expanded="false" aria-controls="fzb-panel"><div class="fzb-ticks" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i></div><b>Each week</b><span>One question, a step deeper</span><i class="fzb-plus" aria-hidden="true"></i></button></li>
+      </ul>
+      <div class="fzb-panel" id="fzb-panel" hidden><p class="fzb-eg">Example screen</p><div hidden class="fz-scr fzs1">
+          <header><b>The Check</b><span>Part 1 of 2 · the company and you</span></header>
+          <p class="fz-q">Which three areas are hardest right now?</p>
+          <ul class="fz-chips"><li>Hiring</li><li class="on" style="--k:0">Runway</li><li>Sales</li><li>The product</li><li class="on" style="--k:1">How we decide</li><li class="on" style="--k:2">Who does what</li><li>The next round</li><li>Pace</li></ul>
+          <p class="fz-q">Tell me about the hardest one.</p>
+          <div class="fz-ans"><div class="fz-wave" aria-hidden="true"><i style="--h:30;--d:0"></i><i style="--h:60;--d:1"></i><i style="--h:90;--d:2"></i><i style="--h:45;--d:3"></i><i style="--h:75;--d:4"></i><i style="--h:100;--d:5"></i><i style="--h:55;--d:6"></i><i style="--h:35;--d:7"></i><i style="--h:80;--d:8"></i><i style="--h:60;--d:9"></i><i style="--h:40;--d:10"></i><i style="--h:70;--d:11"></i><i style="--h:95;--d:12"></i><i style="--h:50;--d:13"></i><i style="--h:30;--d:14"></i><i style="--h:65;--d:15"></i><i style="--h:85;--d:16"></i><i style="--h:45;--d:17"></i><i style="--h:60;--d:18"></i><i style="--h:35;--d:19"></i></div><div class="fz-red" aria-hidden="true"><i style="--w:100%"></i><i style="--w:72%"></i></div></div>
+          <footer><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Only you see your words</footer>
+        </div><div hidden class="fz-scr fzs2">
+          <header><b>Your result</b><span>The two of you · with a yes from both</span></header>
+          <div class="fz-grid">
+            <div class="fz-card fzc-line"><span>Your own line</span><p>“We keep reopening decisions.”</p></div>
+            <div class="fz-card fzc-cnt"><span>One count</span><b>4</b><p>decisions open for more than two weeks</p></div>
+            <div class="fz-card fzc-two"><span>Side by side</span>
+              <div class="r ok"><u>Hiring</u><em>Agree</em></div><div class="r ok"><u>The roadmap</u><em>Agree</em></div><div class="r hot"><u>Who decides on pricing</u><em>A question</em></div></div>
+            <div class="fz-card fzc-wk"><span>One thing this week</span><p>Write down open decisions every Friday.</p></div>
+          </div>
+        </div><div hidden class="fz-scr fzs3">
+          <header><b>Your Sprint</b><span>Week 3 of 8 · five minutes</span></header>
+          <div class="fz-ticks" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="fz-grid">
+            <div class="fz-card fzc-cnt"><span>Your count</span><svg class="fz-spark" viewBox="0 0 200 70" aria-hidden="true"><path d="M8 14 L72 30 L136 46" /><path class="proj" d="M136 46 L192 58"/><circle cx="8" cy="14" r="5"/><circle cx="72" cy="30" r="5"/><circle class="now" cx="136" cy="46" r="7"/></svg><p>4 at the start. 2 this week.</p></div>
+            <div class="fz-card fzc-deep"><span>One question, a step deeper</span><p>“When did one of you last change the other’s mind?”</p></div>
+            <div class="fz-card fzc-wk"><span>Before your next session</span><p>A short exercise: list the three decisions only one of you should make.</p></div>
+          </div>
+        </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band fx-wk" id="weekend">
+  <div class="fx-wk-open">
+    <div class="photo par"><img src="img/weekend/circle.jpg" alt="Eight founders sit in a circle of garden chairs on the lawn above Lake Banyoles, in the morning light." width="2200" height="1228" loading="lazy"></div>
+    <div class="wrap">
+      <p class="fx-wk-lab" data-rv>The Cadence weekend</p>
+      <h2 class="fx-wk-h" data-rv>Three days at the lake. Just the two of you, and a few founders who get it.</h2>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="fx-wk-story">
+      <div class="fx-wk-text">
+        <div><p>Once a year, four founding pairs come to a private lakehouse on Lake Banyoles, an hour and a half from Barcelona. No investors. No slides. No phones on the table.</p>
+          <figure><div class="photo"><img src="img/weekend/veranda.jpg" alt="Founders stand on the veranda of the lakehouse and look out over the garden to the lake." width="1800" height="1004" loading="lazy"></div></figure></div>
+        <div><p>You work on the questions you never have time for. Where do we want this company to be in three years? Who decides what? What do we each need from the other? The agenda is built from your own Check, so you work on your real questions, with a coach and with experts who have built companies themselves.</p>
+          <figure><div class="photo"><img src="img/weekend/workshop.jpg" alt="Founders work at a long wooden table outside, with paper and a flip chart, no laptops." width="1800" height="1004" loading="lazy"></div></figure></div>
+        <div><p>And in between, you breathe. You row on the lake at sunrise with an Olympic rowing coach, and feel what it is to move in one rhythm. You have dinner at a starred restaurant in Girona. You hike, you swim, you sit on the veranda with people who know what your weeks look like.</p>
+          <figure><div class="photo"><img src="img/weekend/girona-dinner.jpg" alt="A long dinner table under a stone vault in Girona, with the kitchen in view." width="1800" height="1004" loading="lazy"></div></figure></div>
+        <div><p>You go home with one shared plan for the next twelve months, and with three other founding pairs you can call.</p>
+          <figure><div class="photo"><img src="img/weekend/dinner-lawn.jpg" alt="Dinner at a long table on the lawn at sunset, the lake behind." width="1800" height="1004" loading="lazy"></div></figure></div>
+      </div>
+      <div class="fx-wk-stack" aria-hidden="true">
+        <figure class="on"><div class="a"><img src="img/weekend/veranda.jpg" alt="" loading="lazy"></div><div class="b"><img src="img/weekend/aerial.jpg" alt="" loading="lazy"></div><figcaption>The lakehouse</figcaption></figure>
+        <figure><div class="a"><img src="img/weekend/workshop.jpg" alt="" loading="lazy"></div><div class="b"><img src="img/weekend/lakewalk.jpg" alt="" loading="lazy"></div><figcaption>The work</figcaption></figure>
+        <figure><div class="a"><img src="img/weekend/girona-dinner.jpg" alt="" loading="lazy"></div><div class="b"><img src="img/weekend/pool.jpg" alt="" loading="lazy"></div><figcaption>In between</figcaption></figure>
+        <figure><div class="a"><img src="img/weekend/dinner-lawn.jpg" alt="" loading="lazy"></div><div class="b"><img src="img/weekend/rowing.jpg" alt="" loading="lazy"></div><figcaption>Going home</figcaption></figure>
+      </div>
+    </div>
+    <p class="fx-four" data-rv-kids><span>Four pairs.</span><span>Three days.</span><span>One plan.</span></p>
+    <div class="fx-wk-end" data-rv><a class="btn btn-clay btn-xl" href="weekend.html">See the weekend <i>→</i></a></div>
+  </div>
+</section>
+
+<section class="band deep sec fx-mine water" id="yours">
+  <div class="wrap">
+    <h2 class="h2 hx-h2" data-rv>Your answers are yours</h2>
+    <ul class="fx-who" data-rv-kids>
+      <li><b>Your fund</b><p>sees only counts across five teams or more. Never your name or your words.</p></li>
+      <li><b>Your co-founder</b><p>sees what you both agree to share, side by side. Never your words.</p></li>
+      <li><b>Your coach</b><p>reads your notes only with your yes.</p></li>
+      <li><b>You</b><p>can download or delete everything, at any time.</p></li>
+    </ul>
+    <div class="fx-ai" data-rv><p class="hx-body">Cadence Intelligence asks and listens. It never scores you or labels you. Every judgement comes from a person.</p><p><a class="lk" href="trust.html">How we handle data</a></p></div>
+  </div>
+</section>
+
+<section class="band sec" id="why">
+  <div class="wrap">
+    <header class="hd"><h2 class="h3" data-rv>Why this exists</h2></header>
+    <div class="fx-why" data-rv>
+      <img src="img/rodin.jpg" alt="Rodin Affourtit" width="300" height="300" loading="lazy">
+      <div class="stack-l">
+        <blockquote>“For years my co-founder and I drifted, slowly, without saying it. Most of it could have been talked about much earlier. I built the place I wish we’d had.”</blockquote>
+        <p class="hx-body"><b>Rodin Affourtit</b>, seven years co-founder and co-CEO of a VC-backed company, founder of Cadence</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band hx-end fx-end" id="go">
+  <div class="wrap">
+    <h2 class="hx-endh" data-rv>Fifteen minutes to see where you really stand.</h2>
+    <div class="row" data-rv><a class="btn btn-clay" href="https://app.founderscadence.com/start" target="_blank" rel="noopener">Start your free Check <i>→</i></a><a class="btn btn-ink" href="weekend.html">The weekend</a></div>
+    <p data-rv><a class="lk" href="index.html">Run a fund?</a></p>
+  </div>
+</section>
+<span class="wline" aria-hidden="true"><svg viewBox="0 0 1680 14" preserveAspectRatio="none" class="a-wave"><path d="M0 7 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0 q30 -6 60 0 t60 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
+</main><footer class="band deep close water"><div class="wrap"><div class="close-routes"><a href="https://app.founderscadence.com/start" target="_blank" rel="noopener"><span class="eb">Founders</span><b>Start your free Check <i>→</i></b></a><a href="pulse.html"><span class="eb">Funds</span><b>Start a free Portfolio Pulse <i>→</i></b></a></div><p class="statement" aria-label="The pattern, never the person."><span>The pattern,</span><span>never the person.</span></p><div class="foot"><div><a class="brand" href="index.html"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M28 66 A32 32 0 0 1 92 66 Z" fill="var(--sun)"/><line x1="16" y1="76" x2="104" y2="76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="30" y1="90" x2="90" y2="90" stroke="var(--on-deep-3)" stroke-width="6" stroke-linecap="round"/><line x1="46" y1="104" x2="74" y2="104" stroke="var(--on-deep-3)" stroke-width="6" stroke-linecap="round"/></svg>Cadence</a><small>The independent development arm for VC portfolios.</small></div><div><h4>For funds</h4><ul><li><a href="index.html">Home</a></li><li><a href="pulse.html">Free Portfolio Pulse</a></li></ul></div><div><h4>For founders</h4><ul><li><a href="founders.html">Founders</a></li><li><a href="weekend.html">The weekend</a></li></ul></div><div><h4>Both</h4><ul><li><a href="method.html">The method</a></li><li><a href="trust.html">Trust</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/aviso-legal.html">Aviso legal</a></li></ul></div></div></div></footer></div><script src="site.js"></script><script>
+/* DRAFT: the unsaid rises; the fund view fogs it over */
+(function(){
+var d=document,w=window,RM=!!(w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var lake=d.querySelector('.fx-lake'),svg=lake.querySelector('.fx-scene'),NS='http://www.w3.org/2000/svg';
+var cards=[].slice.call(lake.querySelectorAll('.fx-card'));
+var SM=w.matchMedia('(max-width:900px)').matches,TOP=SM?300:262;
+if(SM){svg.setAttribute('viewBox','440 60 720 540');svg.setAttribute('preserveAspectRatio','xMidYMax slice');
+  var mp=[[560,520,-2],[600,380,2],[520,450,1],[580,560,-1],[540,600,2]];
+  cards.forEach(function(c,i){c.firstChild.setAttribute('transform','translate('+mp[i][0]+' '+mp[i][1]+') rotate('+mp[i][2]+')')})}
+cards.forEach(function(c){var r=c.querySelector('rect'),t=c.querySelector('text');r.setAttribute('width',Math.ceil(t.getComputedTextLength()+40))});
+/* fog sits from the waterline down */
+var fog=lake.querySelector('.fx-fog'),view=lake.querySelector('.fx-view');
+function place(){var m=svg.getScreenCTM(),lt=lake.getBoundingClientRect().top;var y=m.f+250*m.d-lt;fog.style.top=y+'px';}
+place();w.addEventListener('resize',place);w.addEventListener('load',place);
+var fund=false;
+view.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;fund=b.getAttribute('data-v')==='fund';
+  lake.classList.toggle('fund',fund);[].forEach.call(view.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b)})});
+if(RM)return;
+var mg=lake.querySelector('.fx-marbles'),sun=lake.querySelector('.fx-sunc'),glow=lake.querySelector('.fx-glow'),k=0,busy=false;
+function toLocal(el,x,y){var p=svg.createSVGPoint();p.x=x;p.y=y;return p.matrixTransform(el.getScreenCTM().inverse())}
+function visible(c){var r=c.getBoundingClientRect(),L=lake.getBoundingClientRect();return r.left>L.left+8&&r.right<L.right-8}
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+function tween(ms,f,done){var t0=performance.now();(function s(n){var t=Math.min(1,(n-t0)/ms);f(t);if(t<1)requestAnimationFrame(s);else if(done)done()})(t0)}
+function next(){
+  if(busy||fund||d.hidden){return}
+  var pool=cards.filter(visible);if(!pool.length)return;
+  var c=pool[k++%pool.length];busy=true;
+  var inner=c.firstChild,bb=c.getBBox();var lift=(TOP-bb.y);  /* card top just under the waterline */
+  c.classList.add('up');
+  tween(1700,function(t){c.setAttribute('transform','translate(0 '+(lift*ease(t)).toFixed(1)+')')},function(){
+    setTimeout(function(){
+      /* the card folds into a marble */
+      var r=c.getBoundingClientRect(),sx=r.left+r.width/2,sy=r.top+r.height/2;
+      tween(500,function(t){c.style.opacity=1-t;});
+      var s=sun.getBoundingClientRect(),tx=s.left+s.width/2,ty=s.top+s.height*.14;
+      var p0=toLocal(mg,sx,sy),p2=toLocal(mg,tx,ty),p1={x:(p0.x+p2.x)/2,y:Math.min(p0.y,p2.y)-160};
+      var m=d.createElementNS(NS,'circle');m.setAttribute('class','fx-marble');m.setAttribute('r',0);mg.appendChild(m);
+      tween(1500,function(t){var e=ease(t),u=1-e;var x=u*u*p0.x+2*u*e*p1.x+e*e*p2.x,y=u*u*p0.y+2*u*e*p1.y+e*e*p2.y;
+        m.setAttribute('cx',x.toFixed(1));m.setAttribute('cy',y.toFixed(1));m.setAttribute('r',(t<.15?t/.15*13:13*(1-Math.max(0,t-.85)/.15)).toFixed(1))},function(){
+        mg.removeChild(m);glow.classList.remove('pulse');void glow.getBBox();glow.classList.add('pulse');
+        /* the card returns to the deep, blurred again */
+        c.classList.remove('up');c.style.transition='none';c.setAttribute('transform','translate(0 60)');c.style.opacity='0';
+        requestAnimationFrame(function(){c.style.transition='';tween(1400,function(t){c.style.opacity='';c.setAttribute('transform','translate(0 '+(60*(1-ease(t))).toFixed(1)+')')},function(){busy=false})});
+      });
+    },2100);
+  });
+}
+setTimeout(function(){next();setInterval(next,6800)},3400);
+})();
+</script>
+<script>
+/* Founders page: the layers of the lake follow the pointer, and the weekend pictures follow the story. */
+(function(){
+'use strict';
+var d=document,w=window;
+var RM=!!(w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var hero=d.querySelector('.fx-hero');
+if(hero&&!RM&&w.matchMedia('(hover:hover) and (pointer:fine)').matches){
+  var lays=[].slice.call(hero.querySelectorAll('.fx-lay'));
+  hero.addEventListener('pointermove',function(e){var x=e.clientX/w.innerWidth-.5;lays.forEach(function(g){g.style.transform='translateX('+(x*+g.getAttribute('data-px')).toFixed(1)+'px)'})});
+  hero.addEventListener('pointerleave',function(){lays.forEach(function(g){g.style.transform=''})});
+}
+var wk=d.querySelector('.fx-wk');
+if(wk){
+  var ps=[].slice.call(wk.querySelectorAll('.fx-wk-text>div')),figs=[].slice.call(wk.querySelectorAll('.fx-wk-stack figure')),cur=-1,tick=false;
+  var set=function(){
+    tick=false; var line=w.innerHeight*.6,n=0;
+    ps.forEach(function(p,i){if(p.getBoundingClientRect().top<line)n=i});
+    if(n===cur) return; cur=n; wk.setAttribute('data-on',n);
+    ps.forEach(function(p,i){p.classList.toggle('on',i===n)});
+    figs.forEach(function(f,i){f.classList.toggle('on',i===n)});
+  };
+  w.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(set)}},{passive:true});
+  set();
+}
+var sys=d.querySelector('.hx-sys');
+if(sys){[].slice.call(sys.querySelectorAll('.hx-parts li')).forEach(function(li){
+  li.addEventListener('pointerenter',function(){sys.setAttribute('data-hot',li.getAttribute('data-hot'))});
+  li.addEventListener('pointerleave',function(){sys.removeAttribute('data-hot')});
+})}
+})();
+</script>
+<script>
+/* founders: press an item in the Cadence Intelligence banner to open its app screen */
+(function(){var bs=[].slice.call(document.querySelectorAll('[data-fzb]')),p=document.getElementById('fzb-panel');if(!p)return;
+var ss=[].slice.call(p.querySelectorAll('.fz-scr'));
+bs.forEach(function(b){b.addEventListener('click',function(){var n=+b.getAttribute('data-fzb'),open=b.getAttribute('aria-expanded')==='true';
+bs.forEach(function(x){x.setAttribute('aria-expanded','false')});ss.forEach(function(s){s.hidden=true});
+if(open){p.hidden=true;return}
+b.setAttribute('aria-expanded','true');p.hidden=true;void p.offsetHeight;ss[n].hidden=false;p.hidden=false;
+var r=p.getBoundingClientRect();if(r.bottom>innerHeight)p.scrollIntoView({behavior:'smooth',block:'nearest'})})})})();
+</script>
+</body>
+</html>
