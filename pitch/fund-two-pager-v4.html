@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cadence for funds</title>
+<style>
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;src:url(../site/fonts/instrument-serif-latin.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:100 900;src:url(../site/fonts/inter-tight-latin.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;src:url(../site/fonts/jetbrains-mono-latin.woff2) format("woff2")}
+:root{
+  --paper:#f3efe7;--raised:#fbf9f4;--line:#d9d1c1;--ink:#131c27;--body:#434f5c;--mute:#5a6673;
+  --clay:#a8472a;--sun:#e9a07f;--water:#4d7ea8;--water-soft:#a8c3d8;--ok:#3f8a5e;
+  --d1:#2e587c;--d2:#23486a;--d3:#183958;--d4:#102a44;
+  --on-deep:#f0f4f8;--on-deep-2:#d0dce8;--on-deep-3:#a2b9cf;
+  --panel:#0e1926;--panel-2:#162536;--panel-line:#2a3b4f;--panel-text:#e9eff5;--panel-mute:#a7b7c7;--signal:#5fe0b9;
+  --display:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --m:15mm;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#c9c6bf}
+body{font:400 9.4pt/1.45 var(--sans);color:var(--body);-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.page{width:210mm;height:297mm;margin:0 auto 10mm;background:var(--paper);position:relative;overflow:hidden}
+@media print{html,body{background:none}.page{margin:0;break-after:page}}
+.abs{position:absolute}
+.mono{font:500 6.8pt/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+.serif{font-family:var(--display);font-weight:400;letter-spacing:-.012em}
+
+/* shared header */
+.top{position:absolute;left:var(--m);right:var(--m);top:11mm;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:2.4mm;font:400 17pt/1 var(--display);color:var(--ink)}
+.brand svg{width:8mm;height:8mm}
+.top .mono{color:var(--mute)}
+.eb{color:var(--clay);display:flex;align-items:center;gap:3mm}
+.eb::before{content:"";width:9mm;height:1.2pt;background:currentColor}
+h1,h2{font-family:var(--display);font-weight:400;color:var(--ink);letter-spacing:-.018em}
+h1 em,h2 em,.em{color:var(--clay);font-style:italic}
+.pgn{position:absolute;right:var(--m);bottom:7mm;color:var(--mute)}
+
+/* ================= PAGE 1 ================= */
+.p1 .glow{position:absolute;left:-30mm;top:40mm;width:150mm;height:150mm;border-radius:50%;background:radial-gradient(circle,rgba(233,160,127,.34),rgba(233,160,127,0) 68%)}
+.p1 .eb{position:absolute;left:var(--m);top:29mm}
+.p1 h1{position:absolute;left:var(--m);right:var(--m);top:35mm;font-size:37pt;line-height:.98}
+.p1 .lead{position:absolute;left:var(--m);top:66mm;width:120mm;font-size:11.2pt;line-height:1.46;color:var(--body)}
+
+.g1{position:absolute;left:0;right:0;top:86mm;height:128mm}
+.g1 svg{position:absolute;inset:0;width:100%;height:100%}
+.lab-a{left:var(--m);top:1mm;color:var(--mute)}
+.chip{position:absolute;top:7.5mm;width:34mm;height:12.5mm;background:var(--raised);border:1px solid var(--line);border-radius:2.4mm;padding:2.2mm 3mm;box-shadow:0 5mm 8mm -6mm rgba(20,30,40,.4)}
+.chip b{display:block;font:500 6.2pt/1 var(--mono);letter-spacing:.12em;color:var(--mute)}
+.chip span{display:flex;align-items:center;gap:1.6mm;margin-top:1.8mm;font:600 9pt/1 var(--sans);color:var(--ink)}
+.chip span::before{content:"";width:2mm;height:2mm;border-radius:50%;background:var(--ok)}
+.chip.miss{background:var(--clay);border-color:var(--clay)}
+.chip.miss b{color:#f6d9cc}.chip.miss span{color:#fff}.chip.miss span::before{background:#fff}
+.hear{right:35mm;top:25.5mm;text-align:right;font:italic 400 12.5pt/1.1 var(--display);color:var(--clay)}
+.lab-b{left:var(--m);top:50mm;color:var(--on-deep-3)}
+.big-b{left:var(--m);top:56mm;width:84mm;font:400 23pt/1.02 var(--display);letter-spacing:-.015em;color:#fff}
+.big-b em{color:var(--sun)}
+.card{position:absolute;background:rgba(255,255,255,.09);border:1px solid rgba(240,244,248,.26);border-radius:2.6mm;padding:2.6mm 3.4mm 3mm;box-shadow:0 6mm 10mm -7mm rgba(0,8,20,.7)}
+.card b{display:block;font:500 6pt/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--sun);margin-bottom:1.5mm}
+.card p{font:400 11.6pt/1.13 var(--display);color:var(--on-deep)}
+.m12{right:37mm;top:42.8mm;color:var(--sun);text-align:right}
+.eg1{right:var(--m);bottom:4mm;color:var(--on-deep-3);opacity:.85}
+
+.stats{position:absolute;left:var(--m);right:var(--m);top:226mm;display:grid;grid-template-columns:repeat(3,1fr);gap:8mm}
+.stat{border-top:1.4pt solid var(--ink);padding-top:3mm}
+.stat .n{font:400 38pt/.95 var(--display);color:var(--ink);letter-spacing:-.02em}
+.stat .n u{text-decoration:none;color:var(--clay);font-size:21pt;font-style:italic}
+.stat p{font-size:9.2pt;line-height:1.36;margin-top:2mm;color:var(--body)}
+.stat .src{font:400 6.2pt/1.35 var(--mono);color:var(--mute);letter-spacing:.02em;margin-top:1.6mm}
+.close1{position:absolute;left:var(--m);right:var(--m);bottom:13mm;display:flex;justify-content:space-between;align-items:flex-end;gap:10mm}
+.close1 p{font:400 19pt/1.12 var(--display);color:var(--ink);letter-spacing:-.012em}
+.close1 .mono{color:var(--clay);white-space:nowrap;padding-bottom:1mm}
+
+/* ================= PAGE 2 ================= */
+.p2 .eb{position:absolute;left:var(--m);top:28mm}
+.p2 h2{position:absolute;left:var(--m);right:var(--m);top:33.5mm;font-size:30pt;line-height:1}
+.p2 .lead{position:absolute;left:var(--m);top:58mm;width:172mm;font-size:10.6pt;line-height:1.45}
+
+/* A · the fund side */
+.fund{position:absolute;left:var(--m);right:var(--m);top:69mm;height:76mm;display:grid;grid-template-columns:1fr 84mm;gap:9mm}
+.fund .lab{color:var(--mute);margin-bottom:2.6mm}
+.gets li{list-style:none;display:grid;grid-template-columns:8mm 1fr;gap:2.4mm;padding:2.7mm 0 2.9mm;border-top:1px solid var(--line)}
+.gets li:first-child{border-top:1.4pt solid var(--ink)}
+.gets .k{font:italic 400 15pt/1 var(--display);color:var(--clay)}
+.gets h3{font:400 15.5pt/1.05 var(--display);color:var(--ink);letter-spacing:-.01em}
+.gets p{font-size:8.6pt;line-height:1.34;margin-top:.8mm}
+
+.dash{background:var(--panel);border-radius:4mm;padding:4mm 4.2mm 3.6mm;color:var(--panel-text);box-shadow:0 9mm 16mm -10mm rgba(10,20,35,.7);height:100%;display:flex;flex-direction:column}
+.dash .hd{display:flex;justify-content:space-between;align-items:center;padding-bottom:2.8mm;border-bottom:1px solid var(--panel-line)}
+.dash .hd b{display:flex;align-items:center;gap:1.8mm;font:500 6.8pt/1 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--panel-text)}
+.dash .hd b svg{width:4.4mm;height:4.4mm}
+.dash .hd span{font:600 5.8pt/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--sun);border-radius:99px;padding:1.1mm 2.2mm}
+.kpis{display:grid;grid-template-columns:1.75fr 1fr 1fr;gap:2mm;margin-top:3mm}
+.kpi{background:var(--panel-2);border:1px solid var(--panel-line);border-radius:2.2mm;padding:2.4mm 2.6mm}
+.kpi .n{font:400 17pt/1 var(--display);color:#fff;white-space:nowrap}
+.kpi .n small{font:400 9pt var(--display);color:var(--panel-mute)}
+.kpi p{font:500 5.5pt/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--panel-mute);margin-top:1.3mm}
+.kpi.imp{display:flex;gap:2.4mm;align-items:center;border-color:#2f5a52;background:linear-gradient(135deg,#17302f,#162536)}
+.kpi.imp svg{width:9mm;height:9mm;flex:none}
+.kpi.imp p{color:var(--signal)}
+.blk{margin-top:3.2mm}
+.blk>b{display:block;font:500 5.8pt/1 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--panel-mute);margin-bottom:1.6mm}
+.bar{display:grid;grid-template-columns:29mm 1fr 18mm;align-items:center;gap:2mm;font-size:7.8pt;line-height:1.85;color:var(--panel-text)}
+.bar i{height:2mm;border-radius:2mm;background:var(--panel-2);position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0;width:var(--w);background:linear-gradient(90deg,#3fb695,var(--signal));border-radius:2mm}
+.bar span{font:500 6.3pt var(--mono);color:var(--panel-mute);text-align:right;white-space:nowrap}
+.bar.lo{color:#8496aa}.bar.lo i{background:transparent}.bar.lo i::after{background:transparent;border:1px dashed #4a5c72}
+.dash .ft{margin-top:auto;padding-top:2.4mm;border-top:1px solid var(--panel-line);font:500 5.5pt/1.4 var(--mono);letter-spacing:.03em;white-space:nowrap;color:var(--panel-mute)}
+.dash .ft code{color:var(--signal);font:inherit}
+
+/* B · under the waterline: one system, three parts (the same drawing as on the website) */
+.deep{position:absolute;left:0;right:0;top:151mm;height:75mm;background:linear-gradient(180deg,var(--d2),var(--d4) 55%,var(--panel))}
+.deep::before{content:"";position:absolute;left:0;right:0;top:0;height:1.8pt;background:var(--ink)}
+.gate{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;gap:2.4mm;background:var(--ink);color:#fff;border-radius:99px;padding:1.9mm 4.4mm;font:500 6.6pt/1 var(--mono);letter-spacing:.09em;white-space:nowrap;box-shadow:0 2mm 5mm -2mm rgba(0,0,0,.5);z-index:2}
+.gate i{font-style:normal;color:var(--signal)}
+.gate svg{width:3mm;height:3mm;fill:none;stroke:var(--signal);stroke-width:2.4}
+.deep .lab{position:absolute;left:var(--m);top:9mm;color:var(--on-deep-3)}
+.deep h3{position:absolute;left:var(--m);top:14.5mm;width:66mm;font:400 16pt/1.08 var(--display);color:#fff;letter-spacing:-.014em}
+.deep h3 span{display:block;white-space:nowrap}
+.deep h3 .a{color:var(--signal)}.deep h3 .b{color:var(--sun)}
+.fsk{position:absolute;left:var(--m);top:37.5mm;width:60mm}
+.fsk li{list-style:none;display:grid;grid-template-columns:12mm 1fr;align-items:baseline;gap:1mm;padding:2mm 0;border-top:1px solid rgba(240,244,248,.2);font-size:8.2pt;line-height:1.3;color:var(--on-deep-2)}
+.fsk li b{font:500 6pt/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--sun)}
+.fsk li strong{color:#fff;font-weight:600}
+.stack{position:absolute;left:78mm;top:5mm;width:74mm;height:66.6mm}
+.ly{position:absolute;left:156mm;width:39.5mm;padding-left:5.4mm}
+.ly::before{content:"";position:absolute;left:.5mm;top:1.5mm;width:2.4mm;height:2.4mm;border-radius:.6mm;border:1.1pt solid var(--pc);background:color-mix(in srgb,var(--pc) 30%,transparent);transform:rotate(45deg)}
+.ly h4{font:400 13pt/1 var(--display);color:#fff;letter-spacing:-.01em}
+.ly p{font-size:7.5pt;line-height:1.28;color:var(--on-deep-2);margin-top:1mm}
+.ai{display:inline-flex;align-items:center;gap:1.1mm;font:600 5.7pt/1 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:#062019;background:var(--signal);border-radius:99px;padding:1mm 2.2mm 1mm 1.6mm;margin-bottom:1.6mm;box-shadow:0 0 3mm rgba(95,224,185,.45)}
+.ai svg{width:2.9mm;height:2.9mm;fill:#062019}
+.ly.l1::before{top:5.9mm}
+.ly.l1{--pc:var(--signal)}.ly.l2{--pc:var(--sun)}.ly.l3{--pc:var(--on-deep-3)}
+
+/* C · the offer */
+.offer{position:absolute;left:var(--m);right:var(--m);top:233mm;bottom:9mm;display:grid;grid-template-columns:1fr 66mm;gap:9mm}
+.offer .lab{color:var(--clay)}
+.offer h3{font:400 20pt/1.02 var(--display);color:var(--ink);letter-spacing:-.015em;margin-top:1.6mm}
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:4.6mm}
+.tl::before{content:"";position:absolute;left:1.5mm;right:24%;top:1.5mm;height:1.2pt;background:var(--ink)}
+.tl div{position:relative;padding-top:5.6mm;font-size:8.2pt;line-height:1.34;color:var(--body)}
+.tl div::before{content:"";position:absolute;left:0;top:0;width:3.2mm;height:3.2mm;border-radius:50%;background:var(--paper);border:1.3pt solid var(--ink)}
+.tl div:last-child::before{background:var(--clay);border-color:var(--clay)}
+.tl b{display:block;font:500 5.9pt/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:1.2mm}
+.tl strong{color:var(--ink);font-weight:600}
+.after{margin-top:3.6mm;font-size:8.3pt;line-height:1.4;color:var(--body)}
+.after b{color:var(--ink);font-weight:600}
+.me{background:var(--raised);border:1px solid var(--line);border-radius:3.4mm;padding:3.4mm 4mm 3.2mm;display:flex;flex-direction:column}
+.me blockquote{font:400 10.6pt/1.2 var(--display);color:var(--ink)}
+.me .by{display:flex;align-items:center;gap:2.4mm;margin-top:2.8mm}
+.me .by img{width:8.4mm;height:8.4mm;border-radius:50%;object-fit:cover;flex:none}
+.me .by p{font-size:7.2pt;line-height:1.3;color:var(--body)}
+.me .by.two{margin-top:1.6mm;margin-bottom:2.6mm}
+.me .by p b{display:block;color:var(--ink);font-weight:600;font-size:7.8pt}
+.me .btn{margin-top:auto;display:block;text-align:center;background:var(--clay);color:#fff;border-radius:99px;padding:2.7mm 4mm;font:600 9.4pt/1 var(--sans)}
+.me .c{font:500 5.2pt/1.4 var(--mono);letter-spacing:.02em;white-space:nowrap;color:var(--mute);text-align:center;margin-top:1.8mm}
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 · you find out last ============ -->
+<section class="page p1">
+  <div class="glow"></div>
+  <div class="top">
+    <div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M28 66 A32 32 0 0 1 92 66 Z" fill="#a8472a"/><line x1="16" y1="76" x2="104" y2="76" stroke="#131c27" stroke-width="6" stroke-linecap="round"/><line x1="30" y1="90" x2="90" y2="90" stroke="#4d7ea8" stroke-width="6" stroke-linecap="round"/><line x1="46" y1="104" x2="74" y2="104" stroke="#4d7ea8" stroke-width="6" stroke-linecap="round"/></svg>Cadence</div>
+    <span class="mono">For VC funds</span>
+  </div>
+
+  <p class="mono eb">The blind spot after the deal</p>
+  <h1>You invested in the team.<br><em>After the deal, you only see the numbers.</em></h1>
+  <p class="lead">Founders handle the hard things alone, because telling their investor feels risky. You find out when it reaches the board deck.</p>
+
+  <div class="g1">
+    <svg viewBox="0 0 210 128" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e587c"/><stop offset=".5" stop-color="#1f4466"/><stop offset="1" stop-color="#0f2740"/></linearGradient>
+        <radialGradient id="sg"><stop offset="0" stop-color="#e9a07f" stop-opacity=".5"/><stop offset="1" stop-color="#e9a07f" stop-opacity="0"/></radialGradient>
+        <radialGradient id="sh"><stop offset="0" stop-color="#e9a07f" stop-opacity=".3"/><stop offset="1" stop-color="#e9a07f" stop-opacity="0"/></radialGradient>
+        <linearGradient id="cv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#e9a07f" stop-opacity=".25"/><stop offset=".35" stop-color="#e9a07f"/><stop offset="1" stop-color="#f6c3aa"/></linearGradient>
+        <clipPath id="sky1"><rect width="210" height="40"/></clipPath>
+      </defs>
+      <g clip-path="url(#sky1)"><circle cx="29" cy="40" r="15" fill="#a8472a"/></g>
+      <path d="M0 40 V36 C28 32 52 34 78 37 C110 31 150 32 210 37 V40 Z" fill="#a8c3d8" opacity=".5"/>
+      <rect y="40" width="210" height="88" fill="url(#w1)"/>
+      <ellipse cx="29" cy="42" rx="52" ry="14" fill="url(#sh)"/>
+      <g stroke="#f0f4f8" stroke-width=".25" opacity=".14" stroke-linecap="round"><line x1="0" y1="58" x2="48" y2="58"/><line x1="150" y1="52" x2="210" y2="52"/><line x1="8" y1="92" x2="58" y2="92"/><line x1="160" y1="110" x2="210" y2="110"/></g>
+      <g stroke="#e9a07f" stroke-width="1.2" stroke-linecap="round"><line x1="18" y1="43.6" x2="40" y2="43.6"/></g>
+      <!-- guides: each quarter, from the deck down to the problem -->
+      <g stroke="#131c27" stroke-width=".25" stroke-dasharray=".9 1.1" opacity=".45"><line x1="66" y1="20.5" x2="66" y2="40"/><line x1="104" y1="20.5" x2="104" y2="40"/><line x1="142" y1="20.5" x2="142" y2="40"/></g>
+      <g stroke="#f0f4f8" stroke-width=".25" stroke-dasharray=".9 1.1" opacity=".4"><line x1="66" y1="77" x2="66" y2="102"/><line x1="104" y1="40" x2="104" y2="84"/><line x1="142" y1="40" x2="142" y2="62"/></g>
+      <!-- the problem, rising for a year -->
+      <path d="M12 123 C40 119 52 110 66 104 S92 94 104 86 S130 74 142 64 S170 52 180 40" fill="none" stroke="#e9a07f" stroke-width="4.5" stroke-linecap="round" opacity=".16"/>
+      <path d="M12 123 C40 119 52 110 66 104 S92 94 104 86 S130 74 142 64 S170 52 180 40" fill="none" stroke="url(#cv)" stroke-width="1" stroke-linecap="round"/>
+      <path d="M180 40 V22" stroke="#a8472a" stroke-width="1" stroke-linecap="round"/>
+      <path d="M177.8 24.6 L180 21.4 L182.2 24.6" fill="none" stroke="#a8472a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#e9a07f" stroke="#fff" stroke-width=".4"><circle cx="66" cy="104" r="1.5"/><circle cx="104" cy="86" r="1.5"/><circle cx="142" cy="64" r="1.5"/></g>
+      <circle cx="180" cy="40" r="4.2" fill="#a8472a" opacity=".25"/><circle cx="180" cy="40" r="2.2" fill="#a8472a" stroke="#fff" stroke-width=".5"/>
+      <!-- the boat -->
+      <g transform="translate(29 40) scale(.2)"><circle cx="-17" cy="-52" r="9" fill="#131c27"/><path d="M-33 -24 A16 16 0 0 1 -1 -24 Z" fill="#131c27"/><circle cx="17" cy="-52" r="9" fill="#4d7ea8"/><path d="M1 -24 A16 16 0 0 1 33 -24 Z" fill="#4d7ea8"/><path d="M-62 -24 H62 L46 -1 H-46 Z" fill="#131c27"/></g>
+      <line x1="0" y1="40" x2="210" y2="40" stroke="#131c27" stroke-width=".7"/>
+    </svg>
+
+    <p class="abs mono lab-a">Above the waterline · what you see: the board deck</p>
+    <div class="chip" style="left:49mm"><b>Q1</b><span>On plan</span></div>
+    <div class="chip" style="left:87mm"><b>Q2</b><span>On plan</span></div>
+    <div class="chip" style="left:125mm"><b>Q3</b><span>On plan</span></div>
+    <div class="chip miss" style="left:163mm"><b>Q4</b><span>Plan missed</span></div>
+    <p class="abs hear">The first time<br>you hear about it.</p>
+
+    <p class="abs mono lab-b">Below the waterline · what founders carry alone</p>
+    <p class="abs big-b">By the time it shows in the numbers, <em>it started a year ago.</em></p>
+    <div class="card" style="left:70mm;top:106.5mm;width:60mm"><b>Month 0</b><p>The two founders stop agreeing on the plan.</p></div>
+    <div class="card" style="left:108mm;top:88.5mm;width:62mm"><b>Month 4</b><p>Decisions stay open. A senior hire isn’t working out.</p></div>
+    <div class="card" style="left:146mm;top:66.5mm;width:50mm"><b>Month 8</b><p>Runway nobody wants to talk about yet.</p></div>
+    <p class="abs mono m12">Month 12</p>
+    <p class="abs mono eg1">Example · one team, one year</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><p class="n">1<u> in </u>10</p><p>founders under stress turn to their investors. The other nine handle it alone.</p><p class="src">Startup Snapshot, 400+ founders, 2023</p></div>
+    <div class="stat"><p class="n">23<u>%</u></p><p>of VC-backed founding teams lose a co-founder within three years.</p><p class="src">Carta, 22,352 founders, 2025</p></div>
+    <div class="stat"><p class="n">92<u>%</u></p><p>of VCs name the team when an investment fails.</p><p class="src">Gompers et al., 885 VCs, 2020</p></div>
+  </div>
+
+  <div class="close1">
+    <p>The team is your biggest risk. <span class="em">It is also the part you see last.</span></p>
+    <span class="mono">What Cadence does →</span>
+  </div>
+</section>
+
+<!-- ============ PAGE 2 · the neutral place in between ============ -->
+<section class="page p2">
+  <div class="top">
+    <div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M28 66 A32 32 0 0 1 92 66 Z" fill="#a8472a"/><line x1="16" y1="76" x2="104" y2="76" stroke="#131c27" stroke-width="6" stroke-linecap="round"/><line x1="30" y1="90" x2="90" y2="90" stroke="#4d7ea8" stroke-width="6" stroke-linecap="round"/><line x1="46" y1="104" x2="74" y2="104" stroke="#4d7ea8" stroke-width="6" stroke-linecap="round"/></svg>Cadence</div>
+    <span class="mono">The independent development arm for VC portfolios</span>
+  </div>
+
+  <p class="mono eb">Cadence · the neutral place in between</p>
+  <h2>A private place for your founders.<br><em>A clear picture for you.</em></h2>
+  <p class="lead">Founders tell Cadence what is really going on, because you cannot see their answers.</p>
+
+  <!-- A · above the waterline: the fund -->
+  <div class="fund">
+    <div>
+      <p class="mono lab">Above the waterline · what your fund gets</p>
+      <ol class="gets">
+        <li><span class="k">1</span><div><h3>See it a year earlier.</h3><p>What your teams struggle with, before it reaches the numbers.</p></div></li>
+        <li><span class="k">2</span><div><h3>Pay only for help that is used.</h3><p>You buy a Sprint only when a team asks for one.</p></div></li>
+        <li><span class="k">3</span><div><h3>Proof you can show.</h3><p>One number per Sprint, start and end. To show your LPs.</p></div></li>
+        <li><span class="k">4</span><div><h3>About an hour of your time.</h3><p>One call, one message, one readout. We do the work.</p></div></li>
+      </ol>
+    </div>
+    <div class="dash">
+      <div class="hd"><b><svg viewBox="0 0 120 120"><path d="M28 66 A32 32 0 0 1 92 66 Z" fill="#e9a07f"/><line x1="16" y1="76" x2="104" y2="76" stroke="#fff" stroke-width="7" stroke-linecap="round"/><line x1="30" y1="92" x2="90" y2="92" stroke="#a7b7c7" stroke-width="7" stroke-linecap="round"/></svg>Portfolio Pulse</b><span>Example data</span></div>
+      <div class="kpis">
+        <div class="kpi imp"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#2a3b4f" stroke-width="4"/><circle cx="20" cy="20" r="16" fill="none" stroke="#5fe0b9" stroke-width="4" stroke-dasharray="83.8 100.5" transform="rotate(-90 20 20)" stroke-linecap="round"/></svg><div><p class="n">5 <small>of 6</small></p><p>moved their number</p></div></div>
+        <div class="kpi"><p class="n">5–9</p><p>teams took part</p></div>
+        <div class="kpi"><p class="n">6</p><p>asked for a Sprint</p></div>
+      </div>
+      <div class="blk"><b>In the company · what teams name as hardest</b>
+        <div class="bar"><em style="font-style:normal">The first senior hires</em><i style="--w:78%"></i><span>7 teams</span></div>
+        <div class="bar lo"><em style="font-style:normal">Runway</em><i style="--w:100%"></i><span>fewer than 5</span></div>
+      </div>
+      <div class="blk"><b>Between the founders · what teams name as hardest</b>
+        <div class="bar"><em style="font-style:normal">How we decide</em><i style="--w:67%"></i><span>6 teams</span></div>
+        <div class="bar"><em style="font-style:normal">Founder load</em><i style="--w:56%"></i><span>5 teams</span></div>
+      </div>
+      <p class="ft"><code>count &lt; 5 → "fewer than 5"</code> · never for investment decisions</p>
+    </div>
+  </div>
+
+  <!-- B · below the waterline: one system, three parts -->
+  <div class="deep">
+    <div class="gate"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Only counts cross this line <i>·</i> five teams or more <i>·</i> never a name, never a word</div>
+    <p class="mono lab">Below the waterline · one system</p>
+    <h3><span class="a">The system finds the problem.</span><span class="b">The people solve it.</span><span>You see what moved.</span></h3>
+    <ul class="fsk">
+      <li><b>Find</b><span><strong>The Check.</strong> 15 minutes, in private.</span></li>
+      <li><b>Solve</b><span><strong>The Sprint.</strong> 6–8 weeks, one number.</span></li>
+      <li><b>Keep</b><span><strong>The rhythm.</strong> Every 3 months, and the lake once a year.</span></li>
+    </ul>
+    <svg class="stack" viewBox="0 0 300 270" aria-hidden="true"><defs><radialGradient id="g1"><stop offset="0" stop-color="#5fe0b9" stop-opacity=".2"/><stop offset="1" stop-color="#5fe0b9" stop-opacity="0"/></radialGradient><radialGradient id="g2"><stop offset="0" stop-color="#e9a07f" stop-opacity=".2"/><stop offset="1" stop-color="#e9a07f" stop-opacity="0"/></radialGradient><radialGradient id="g3"><stop offset="0" stop-color="#a2b9cf" stop-opacity=".2"/><stop offset="1" stop-color="#a2b9cf" stop-opacity="0"/></radialGradient></defs><ellipse cx="150" cy="195.2" rx="150" ry="84" fill="url(#g3)"/><g transform="translate(150 189.2) matrix(.7071 -.3851 .7071 .3851 0 0) translate(-100 -100)"><rect width="200" height="200" rx="16" fill="#a2b9cf" fill-opacity=".13" stroke="#a2b9cf" stroke-width="1"/><g transform="translate(18 18) scale(.82)"><g fill="#a2b9cf"><circle cx="19" cy="37" r="4.2"/><circle cx="37" cy="37" r="4.2"/><circle cx="55" cy="37" r="4.2"/><circle cx="73" cy="37" r="4.2"/><circle cx="91" cy="37" r="4.2"/><circle cx="109" cy="37" r="4.2"/><circle cx="127" cy="37" r="4.2"/><circle cx="145" cy="37" r="4.2"/><circle cx="163" cy="37" r="4.2"/><circle cx="181" cy="37" r="4.2"/><circle cx="19" cy="55" r="4.2"/><circle cx="37" cy="55" r="4.2"/><circle cx="55" cy="55" r="4.2"/><circle cx="73" cy="55" r="4.2"/><circle cx="91" cy="55" r="4.2"/><circle cx="109" cy="55" r="4.2"/><circle cx="127" cy="55" r="4.2"/><circle cx="145" cy="55" r="4.2"/><circle cx="163" cy="55" r="4.2"/><circle cx="181" cy="55" r="4.2"/><circle cx="19" cy="73" r="4.2"/><circle cx="37" cy="73" r="4.2"/><circle cx="55" cy="73" r="4.2"/><circle cx="73" cy="73" r="4.2"/><circle cx="91" cy="73" r="4.2"/><circle cx="109" cy="73" r="4.2"/><circle cx="127" cy="73" r="4.2"/><circle cx="145" cy="73" r="4.2"/><circle cx="163" cy="73" r="4.2"/><circle cx="181" cy="73" r="4.2"/><circle cx="19" cy="91" r="4.2"/><circle cx="37" cy="91" r="4.2"/><circle cx="55" cy="91" r="4.2"/><circle cx="73" cy="91" r="4.2"/><circle cx="91" cy="91" r="4.2"/><circle cx="109" cy="91" r="4.2"/><circle cx="127" cy="91" r="4.2"/><circle cx="145" cy="91" r="4.2"/><circle cx="163" cy="91" r="4.2"/><circle cx="181" cy="91" r="4.2"/><circle cx="19" cy="109" r="4.2"/><circle cx="37" cy="109" r="4.2"/><circle cx="55" cy="109" r="4.2"/><circle cx="73" cy="109" r="4.2"/><circle cx="91" cy="109" r="4.2"/><circle cx="109" cy="109" r="4.2"/><circle cx="127" cy="109" r="4.2"/><circle cx="145" cy="109" r="4.2"/><circle cx="163" cy="109" r="4.2"/><circle cx="181" cy="109" r="4.2"/><circle cx="19" cy="127" r="4.2"/><circle cx="37" cy="127" r="4.2"/><circle cx="55" cy="127" r="4.2"/><circle cx="73" cy="127" r="4.2"/><circle cx="91" cy="127" r="4.2"/><circle cx="109" cy="127" r="4.2"/><circle cx="127" cy="127" r="4.2"/><circle cx="145" cy="127" r="4.2"/><circle cx="163" cy="127" r="4.2"/><circle cx="181" cy="127" r="4.2"/><circle cx="19" cy="145" r="4.2"/><circle cx="37" cy="145" r="4.2"/><circle cx="55" cy="145" r="4.2"/><circle cx="73" cy="145" r="4.2"/><circle cx="91" cy="145" r="4.2"/><circle cx="109" cy="145" r="4.2"/><circle cx="127" cy="145" r="4.2"/><circle cx="145" cy="145" r="4.2"/><circle cx="163" cy="145" r="4.2"/><circle cx="181" cy="145" r="4.2"/><circle cx="19" cy="163" r="4.2"/><circle cx="37" cy="163" r="4.2"/><circle cx="55" cy="163" r="4.2"/><circle cx="73" cy="163" r="4.2"/><circle cx="91" cy="163" r="4.2"/><circle cx="109" cy="163" r="4.2"/><circle cx="127" cy="163" r="4.2"/><circle cx="145" cy="163" r="4.2"/><circle cx="163" cy="163" r="4.2"/><circle cx="181" cy="163" r="4.2"/></g></g></g><ellipse cx="150" cy="140.6" rx="150" ry="84" fill="url(#g2)"/><g transform="translate(150 134.6) matrix(.7071 -.3851 .7071 .3851 0 0) translate(-100 -100)"><rect width="200" height="200" rx="16" fill="#e9a07f" fill-opacity=".13" stroke="#e9a07f" stroke-width="1"/><g transform="translate(18 18) scale(.82)"><g fill="none" stroke="#e9a07f" stroke-width="3"><circle cx="78" cy="100" r="42"/><circle cx="122" cy="100" r="42"/></g><circle cx="100" cy="100" r="5" fill="#e9a07f"/></g></g><ellipse cx="150" cy="86" rx="150" ry="84" fill="url(#g1)"/><g transform="translate(150 80) matrix(.7071 -.3851 .7071 .3851 0 0) translate(-100 -100)"><rect width="200" height="200" rx="16" fill="#5fe0b9" fill-opacity=".13" stroke="#5fe0b9" stroke-width="1"/><g transform="translate(18 18) scale(.82)"><path d="M14 112 H62 L80 62 L104 152 L122 112 H186" fill="none" stroke="#5fe0b9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="112" r="5" fill="#5fe0b9"/><circle cx="186" cy="112" r="5" fill="#5fe0b9"/></g></g></svg>
+    <div class="ly l1" style="top:16mm"><span class="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.5 C10.7 8 13 10.3 18.5 11 C13 11.7 10.7 14 10 19.5 C9.3 14 7 11.7 1.5 11 C7 10.3 9.3 8 10 2.5 Z"/><path d="M19 14.5 C19.3 17 20.5 18.2 23 18.5 C20.5 18.8 19.3 20 19 22.5 C18.7 20 17.5 18.8 15 18.5 C17.5 18.2 18.7 17 19 14.5 Z"/></svg>Powered by AI</span><h4>Cadence Intelligence</h4><p>Finds the problem, and the right person for it.</p></div>
+    <div class="ly l2" style="top:36.4mm"><h4>Founder coaches</h4><p>For what happens between the two founders.</p></div>
+    <div class="ly l3" style="top:51.4mm"><h4>Shadow Leaders</h4><p>About 80 senior experts, for the company itself.</p></div>
+  </div>
+
+  <!-- C · the offer -->
+  <div class="offer">
+    <div>
+      <p class="mono lab">Start here · free · no contract</p>
+      <h3>Your first Portfolio Pulse.<br><span class="em">Free, in about four weeks.</span></h3>
+      <div class="tl">
+        <div><b>Step 1</b><strong>Kickoff call,</strong> 30 minutes.</div>
+        <div><b>Step 2</b><strong>You send one link</strong> to your founders.</div>
+        <div><b>Step 3</b><strong>Two weeks.</strong> Founders do the Check.</div>
+        <div><b>Step 4</b><strong>Your readout,</strong> and a call for up to three teams.</div>
+      </div>
+      <p class="after"><b>After that, it is your decision.</b> You pay only for the Sprints your teams ask for.</p>
+    </div>
+    <div class="me">
+      <blockquote>“The hardest problem in our company was never in the numbers. It was between the two of us.”</blockquote>
+      <div class="by"><img src="../site/img/rodin.jpg" alt=""><p><b>Rodin Affourtit, founder</b>Seven years co-founder and co-CEO of a VC-backed company</p></div>
+      <div class="by two"><img src="../site/img/stefan.jpg" alt=""><p><b>Stefan van Eerde, partner</b>Leads the Shadow Leaders network</p></div>
+      <a class="btn" href="https://cal.com/founderscadence/30min-cadence">Book 30 minutes →</a>
+      <p class="c">founderscadence.com/pulse · pulse@founderscadence.com</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
