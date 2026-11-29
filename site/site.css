@@ -1304,3 +1304,6 @@ body::after{content:"";position:fixed;inset:0;z-index:200;background:var(--d3,#1
 /* next: who is behind it, two quotes of equal weight */
 @media (min-width:1001px){.hx-people{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hx-person blockquote{font-size:clamp(24px,2.4vw,36px)}
+
+/* small orange labels on dark blue: a touch lighter so they pass the contrast norm (4.5:1) */
+.deep .ix,.deep .eb,.hx-mid-pin .hx-who{color:#efab8c}
