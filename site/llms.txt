@@ -1,0 +1,28 @@
+# Cadence
+
+> Cadence (founderscadence.com) is an independent, neutral place between venture funds and their founding teams, based in Barcelona. Founders tell Cadence what is really going on, in private. Cadence helps them solve it, one problem at a time, with someone who has solved it before. Funds see the pattern across their portfolio, never a team.
+
+## How it works
+- The Check: each founder does a private check of about fifteen minutes with an AI interviewer, then gets a free conversation with a person.
+- The Sprint: six to eight weeks on one problem, with one goal and one number measured at the start and the end. A founder coach leads when the problem is between the founders; an expert leads when it is in the company.
+- The check-in: fifteen minutes every three months.
+- The weekend: once a year, a few founding pairs spend three days at a lakehouse on Lake Banyoles, near Barcelona.
+
+## Who helps
+- Founder coaches and a certified psychologist, for what happens between the founders: how they decide, who does what, where they want the company to go, founder load and burnout.
+- The Shadow Leaders network: about 80 senior experts who have built, scaled and sold companies, led by Stefan van Eerde, for company problems such as runway, the first sales hire, the senior team and the first managers.
+
+## For funds
+- A free Portfolio Pulse: founders take the Check, the fund gets a thirty-minute readout.
+- Funds only see counts across five teams or more. Never a team, a founder or a word.
+- Prices are shared in person.
+
+## Pages
+- [For funds](https://founderscadence.com/)
+- [For founders](https://founderscadence.com/founders)
+- [The method](https://founderscadence.com/method)
+- [Portfolio Pulse](https://founderscadence.com/pulse)
+- [The weekend](https://founderscadence.com/weekend)
+- [Trust and data](https://founderscadence.com/trust)
+- [About](https://founderscadence.com/about)
+- [Contact](https://founderscadence.com/contact)

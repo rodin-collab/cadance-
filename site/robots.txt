@@ -1,3 +1,5 @@
 User-agent: *
 Disallow: /partner.html
 Disallow: /partner
+
+Sitemap: https://founderscadence.com/sitemap.xml
