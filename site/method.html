@@ -611,6 +611,13 @@
 .mzc .btn-line:hover{background:#fff;color:var(--d3)}
 .mzc-band .mz-lake{margin-top:18px;font-size:16px}
 @media (min-width:1001px){.mzc{grid-template-columns:minmax(0,1fr) auto;gap:40px}}
+/* founder coaches card: who helps with what, and the burnout line */
+.mz-net.fc li{grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 16px}
+.mz-net.fc li span{white-space:nowrap}
+.mz-safe{display:flex;align-items:center;gap:10px;margin-top:auto;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.5);font-size:15px;line-height:1.4;color:var(--ink)}
+.mz-safe svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--clay);stroke-width:1.8;stroke-linejoin:round}
+@media (max-width:900px){.mz-net.fc li{grid-template-columns:minmax(0,1fr)}.mz-net.fc li span{white-space:normal}}
+.mz-net.fc li b{font-size:clamp(21px,1.8vw,26px);line-height:1.15}.mz-net.fc li{padding-block:13px}
 </style>
 </head>
 <body>
@@ -813,12 +820,14 @@
         <svg class="mz-two" viewBox="0 0 120 80" fill="none" stroke="var(--clay)" stroke-width="2.5" aria-hidden="true"><circle cx="44" cy="40" r="30"/><circle cx="76" cy="40" r="30"/></svg>
         <p class="mz-lab">For the two of you</p>
         <h3>Founder coaches</h3>
-        <p class="mz-body">Experienced coaches who work with founding teams on what happens between the founders:</p>
+        <p class="mz-body">Experienced coaches and a certified psychologist who work with founding teams on what happens between the founders:</p>
         <ul>
-          <li><b>How you decide</b></li>
-          <li><b>Who does what</b></li>
-          <li><b>Where you want the company to go</b></li>
+          <li><b>How you decide</b><span>Founder coach</span></li>
+          <li><b>Who does what</b><span>Founder coach</span></li>
+          <li><b>Where you want the company to go</b><span>Founder coach</span></li>
+          <li><b>Founder load and burnout</b><span>Certified psychologist</span></li>
         </ul>
+        <p class="mz-safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 16.6 12 21 12 21z"/></svg>Signs of burnout go straight to a person, privately.</p>
       </article>
     </div>
     <p class="mz-match" data-rv>Matched by a person who knows your problem. One session first; more only if it fits.</p>
