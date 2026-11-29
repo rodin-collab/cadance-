@@ -294,6 +294,13 @@ h1 em,h2 em,.em{color:var(--clay);font-style:italic}
 .dash .hd .qs{background:none;padding:0;margin-left:auto;margin-right:2.4mm;display:flex;gap:.8mm}
 .dash .hd .qs i{font:500 5.6pt/1 var(--mono);letter-spacing:.06em;font-style:normal;color:var(--panel-mute);border:1px solid var(--panel-line);border-radius:1.2mm;padding:.9mm 1.4mm}
 .dash .hd .qs i.on{color:#062019;background:var(--signal);border-color:var(--signal)}
+
+/* ===== consistency pass: nothing runs over or spills past what it belongs to ===== */
+.g1{overflow:hidden}
+.card{box-shadow:0 3mm 6mm -4mm rgba(0,8,20,.7)}
+.m12{right:39.5mm;top:43.2mm}
+.me .c{white-space:normal;font-size:5.6pt;line-height:1.5;letter-spacing:.03em}
+.tl::before{right:calc(25% - 3.85mm)}
 </style>
 </head>
 <body>
@@ -331,7 +338,7 @@ h1 em,h2 em,.em{color:var(--clay);font-style:italic}
         <clipPath id="sky1"><rect width="210" height="40"/></clipPath>
       </defs>
       <g clip-path="url(#sky1)"><circle cx="29" cy="40" r="15" fill="#a8472a"/></g>
-      <path d="M0 40 V36 C28 32 52 34 78 37 C110 31 150 32 210 37 V40 Z" fill="#a8c3d8" opacity=".5"/>
+      <path d="M0 40 V36 C28 32 52 34 78 37 C110 31 150 32 210 37 V40 Z" fill="#cfdae2"/>
       <rect y="40" width="210" height="88" fill="url(#w1)"/>
       <ellipse cx="29" cy="42" rx="52" ry="14" fill="url(#sh)"/>
       <g stroke="#f0f4f8" stroke-width=".25" opacity=".14" stroke-linecap="round"><line x1="0" y1="58" x2="48" y2="58"/><line x1="150" y1="52" x2="210" y2="52"/><line x1="8" y1="92" x2="58" y2="92"/><line x1="160" y1="110" x2="210" y2="110"/></g>
@@ -339,6 +346,8 @@ h1 em,h2 em,.em{color:var(--clay);font-style:italic}
       <!-- guides: each quarter, from the deck down to the problem -->
       <g stroke="#131c27" stroke-width=".25" stroke-dasharray=".9 1.1" opacity=".45"><line x1="66" y1="20.5" x2="66" y2="40"/><line x1="104" y1="20.5" x2="104" y2="40"/><line x1="142" y1="20.5" x2="142" y2="40"/></g>
       <g stroke="#f0f4f8" stroke-width=".25" stroke-dasharray=".9 1.1" opacity=".4"><line x1="66" y1="77" x2="66" y2="102"/><line x1="104" y1="40" x2="104" y2="84"/><line x1="142" y1="40" x2="142" y2="62"/></g>
+      <!-- the waterline sits behind the curve, the arrow and the dots -->
+      <line x1="0" y1="40" x2="210" y2="40" stroke="#131c27" stroke-width=".7"/>
       <!-- the problem, rising for a year -->
       <path d="M12 123 C40 119 52 110 66 104 S92 94 104 86 S130 74 142 64 S170 52 180 40" fill="none" stroke="#e9a07f" stroke-width="4.5" stroke-linecap="round" opacity=".16"/>
       <path d="M12 123 C40 119 52 110 66 104 S92 94 104 86 S130 74 142 64 S170 52 180 40" fill="none" stroke="url(#cv)" stroke-width="1" stroke-linecap="round"/>
@@ -348,21 +357,20 @@ h1 em,h2 em,.em{color:var(--clay);font-style:italic}
       <circle cx="180" cy="40" r="4.2" fill="#a8472a" opacity=".25"/><circle cx="180" cy="40" r="2.2" fill="#a8472a" stroke="#fff" stroke-width=".5"/>
       <!-- the boat -->
       <g transform="translate(29 40) scale(.2)"><circle cx="-17" cy="-52" r="9" fill="#131c27"/><path d="M-33 -24 A16 16 0 0 1 -1 -24 Z" fill="#131c27"/><circle cx="17" cy="-52" r="9" fill="#4d7ea8"/><path d="M1 -24 A16 16 0 0 1 33 -24 Z" fill="#4d7ea8"/><path d="M-62 -24 H62 L46 -1 H-46 Z" fill="#131c27"/></g>
-      <line x1="0" y1="40" x2="210" y2="40" stroke="#131c27" stroke-width=".7"/>
     </svg>
 
     <p class="abs mono lab-a">Above the waterline · what you see: the board deck</p>
     <div class="chip" style="left:49mm"><b>Q1</b><span>On plan</span></div>
     <div class="chip" style="left:87mm"><b>Q2</b><span>On plan</span></div>
     <div class="chip" style="left:125mm"><b>Q3</b><span>On plan</span></div>
-    <div class="chip miss" style="left:163mm"><b>Q4</b><span>Plan missed</span></div>
+    <div class="chip miss" style="left:161mm"><b>Q4</b><span>Plan missed</span></div>
     <p class="abs hear">The first time<br>you hear about it.</p>
 
     <p class="abs mono lab-b">Below the waterline · what founders carry alone</p>
     <p class="abs big-b">By the time it shows in the numbers, <em>it started a year ago.</em></p>
-    <div class="card" style="left:70mm;top:106.5mm;width:60mm"><b>Month 0</b><p>Growth stalls. One founder wants to pivot, the other doesn’t.</p></div>
-    <div class="card" style="left:108mm;top:88.5mm;width:62mm"><b>Month 4</b><p>Nobody on the team has pivoted a company before.</p></div>
-    <div class="card" style="left:146mm;top:66.5mm;width:50mm"><b>Month 8</b><p>The pivot drags on. Runway is shrinking.</p></div>
+    <div class="card" style="left:70mm;top:107.6mm;width:58mm"><b>Month 0</b><p>Growth stalls. One founder wants to pivot, the other doesn’t.</p></div>
+    <div class="card" style="left:108mm;top:86.6mm;width:62mm"><b>Month 4</b><p>Nobody on the team has pivoted a company before.</p></div>
+    <div class="card" style="left:146mm;top:65.6mm;width:50mm"><b>Month 8</b><p>The pivot drags on. Runway is shrinking.</p></div>
     <p class="abs mono m12">Month 12</p>
     <p class="abs mono eg1">Example · a pivot nobody helped with</p>
   </div>
@@ -457,7 +465,7 @@ h1 em,h2 em,.em{color:var(--clay);font-style:italic}
       <div class="by"><img src="../site/img/rodin.jpg" alt=""><p><b>Rodin Affourtit, founder</b>Seven years co-founder and co-CEO of a VC-backed company</p></div>
       <div class="by two"><img src="../site/img/stefan.jpg" alt=""><p><b>Stefan van Eerde, partner</b>Leads the Shadow Leaders network</p></div>
       <a class="btn" href="https://cal.com/founderscadence/30min-cadence">Book 30 minutes →</a>
-      <p class="c">founderscadence.com/pulse · pulse@founderscadence.com</p>
+      <p class="c">founderscadence.com/pulse<br>pulse@founderscadence.com</p>
     </div>
   </div>
 </section>
