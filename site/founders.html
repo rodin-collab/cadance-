@@ -139,11 +139,13 @@
 
 /* free, why, closing */
 .fx-free p{font:400 clamp(28px,4vw,60px)/1.06 var(--display);letter-spacing:-.016em;color:var(--ink);max-width:21em;text-wrap:balance}
-.fx-why{display:grid;gap:22px;align-items:start}
-.fx-why img{width:clamp(84px,10vw,148px);height:clamp(84px,10vw,148px);border-radius:50%;object-fit:cover}
-.fx-why blockquote{font:400 clamp(30px,4.6vw,72px)/1.04 var(--display);letter-spacing:-.02em;color:var(--ink);text-wrap:balance;max-width:17em}
+#why{padding-block:clamp(56px,7vw,104px)}
+.fx-why{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px clamp(18px,2.4vw,40px);align-items:start}
+.fx-why img{width:clamp(64px,7vw,104px);height:clamp(64px,7vw,104px);border-radius:50%;object-fit:cover}
+.fx-why .eb{font:500 11.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--clay);margin-bottom:14px}
+.fx-why blockquote{font:400 clamp(24px,3vw,46px)/1.1 var(--display);letter-spacing:-.015em;color:var(--ink);text-wrap:pretty}
+.fx-why p.by{margin-top:16px;font-size:15px}
 .fx-why p b{color:var(--ink);font-weight:600}
-@media (min-width:901px){.fx-why{grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4vw,64px)}}
 .btn-ink{background:var(--ink);color:var(--paper)}
 .btn-ink:hover{background:#000}
 
@@ -480,12 +482,12 @@
 
 <section class="band sec" id="why">
   <div class="wrap">
-    <header class="hd"><h2 class="h3" data-rv>Why this exists</h2></header>
     <div class="fx-why" data-rv>
       <img src="img/rodin.jpg" alt="Rodin Affourtit" width="300" height="300" loading="lazy">
-      <div class="stack-l">
+      <div>
+        <h2 class="eb">Why this exists</h2>
         <blockquote>“For years my co-founder and I drifted, slowly, without saying it. Most of it could have been talked about much earlier. I built the place I wish we’d had.”</blockquote>
-        <p class="hx-body"><b>Rodin Affourtit</b>, seven years co-founder and co-CEO of a VC-backed company, founder of Cadence</p>
+        <p class="hx-body by"><b>Rodin Affourtit</b>, seven years co-founder and co-CEO of a VC-backed company, founder of Cadence</p>
       </div>
     </div>
   </div>
