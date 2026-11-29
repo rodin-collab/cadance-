@@ -281,7 +281,9 @@ h1 em,h2 em,.em{color:var(--clay);font-style:italic}
 /* ===== v9 · the loop: measured every three months ===== */
 .loop{position:absolute;left:var(--m);right:var(--m);top:102.6mm;height:7mm}
 .loop svg{width:100%;height:100%;display:block}
-.loopt{position:absolute;left:50%;top:103.4mm;transform:translateX(-50%);display:flex;align-items:center;gap:1.8mm;background:var(--paper);padding:0 3mm;font:500 8.8pt/1.2 var(--sans);color:var(--ink);white-space:nowrap}
+.loopt{position:absolute;left:calc(var(--m) + 30mm);right:calc(var(--m) + 30mm);top:104.1mm;height:4mm;display:flex;align-items:center;gap:1.8mm;font:500 8.8pt/1.2 var(--sans);color:var(--ink);white-space:nowrap}
+.loopt::before,.loopt::after{content:"";flex:1;height:0;border-top:.35mm solid var(--clay)}
+.loopt::before{margin-right:1.4mm}.loopt::after{margin-left:1.4mm}
 .loopt svg{width:3.6mm;height:3.6mm;fill:none;stroke:var(--clay);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .loopt em{font-style:normal;color:var(--clay)}
 .p1 .eb.why{top:113mm}
@@ -314,7 +316,7 @@ h1 em,h2 em,.em{color:var(--clay);font-style:italic}
     <li><span class="k">3</span><div><h3>See what moved.</h3><p>What your portfolio struggles with, and what changed. Never a team.</p><b>The Portfolio Pulse</b></div></li>
   </ol>
 
-  <div class="loop" aria-hidden="true"><svg viewBox="0 0 180 7" preserveAspectRatio="none"><path d="M150 0 V3.5 H30 V.8" fill="none" stroke="#a8472a" stroke-width=".35"/><path d="M28.6 2.4 L30 .5 L31.4 2.4" fill="none" stroke="#a8472a" stroke-width=".35" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="loop" aria-hidden="true"><svg viewBox="0 0 180 7" preserveAspectRatio="none"><path d="M150 0 V3.5 M30 3.5 V.8" fill="none" stroke="#a8472a" stroke-width=".35"/><path d="M28.6 2.4 L30 .5 L31.4 2.4" fill="none" stroke="#a8472a" stroke-width=".35" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <p class="loopt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.6h-4.6"/></svg>Measured again every three months. <em>You see the trend, not a snapshot.</em></p>
   <p class="mono eb why">Why · the blind spot after the deal</p>
   <p class="whyh">You invested in the team. <em>After the deal, you only see the numbers.</em></p>
