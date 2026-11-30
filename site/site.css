@@ -1312,3 +1312,8 @@ body::after{content:"";position:fixed;inset:0;z-index:200;background:var(--d3,#1
 .what{justify-self:start;display:inline-flex;align-items:center;gap:10px;padding:7px 15px 7px 11px;border:1px solid var(--line);border-radius:999px;background:var(--raised);font:500 clamp(13.5px,1.25vw,16px)/1.3 var(--sans);color:var(--ink);box-shadow:0 8px 20px -14px rgba(20,30,40,.35)}
 .what svg{width:20px;height:20px;flex:none}
 .what b{font-weight:600;color:var(--clay)}
+
+/* fund home, step 3: a quiet link from the lake photo to the weekend page */
+.wk-go{left:auto;right:16px;text-decoration:none;background:rgba(19,28,39,.72);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .25s}
+.wk-go i{font-style:normal;display:inline-block;transition:transform .25s}
+.wk-go:hover{background:var(--clay)}.wk-go:hover i{transform:translateX(3px)}
