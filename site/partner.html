@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
 <style>
-.rf-hero .h1{max-width:15em}
+.rf-hero .h1{max-width:none;font-size:clamp(40px,4.7vw,74px);line-height:.98}
 .rf-or{font-size:15px;color:var(--mute)}
 .rf-how .h2,.rf-rules .h2,.rf-faq .h2,.rf-end .h2{margin-top:10px}
 .rf-steps{display:grid;gap:18px;margin-top:clamp(28px,3vw,44px)}
@@ -33,11 +33,27 @@
 .rf-qs p{margin-top:10px;max-width:36em}
 .rf-end .wrap{display:flex;flex-direction:column;gap:24px}
 @media (max-width:900px){.split,.split.w57{grid-template-columns:minmax(0,1fr)}}
+
+.rf-hero-in{display:grid;gap:12px;align-items:center}
+.rf-hero-text{padding-bottom:0}
+.rf-art{border-radius:0 0 26px 26px;overflow:hidden}
+.rf-art svg{width:100%;height:auto;display:block}
+@media (min-width:1001px){.rf-hero-in{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px)}.rf-hero-text{padding-bottom:clamp(36px,4vw,60px)}}
+@media (max-width:1000px){.rf-art{max-width:520px;margin-bottom:clamp(28px,4vw,48px)}}
+.rf-top{display:flex;justify-content:space-between;align-items:flex-start}
+.rf-ico{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#f6e2d8;color:var(--clay)}
+.rf-ico .ri{width:30px;height:30px}
+.rf-ico.dk{background:rgba(233,160,127,.16);color:var(--sun);margin-bottom:6px}
+.rf-steps li.hl{background:var(--clay);border-color:var(--clay);color:#f6d9cc}
+.rf-steps li.hl .h3{color:#fff}.rf-steps li.hl .n{color:#f6d9cc}
+.rf-steps li.hl .rf-ico{background:rgba(255,255,255,.16);color:#fff}
+.rf-list li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:start}
+.rf-list .ri.sm{width:26px;height:26px;color:var(--clay);margin-top:1px}
 </style>
 </head>
 <body>
 <script>try{if(sessionStorage.getItem('tide'))document.documentElement.classList.add('arrive')}catch(e){}</script><div class="page" data-page="partner"><header class="top"><a class="skip" href="#main">Skip to content</a><div class="wrap top-in"><a class="brand" href="index.html" aria-label="Cadence, home"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M28 66 A32 32 0 0 1 92 66 Z" fill="var(--clay)"/><line x1="16" y1="76" x2="104" y2="76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="30" y1="90" x2="90" y2="90" stroke="var(--water)" stroke-width="6" stroke-linecap="round"/><line x1="46" y1="104" x2="74" y2="104" stroke="var(--water)" stroke-width="6" stroke-linecap="round"/></svg>Cadence</a><nav class="nav" aria-label="Site"><a href="index.html">For funds</a><a href="founders.html">For founders</a><a href="method.html">The method</a><a href="weekend.html">The weekend</a><a href="trust.html">Trust</a><a href="about.html">About</a></nav><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div><div class="top-prog" aria-hidden="true"><i></i><svg class="top-boat" viewBox="0 0 26 14"><path d="M1 5 H25 L21 13 H5 Z" fill="currentColor"/><circle cx="10" cy="3" r="2.4" fill="currentColor"/><circle cx="16" cy="3" r="2.4" fill="currentColor"/></svg></div></header><div class="sheet"><nav aria-label="Menu"><a href="index.html">For funds</a><a href="founders.html">For founders</a><a href="method.html">The method</a><a href="weekend.html">The weekend</a><a href="trust.html">Trust</a><a href="about.html">About</a><a href="contact.html" >Contact</a></nav><p>The pattern, never the person.</p></div><main id="main"><section class="band chero rf-hero">
-  <div class="wrap hero-in">
+  <div class="wrap rf-hero-in"><div class="hero-in rf-hero-text">
     <p class="eb">Partner introductions · by invitation</p>
     <h1 class="h1">Know a fund or a founding team that should meet Cadence? <em>Earn 15% of their first year.</em></h1>
     <p class="ld">For people VCs and founders trust: LPs, advisers, Shadow Leaders experts, former partners. One email from you, and we take it from there.</p>
@@ -47,6 +63,32 @@
     </div>
     <p class="rf-or">Prefer to talk first? <a class="lk" href="https://cal.com/founderscadence/30min-cadence" target="_blank" rel="noopener">Book 30 minutes with Rodin</a></p>
   </div>
+    <div class="rf-art" aria-hidden="true">
+      <svg viewBox="0 0 520 380">
+        <defs><radialGradient id="rfg"><stop offset="0" stop-color="#e9a07f" stop-opacity=".45"/><stop offset="1" stop-color="#e9a07f" stop-opacity="0"/></radialGradient>
+        <linearGradient id="rfw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e587c"/><stop offset="1" stop-color="#102a44"/></linearGradient>
+        <clipPath id="rfs"><rect width="520" height="250"/></clipPath></defs>
+        <g clip-path="url(#rfs)"><circle cx="300" cy="250" r="150" fill="url(#rfg)"/><circle cx="300" cy="250" r="70" fill="#a8472a"/></g>
+        <path d="M0 250 V238 C90 228 170 232 260 240 C350 226 440 228 520 238 V250 Z" fill="#cfdae2"/>
+        <rect y="250" width="520" height="130" rx="0" fill="url(#rfw)"/>
+        <g stroke="#e9a07f" stroke-width="5" stroke-linecap="round"><line x1="250" y1="268" x2="350" y2="268"/><line x1="272" y1="284" x2="328" y2="284" opacity=".5"/></g>
+        <line x1="0" y1="250" x2="520" y2="250" stroke="#131c27" stroke-width="3"/>
+        <!-- you, on the shore -->
+        <g transform="translate(70 250)"><circle cx="0" cy="-62" r="13" fill="#131c27"/><path d="M-22 -26 A22 22 0 0 1 22 -26 Z" fill="#131c27"/><rect x="-24" y="-26" width="48" height="26" rx="4" fill="#131c27"/></g>
+        <!-- the boat: a fund or a founding team -->
+        <g transform="translate(300 250) scale(.9)"><circle cx="-17" cy="-52" r="9" fill="#131c27"/><path d="M-33 -24 A16 16 0 0 1 -1 -24 Z" fill="#131c27"/><circle cx="17" cy="-52" r="9" fill="#4d7ea8"/><path d="M1 -24 A16 16 0 0 1 33 -24 Z" fill="#4d7ea8"/><path d="M-62 -24 H62 L46 -1 H-46 Z" fill="#131c27"/></g>
+        <!-- Cadence, the house on the far shore -->
+        <g transform="translate(458 238)"><path d="M-34 0 V-26 L0 -46 L34 -26 V0 Z" fill="#f3dc97"/><path d="M-40 -24 L0 -50 L40 -24" fill="none" stroke="#a8472a" stroke-width="7" stroke-linejoin="round"/><rect x="-8" y="-18" width="16" height="18" fill="#131c27"/></g>
+        <!-- the introduction: an arc with an envelope -->
+        <path d="M86 170 C150 70 250 60 290 150" fill="none" stroke="#a8472a" stroke-width="2.6" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <path d="M312 150 C350 80 420 90 452 168" fill="none" stroke="#a8472a" stroke-width="2.6" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <g transform="translate(176 84) rotate(-8)"><rect x="-30" y="-20" width="60" height="40" rx="6" fill="#fbf9f4" stroke="#131c27" stroke-width="2.6"/><path d="M-28 -17 L0 4 L28 -17" fill="none" stroke="#131c27" stroke-width="2.6" stroke-linejoin="round"/></g>
+        <!-- 15% -->
+        <g transform="translate(412 70)"><circle r="40" fill="#a8472a"/><text y="9" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="32" fill="#fff">15%</text></g>
+        <g font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.6" fill="#5a6673"><text x="70" y="276" text-anchor="middle" fill="#d0dce8">YOU</text><text x="458" y="276" text-anchor="middle" fill="#d0dce8">CADENCE</text></g>
+      </svg>
+    </div>
+  </div>
 </section>
 
 <section class="band sec-s rf-how">
@@ -54,9 +96,9 @@
     <p class="eb">How it works</p>
     <h2 class="h2">Three steps. <em>No forms.</em></h2>
     <ol class="rf-steps">
-      <li><span class="n">1</span><h3 class="h3">Send one email.</h3><p>Introduce the fund or the founders to Rodin, with <b>intros@founderscadence.com</b> in copy. The buttons above open a ready-made text you can change. That email is your registration.</p></li>
-      <li><span class="n">2</span><h3 class="h3">We take it from there.</h3><p>Within two working days you get a short confirmation from us. We book the call and keep you posted at three moments: call held, first step started, client.</p></li>
-      <li><span class="n">3</span><h3 class="h3">You earn 15%.</h3><p>Of everything the client pays in their first twelve months, for any service: Sprints, the weekend, anything else. Paid within 30 days of each payment we receive.</p></li>
+      <li><div class="rf-top"><span class="rf-ico"><svg class="ri" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="12" width="34" height="24" rx="4"/><path d="M8 14 L24 26 L40 14"/></svg></span><span class="n">1</span></div><h3 class="h3">Send one email.</h3><p>Introduce the fund or the founders to Rodin, with <b>intros@founderscadence.com</b> in copy. The buttons above open a ready-made text you can change. That email is your registration.</p></li>
+      <li><div class="rf-top"><span class="rf-ico"><svg class="ri" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22 L14 14 L22 18 L28 14 L42 22"/><path d="M14 14 L6 22 L18 34 a3 3 0 0 0 4 0 l2-2"/><path d="M42 22 L30 34 a3 3 0 0 1-4 0 l-8-8"/><path d="M22 30 l4 4"/></svg></span><span class="n">2</span></div><h3 class="h3">We take it from there.</h3><p>Within two working days you get a short confirmation from us. We book the call and keep you posted at three moments: call held, first step started, client.</p></li>
+      <li class="hl"><div class="rf-top"><span class="rf-ico"><svg class="ri" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M18.5 30 L29.5 18"/><circle cx="19" cy="19.5" r="2.4"/><circle cx="29" cy="28.5" r="2.4"/></svg></span><span class="n">3</span></div><h3 class="h3">You earn 15%.</h3><p>Of everything the client pays in their first twelve months, for any service: Sprints, the weekend, anything else. Paid within 30 days of each payment we receive.</p></li>
     </ol>
   </div>
 </section>
@@ -69,8 +111,8 @@
       <p class="ld">A platform, a method and senior specialists, working as one system. Founders tell it what they won’t tell their investor. It finds what holds each company back, and puts the right specialist on it.</p>
     </div>
     <ul class="rf-two">
-      <li><p class="eb">A fund</p><h3 class="h3">Starts with a free Portfolio Pulse.</h3><p>About an hour of the fund’s time. They see what their portfolio struggles with, never a team.</p></li>
-      <li><p class="eb">A founding team</p><h3 class="h3">Starts with a free Check.</h3><p>Fifteen minutes, in private. Then help from a coach or a senior specialist when they want it.</p></li>
+      <li><span class="rf-ico dk"><svg class="ri" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="34" height="32" rx="4"/><path d="M7 17 H41"/><circle cx="15" cy="25" r="2"/><circle cx="24" cy="25" r="2"/><circle cx="33" cy="25" r="2"/><circle cx="15" cy="33" r="2"/><circle cx="24" cy="33" r="2"/><circle cx="33" cy="33" r="2"/></svg></span><p class="eb">A fund</p><h3 class="h3">Starts with a free Portfolio Pulse.</h3><p>About an hour of the fund’s time. They see what their portfolio struggles with, never a team.</p></li>
+      <li><span class="rf-ico dk"><svg class="ri" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="15" r="5"/><circle cx="31" cy="15" r="5"/><path d="M8 34 a9 9 0 0 1 18 0"/><path d="M22 34 a9 9 0 0 1 18 0"/><path d="M6 38 H42 L38 44 H10 Z"/></svg></span><p class="eb">A founding team</p><h3 class="h3">Starts with a free Check.</h3><p>Fifteen minutes, in private. Then help from a coach or a senior specialist when they want it.</p></li>
     </ul>
   </div>
 </section>
@@ -82,12 +124,12 @@
       <h2 class="h2">Short, <em>and fair.</em></h2>
     </div>
     <ul class="rf-list">
-      <li><b>First introduction counts.</b> A registration is valid for six months. If we were already talking to them, we tell you straight away.</li>
-      <li><b>Only paid work counts.</b> The free Pulse and the free Check earn nothing on their own.</li>
-      <li><b>No fee from the inside.</b> No commission for people who work at, or invest in, the fund or company they introduce.</li>
-      <li><b>Open about it.</b> You tell the people you introduce that you receive a referral fee. The ready-made text already says so.</li>
-      <li><b>Their data stays theirs.</b> You hear that they became a client and what they paid. Never a team, a result or a word.</li>
-      <li><b>One page to sign.</b> A short partner agreement before your first payout.</li>
+      <li><svg class="ri sm" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 L28 16 L38 17 L30 24 L33 34 L24 28 L15 34 L18 24 L10 17 L20 16 Z"/></svg><span><b>First introduction counts.</b> A registration is valid for six months. If we were already talking to them, we tell you straight away.</span></li>
+      <li><svg class="ri sm" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M18.5 30 L29.5 18"/><circle cx="19" cy="19.5" r="2.4"/><circle cx="29" cy="28.5" r="2.4"/></svg><span><b>Only paid work counts.</b> The free Pulse and the free Check earn nothing on their own.</span></li>
+      <li><svg class="ri sm" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M13 13 L35 35"/></svg><span><b>No fee from the inside.</b> No commission for people who work at, or invest in, the fund or company they introduce.</span></li>
+      <li><svg class="ri sm" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="5"/><path d="M4 24 C10 14 17 10 24 10 S38 14 44 24 C38 34 31 38 24 38 S10 34 4 24 Z"/></svg><span><b>Open about it.</b> You tell the people you introduce that you receive a referral fee. The ready-made text already says so.</span></li>
+      <li><svg class="ri sm" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="20" width="28" height="20" rx="3"/><path d="M16 20 V14 a8 8 0 0 1 16 0 v6"/><circle cx="24" cy="30" r="2.5"/></svg><span><b>Their data stays theirs.</b> You hear that they became a client and what they paid. Never a team, a result or a word.</span></li>
+      <li><svg class="ri sm" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6 H30 L38 14 V42 H14 Z"/><path d="M30 6 V14 H38"/><path d="M19 32 c3-5 5 3 8-2 s3 2 6 1"/></svg><span><b>One page to sign.</b> A short partner agreement before your first payout.</span></li>
     </ul>
   </div>
 </section>
