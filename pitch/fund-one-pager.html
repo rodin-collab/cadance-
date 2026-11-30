@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cadence for funds</title>
+<style>
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;src:url(../site/fonts/instrument-serif-latin.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:100 900;src:url(../site/fonts/inter-tight-latin.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;src:url(../site/fonts/jetbrains-mono-latin.woff2) format("woff2")}
+:root{
+  --paper:#f3efe7;--raised:#fbf9f4;--line:#d9d1c1;--ink:#131c27;--body:#434f5c;--mute:#5a6673;
+  --clay:#a8472a;--sun:#e9a07f;--water:#4d7ea8;--ok:#3f8a5e;
+  --d1:#2e587c;--d2:#23486a;--d3:#183958;--d4:#102a44;
+  --on-deep:#f0f4f8;--on-deep-2:#d0dce8;--on-deep-3:#a2b9cf;
+  --panel:#0e1926;--signal:#5fe0b9;
+  --display:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --m:15mm;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#c9c6bf}
+body{font:400 9.4pt/1.45 var(--sans);color:var(--body);-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.page{width:210mm;height:297mm;margin:0 auto;background:var(--paper);position:relative;overflow:hidden}
+@media print{html,body{background:none}}
+.abs{position:absolute}
+.mono{font:500 6.6pt/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+em{font-style:italic;color:var(--clay)}
+
+/* header */
+.top{position:absolute;left:var(--m);right:var(--m);top:10mm;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:2.2mm;font:400 16pt/1 var(--display);color:var(--ink)}
+.brand svg{width:7.5mm;height:7.5mm}
+.top .mono{color:var(--mute)}
+
+/* 1 · what we are */
+.glow{position:absolute;right:-40mm;top:-30mm;width:150mm;height:150mm;border-radius:50%;background:radial-gradient(circle,rgba(233,160,127,.30),rgba(233,160,127,0) 68%)}
+.eb{position:absolute;left:var(--m);top:25mm;color:var(--clay);display:flex;align-items:center;gap:3mm}
+.eb::before{content:"";width:9mm;height:1.2pt;background:currentColor}
+h1{position:absolute;left:var(--m);right:var(--m);top:30mm;font:400 35pt/.98 var(--display);color:var(--ink);letter-spacing:-.02em}
+.lead{position:absolute;left:var(--m);top:57.5mm;width:172mm;font-size:11pt;line-height:1.45;color:var(--body)}
+
+/* 2 · the problem */
+.lake{position:absolute;left:0;right:0;top:75mm;height:62mm}
+.lake svg{position:absolute;inset:0;width:100%;height:100%}
+.lake .la{left:var(--m);top:1mm;color:var(--mute)}
+.chip{position:absolute;top:5.5mm;width:23mm;height:10.5mm;background:var(--raised);border:1px solid var(--line);border-radius:2.2mm;padding:1.9mm 2.6mm;box-shadow:0 4mm 7mm -5mm rgba(20,30,40,.35)}
+.chip b{display:block;font:500 5.6pt/1 var(--mono);letter-spacing:.12em;color:var(--mute)}
+.chip span{display:flex;align-items:center;gap:1.4mm;margin-top:1.6mm;font:600 8pt/1 var(--sans);color:var(--ink);white-space:nowrap}
+.chip span::before{content:"";width:1.8mm;height:1.8mm;border-radius:50%;background:var(--ok);flex:none}
+.chip.miss{background:var(--clay);border-color:var(--clay)}
+.chip.miss b{color:#f6d9cc}.chip.miss span{color:#fff}.chip.miss span::before{background:#fff}
+.lake .lb{left:var(--m);top:26mm;color:var(--on-deep-3)}
+.lake .lh{left:var(--m);top:31mm;width:78mm;font:400 17pt/1.05 var(--display);color:#fff;letter-spacing:-.012em}
+.lake .lh em{color:var(--sun)}
+.lake .st{left:var(--m);top:49mm;width:84mm;font-size:8pt;line-height:1.35;color:var(--on-deep-2)}
+.lake .st b{font:400 12pt/1 var(--display);color:#fff;margin-right:1mm}
+.lake .st small{display:block;font:400 5.6pt/1.4 var(--mono);color:var(--on-deep-3);margin-top:.6mm;letter-spacing:.02em}
+.lake .eg{right:var(--m);bottom:2.4mm;color:var(--on-deep-3);font-size:5.6pt}
+
+/* 3 · how it works */
+.how{position:absolute;left:var(--m);right:var(--m);top:144mm}
+.how .eb2{color:var(--clay);display:flex;align-items:center;gap:3mm}
+.how .eb2::before{content:"";width:9mm;height:1.2pt;background:currentColor}
+.how h2{font:400 22pt/1.02 var(--display);color:var(--ink);letter-spacing:-.016em;margin-top:2mm}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:3.2mm;margin-top:4.6mm}
+.steps li{list-style:none;display:grid;grid-template-columns:6.5mm 1fr;gap:1.4mm;background:var(--raised);border:1px solid var(--line);border-radius:2.6mm;padding:2.8mm 3mm 3mm;box-shadow:0 4mm 8mm -6mm rgba(20,30,40,.3)}
+.steps .k{font:italic 400 18pt/.9 var(--display);color:var(--clay)}
+.steps h3{font:400 12.6pt/1.05 var(--display);color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+.steps p{font-size:7.9pt;line-height:1.33;margin-top:1mm}
+.steps b{display:inline-block;margin-top:1.6mm;font:600 5.3pt/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--clay);border:1px solid var(--clay);border-radius:99px;padding:.9mm 1.7mm}
+.loopt{display:flex;align-items:center;gap:1.8mm;margin:2.6mm 30mm 0;font:500 8.4pt/1.2 var(--sans);color:var(--ink);white-space:nowrap}
+.loopt::before,.loopt::after{content:"";flex:1;border-top:.3mm solid var(--clay)}
+.loopt svg{width:3.4mm;height:3.4mm;fill:none;stroke:var(--clay);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.loopt i{font-style:normal;color:var(--clay)}
+
+/* the three parts */
+.sys{position:absolute;left:0;right:0;top:200.5mm;height:44mm;background:linear-gradient(180deg,#14304b,var(--panel) 75%)}
+.sys .stack{position:absolute;left:16mm;top:2mm;width:44mm;height:39.6mm}
+.parts{position:absolute;left:68mm;right:var(--m);top:5mm;display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
+.parts li{list-style:none;position:relative;padding-left:5.6mm}
+.parts li::before{content:"";position:absolute;left:.4mm;top:1.6mm;width:2.4mm;height:2.4mm;border-radius:.6mm;border:1.1pt solid var(--pc);background:color-mix(in srgb,var(--pc) 30%,transparent);transform:rotate(45deg)}
+.parts li.a{--pc:var(--signal)}.parts li.b{--pc:var(--sun)}.parts li.c{--pc:var(--on-deep-3)}
+.parts h3{font:400 13pt/1.05 var(--display);color:#fff;letter-spacing:-.01em}
+.parts p{font-size:7.8pt;line-height:1.35;color:var(--on-deep-2);margin-top:1.2mm}
+.ai{display:inline-flex;align-items:center;gap:1mm;margin-top:1.6mm;font:600 5.2pt/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#062019;background:var(--signal);border-radius:99px;padding:.9mm 1.9mm .9mm 1.4mm;box-shadow:0 0 3mm rgba(95,224,185,.4)}
+.ai svg{width:2.5mm;height:2.5mm;fill:#062019}
+.roles{display:flex;flex-wrap:wrap;gap:.9mm;margin-top:1.6mm}
+.roles span{font:600 5pt/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff;border:1px solid rgba(162,185,207,.7);background:rgba(162,185,207,.18);border-radius:99px;padding:.9mm 1.5mm;white-space:nowrap}
+.priv{position:absolute;left:68mm;right:var(--m);bottom:3.6mm;display:flex;align-items:center;gap:1.8mm;font:500 5.8pt/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--on-deep-3)}
+.priv svg{width:2.8mm;height:2.8mm;fill:none;stroke:var(--signal);stroke-width:2.4;flex:none}
+.priv b{color:var(--signal);font-weight:500}
+
+/* 4 · the offer */
+.offer{position:absolute;left:var(--m);right:var(--m);top:252mm;bottom:8mm;display:grid;grid-template-columns:1fr 62mm;gap:8mm;align-items:start}
+.offer .lab{color:var(--clay)}
+.offer h3{font:400 18pt/1.04 var(--display);color:var(--ink);letter-spacing:-.014em;margin-top:1.6mm}
+.gets{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:3.6mm}
+.gets div{border-top:1.2pt solid var(--ink);padding-top:1.8mm}
+.gets h4{font:400 11pt/1.08 var(--display);color:var(--ink)}
+.gets p{font-size:7.5pt;line-height:1.3;margin-top:.7mm}
+.me{background:var(--raised);border:1px solid var(--line);border-radius:3mm;padding:3mm 3.4mm}
+.by{display:flex;align-items:center;gap:2.2mm}
+.by+.by{margin-top:1.6mm}
+.by img{width:7.6mm;height:7.6mm;border-radius:50%;object-fit:cover;flex:none}
+.by p{font-size:6.8pt;line-height:1.28}
+.by p b{display:block;color:var(--ink);font-weight:600;font-size:7.4pt}
+.btn{display:block;margin-top:2.6mm;text-align:center;background:var(--clay);color:#fff;border-radius:99px;padding:2.5mm 3mm;font:600 9pt/1 var(--sans)}
+</style>
+</head>
+<body>
+<section class="page">
+  <div class="glow"></div>
+  <div class="top">
+    <div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M28 66 A32 32 0 0 1 92 66 Z" fill="#a8472a"/><line x1="16" y1="76" x2="104" y2="76" stroke="#131c27" stroke-width="6" stroke-linecap="round"/><line x1="30" y1="90" x2="90" y2="90" stroke="#4d7ea8" stroke-width="6" stroke-linecap="round"/><line x1="46" y1="104" x2="74" y2="104" stroke="#4d7ea8" stroke-width="6" stroke-linecap="round"/></svg>Cadence</div>
+    <span class="mono">For VC funds · founderscadence.com</span>
+  </div>
+
+  <!-- 1 · what we are -->
+  <p class="mono eb">What we are</p>
+  <h1>The independent development arm<br><em>for VC portfolios.</em></h1>
+  <p class="lead">Founders tell us what they won’t tell their investor. One system finds what holds your portfolio companies back, and solves it with senior specialists.</p>
+
+  <!-- 2 · the problem -->
+  <div class="lake">
+    <svg viewBox="0 0 210 62" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e587c"/><stop offset=".6" stop-color="#1f4466"/><stop offset="1" stop-color="#0f2740"/></linearGradient>
+        <linearGradient id="cv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#e9a07f" stop-opacity=".2"/><stop offset=".4" stop-color="#e9a07f"/><stop offset="1" stop-color="#f6c3aa"/></linearGradient>
+      </defs>
+      <path d="M0 22 V19.5 C30 17.5 60 18.5 90 20 C130 17 170 17.5 210 20 V22 Z" fill="#cfdae2"/>
+      <rect y="22" width="210" height="40" fill="url(#w)"/>
+      <g stroke="#131c27" stroke-width=".22" stroke-dasharray=".8 1" opacity=".45"><line x1="107.5" y1="16" x2="107.5" y2="22"/><line x1="132.5" y1="16" x2="132.5" y2="22"/><line x1="157.5" y1="16" x2="157.5" y2="22"/></g>
+      <g stroke="#f0f4f8" stroke-width=".22" stroke-dasharray=".8 1" opacity=".35"><line x1="107.5" y1="22" x2="107.5" y2="52"/><line x1="132.5" y1="22" x2="132.5" y2="44.5"/><line x1="157.5" y1="22" x2="157.5" y2="35"/></g>
+      <line x1="0" y1="22" x2="210" y2="22" stroke="#131c27" stroke-width=".6"/>
+      <path d="M96 60 C102 57 104 54 107.5 52 S126 47 132.5 44.5 S150 38.5 157.5 35 S176 27 183.5 22" fill="none" stroke="#e9a07f" stroke-width="3.6" stroke-linecap="round" opacity=".16"/>
+      <path d="M96 60 C102 57 104 54 107.5 52 S126 47 132.5 44.5 S150 38.5 157.5 35 S176 27 183.5 22" fill="none" stroke="url(#cv)" stroke-width=".85" stroke-linecap="round"/>
+      <g fill="#e9a07f" stroke="#fff" stroke-width=".35"><circle cx="107.5" cy="52" r="1.25"/><circle cx="132.5" cy="44.5" r="1.25"/><circle cx="157.5" cy="35" r="1.25"/></g>
+      <path d="M183.5 22 V16.6" stroke="#a8472a" stroke-width=".85" stroke-linecap="round"/>
+      <path d="M181.7 18.6 L183.5 16 L185.3 18.6" fill="none" stroke="#a8472a" stroke-width=".85" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="183.5" cy="22" r="3.4" fill="#a8472a" opacity=".22"/><circle cx="183.5" cy="22" r="1.8" fill="#a8472a" stroke="#fff" stroke-width=".45"/>
+    </svg>
+    <p class="abs mono la">What you see · the board deck</p>
+    <div class="chip" style="left:96mm"><b>Q1</b><span>On plan</span></div>
+    <div class="chip" style="left:121mm"><b>Q2</b><span>On plan</span></div>
+    <div class="chip" style="left:146mm"><b>Q3</b><span>On plan</span></div>
+    <div class="chip miss" style="left:171.5mm"><b>Q4</b><span>Plan missed</span></div>
+    <p class="abs mono lb">What founders carry alone</p>
+    <p class="abs lh">By the time it shows in the numbers,<br><em>it started a year ago.</em></p>
+    <p class="abs st"><b>1 in 10</b>founders under stress turns to their investor. The other nine handle it alone.<small>Startup Snapshot, 400+ founders, 2023</small></p>
+    <p class="abs mono eg">Example · one team, one year</p>
+  </div>
+
+  <!-- 3 · how it works -->
+  <div class="how">
+    <p class="mono eb2">How it works</p>
+    <h2>One system. <em>It finds the problem, then solves it.</em></h2>
+    <ol class="steps">
+      <li><span class="k">1</span><div><h3>Find it early.</h3><p>A private 15-minute check-up with every founder.</p><b>The Check</b></div></li>
+      <li><span class="k">2</span><div><h3>Solve it with specialists.</h3><p>Six to eight weeks on one problem. Or three days at the lake to go deeper.</p><b>The Sprint</b></div></li>
+      <li><span class="k">3</span><div><h3>See what moved.</h3><p>What your portfolio struggles with, and what changed. Never a team.</p><b>The Portfolio Pulse</b></div></li>
+    </ol>
+    <p class="loopt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.6h-4.6"/></svg>Measured again every three months. <i>You see the trend, not a snapshot.</i></p>
+  </div>
+
+  <div class="sys">
+    <svg class="stack" viewBox="0 0 300 270" aria-hidden="true"><defs><radialGradient id="g1"><stop offset="0" stop-color="#5fe0b9" stop-opacity=".2"/><stop offset="1" stop-color="#5fe0b9" stop-opacity="0"/></radialGradient><radialGradient id="g2"><stop offset="0" stop-color="#e9a07f" stop-opacity=".2"/><stop offset="1" stop-color="#e9a07f" stop-opacity="0"/></radialGradient><radialGradient id="g3"><stop offset="0" stop-color="#a2b9cf" stop-opacity=".2"/><stop offset="1" stop-color="#a2b9cf" stop-opacity="0"/></radialGradient></defs><ellipse cx="150" cy="195.2" rx="150" ry="84" fill="url(#g3)"/><g transform="translate(150 189.2) matrix(.7071 -.3851 .7071 .3851 0 0) translate(-100 -100)"><rect width="200" height="200" rx="16" fill="#a2b9cf" fill-opacity=".13" stroke="#a2b9cf" stroke-width="1"/><g transform="translate(18 18) scale(.82)"><g fill="#a2b9cf"><circle cx="19" cy="37" r="4.2"/><circle cx="37" cy="37" r="4.2"/><circle cx="55" cy="37" r="4.2"/><circle cx="73" cy="37" r="4.2"/><circle cx="91" cy="37" r="4.2"/><circle cx="109" cy="37" r="4.2"/><circle cx="127" cy="37" r="4.2"/><circle cx="145" cy="37" r="4.2"/><circle cx="163" cy="37" r="4.2"/><circle cx="181" cy="37" r="4.2"/><circle cx="19" cy="55" r="4.2"/><circle cx="37" cy="55" r="4.2"/><circle cx="55" cy="55" r="4.2"/><circle cx="73" cy="55" r="4.2"/><circle cx="91" cy="55" r="4.2"/><circle cx="109" cy="55" r="4.2"/><circle cx="127" cy="55" r="4.2"/><circle cx="145" cy="55" r="4.2"/><circle cx="163" cy="55" r="4.2"/><circle cx="181" cy="55" r="4.2"/><circle cx="19" cy="73" r="4.2"/><circle cx="37" cy="73" r="4.2"/><circle cx="55" cy="73" r="4.2"/><circle cx="73" cy="73" r="4.2"/><circle cx="91" cy="73" r="4.2"/><circle cx="109" cy="73" r="4.2"/><circle cx="127" cy="73" r="4.2"/><circle cx="145" cy="73" r="4.2"/><circle cx="163" cy="73" r="4.2"/><circle cx="181" cy="73" r="4.2"/><circle cx="19" cy="91" r="4.2"/><circle cx="37" cy="91" r="4.2"/><circle cx="55" cy="91" r="4.2"/><circle cx="73" cy="91" r="4.2"/><circle cx="91" cy="91" r="4.2"/><circle cx="109" cy="91" r="4.2"/><circle cx="127" cy="91" r="4.2"/><circle cx="145" cy="91" r="4.2"/><circle cx="163" cy="91" r="4.2"/><circle cx="181" cy="91" r="4.2"/><circle cx="19" cy="109" r="4.2"/><circle cx="37" cy="109" r="4.2"/><circle cx="55" cy="109" r="4.2"/><circle cx="73" cy="109" r="4.2"/><circle cx="91" cy="109" r="4.2"/><circle cx="109" cy="109" r="4.2"/><circle cx="127" cy="109" r="4.2"/><circle cx="145" cy="109" r="4.2"/><circle cx="163" cy="109" r="4.2"/><circle cx="181" cy="109" r="4.2"/><circle cx="19" cy="127" r="4.2"/><circle cx="37" cy="127" r="4.2"/><circle cx="55" cy="127" r="4.2"/><circle cx="73" cy="127" r="4.2"/><circle cx="91" cy="127" r="4.2"/><circle cx="109" cy="127" r="4.2"/><circle cx="127" cy="127" r="4.2"/><circle cx="145" cy="127" r="4.2"/><circle cx="163" cy="127" r="4.2"/><circle cx="181" cy="127" r="4.2"/><circle cx="19" cy="145" r="4.2"/><circle cx="37" cy="145" r="4.2"/><circle cx="55" cy="145" r="4.2"/><circle cx="73" cy="145" r="4.2"/><circle cx="91" cy="145" r="4.2"/><circle cx="109" cy="145" r="4.2"/><circle cx="127" cy="145" r="4.2"/><circle cx="145" cy="145" r="4.2"/><circle cx="163" cy="145" r="4.2"/><circle cx="181" cy="145" r="4.2"/><circle cx="19" cy="163" r="4.2"/><circle cx="37" cy="163" r="4.2"/><circle cx="55" cy="163" r="4.2"/><circle cx="73" cy="163" r="4.2"/><circle cx="91" cy="163" r="4.2"/><circle cx="109" cy="163" r="4.2"/><circle cx="127" cy="163" r="4.2"/><circle cx="145" cy="163" r="4.2"/><circle cx="163" cy="163" r="4.2"/><circle cx="181" cy="163" r="4.2"/></g></g></g><ellipse cx="150" cy="140.6" rx="150" ry="84" fill="url(#g2)"/><g transform="translate(150 134.6) matrix(.7071 -.3851 .7071 .3851 0 0) translate(-100 -100)"><rect width="200" height="200" rx="16" fill="#e9a07f" fill-opacity=".13" stroke="#e9a07f" stroke-width="1"/><g transform="translate(18 18) scale(.82)"><g fill="none" stroke="#e9a07f" stroke-width="3"><circle cx="78" cy="100" r="42"/><circle cx="122" cy="100" r="42"/></g><circle cx="100" cy="100" r="5" fill="#e9a07f"/></g></g><ellipse cx="150" cy="86" rx="150" ry="84" fill="url(#g1)"/><g transform="translate(150 80) matrix(.7071 -.3851 .7071 .3851 0 0) translate(-100 -100)"><rect width="200" height="200" rx="16" fill="#5fe0b9" fill-opacity=".13" stroke="#5fe0b9" stroke-width="1"/><g transform="translate(18 18) scale(.82)"><path d="M14 112 H62 L80 62 L104 152 L122 112 H186" fill="none" stroke="#5fe0b9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="112" r="5" fill="#5fe0b9"/><circle cx="186" cy="112" r="5" fill="#5fe0b9"/></g></g></svg>
+    <ol class="parts">
+      <li class="a"><h3>Cadence Intelligence</h3><p>The platform. Finds the problem and the right person to solve it.</p><span class="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.5 C10.7 8 13 10.3 18.5 11 C13 11.7 10.7 14 10 19.5 C9.3 14 7 11.7 1.5 11 C7 10.3 9.3 8 10 2.5 Z"/><path d="M19 14.5 C19.3 17 20.5 18.2 23 18.5 C20.5 18.8 19.3 20 19 22.5 C18.7 20 17.5 18.8 15 18.5 C17.5 18.2 18.7 17 19 14.5 Z"/></svg>Powered by AI</span></li>
+      <li class="b"><h3>Founder coaches</h3><p>For what happens between the founders.</p></li>
+      <li class="c"><h3>Senior specialists</h3><p>About 80, from the Shadow Leaders network.</p><p class="roles"><span>CFO</span><span>AI architect</span><span>Sales lead</span><span>M&amp;A</span></p></li>
+    </ol>
+    <p class="priv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Private for founders, <b>so they are honest</b> · you see counts from five teams up, never a team</span></p>
+  </div>
+
+  <!-- 4 · the offer -->
+  <div class="offer">
+    <div>
+      <p class="mono lab">Start here · free · no contract</p>
+      <h3>Start with a free Portfolio Pulse. <em>In about four weeks.</em></h3>
+      <div class="gets">
+        <div><h4>See it earlier.</h4><p>Before it reaches the numbers.</p></div>
+        <div><h4>Pay only for what is used.</h4><p>A Sprint only when a team asks.</p></div>
+        <div><h4>Proof you can show.</h4><p>One number per Sprint. For your LPs.</p></div>
+      </div>
+    </div>
+    <div class="me">
+      <div class="by"><img src="../site/img/rodin.jpg" alt=""><p><b>Rodin Affourtit, founder</b>Seven years co-founder and co-CEO of a VC-backed company</p></div>
+      <div class="by"><img src="../site/img/stefan.jpg" alt=""><p><b>Stefan van Eerde, partner</b>Exited founder, founder of the Shadow Leaders network</p></div>
+      <a class="btn" href="https://cal.com/founderscadence/30min-cadence">Book 30 minutes →</a>
+    </div>
+  </div>
+</section>
+</body>
+</html>
