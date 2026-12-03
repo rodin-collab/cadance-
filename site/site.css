@@ -1317,3 +1317,8 @@ body::after{content:"";position:fixed;inset:0;z-index:200;background:var(--d3,#1
 .wk-go{left:auto;right:16px;text-decoration:none;background:rgba(19,28,39,.72);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .25s}
 .wk-go i{font-style:normal;display:inline-block;transition:transform .25s}
 .wk-go:hover{background:var(--clay)}.wk-go:hover i{transform:translateX(3px)}
+
+/* 3 Dec: home hero. The lake no longer slides up behind the text on wide, short screens. */
+@media (min-width:901px){
+.hx-lake{margin-top:clamp(8px,1.6vh,20px);min-height:max(min(42vh,34vw),27vw)}
+}
