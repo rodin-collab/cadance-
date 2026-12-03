@@ -1318,5 +1318,7 @@ body::after{content:"";position:fixed;inset:0;z-index:200;background:var(--d3,#1
 .wk-go i{font-style:normal;display:inline-block;transition:transform .25s}
 .wk-go:hover{background:var(--clay)}.wk-go:hover i{transform:translateX(3px)}
 
-/* 3 Dec: home hero. The text lines up on the right, so the short last line sits over the light sky, away from the house. */
-@media (min-width:901px){.hx-hero-sub .ld{text-align:right}}
+/* 3 Dec: home hero. On desktop the house and tree are a little smaller, on the same spot on the shore, so they stay clear of the text. */
+@media (min-width:901px){.hx-house{transform:translate(40px,90px) scale(.62) translate(62px,177px) scale(.72) translate(-62px,-177px)}}
+/* the lines stay aligned left; only the short last line ("never a team.") goes to the right, over the light sky */
+@media (min-width:901px){.hx-hero-sub .ld{text-align:left;text-align-last:right}}
