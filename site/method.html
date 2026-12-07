@@ -642,6 +642,22 @@
 .me-svg .sb{opacity:0}.me-svg .sb rect,.me-svg .sb path{fill:#f4f7fa}
 .me-dust circle{fill:var(--signal);pointer-events:none}.me-dust .p0{filter:drop-shadow(0 0 6px var(--signal))}
 </style>
+<style>
+/* 7 Dec: founder circles block under the two networks */
+.mz-ci{margin-top:16px;background:#dcebe4;--ink:#131c27;--accent:#1f7a5c;--line:rgba(19,28,39,.16);padding:clamp(22px,2.4vw,36px) clamp(24px,2.8vw,44px);gap:14px}
+.mz-ci>*{position:relative;z-index:1}
+.mz-ci>.mz-ci-ic{position:absolute;z-index:0;top:50%;right:-70px;width:clamp(240px,24vw,340px);height:auto;transform:translateY(-50%);opacity:.1;pointer-events:none}
+.mz-ci-ic .ring{fill:none;stroke:#1f7a5c;stroke-width:1.5;stroke-dasharray:3 5}
+.mz-ci-ic circle:not(.ring){fill:#1f7a5c}.mz-ci-ic circle.p{fill:var(--clay)}
+.mz-ci-t{display:flex;flex-direction:column;gap:10px}
+.mz-ci h3{font-size:clamp(30px,3vw,46px)}
+.mz-ci .mz-body{max-width:34em}
+.mz-ci ul{margin-top:0}
+.mz-ci li{padding-block:9px}
+.mz-ci li span{color:#4a5866}
+@media (min-width:901px){.mz-ci{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}}
+@media (max-width:900px){.mz-ci>.mz-ci-ic{top:-70px;right:-70px;width:220px;transform:none}}
+</style>
 </head>
 <body>
 <script>try{if(sessionStorage.getItem('tide'))document.documentElement.classList.add('arrive')}catch(e){}</script><div class="page" data-page="method"><header class="top"><a class="skip" href="#main">Skip to content</a><div class="wrap top-in"><a class="brand" href="index.html" aria-label="Cadence, home"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M28 66 A32 32 0 0 1 92 66 Z" fill="var(--clay)"/><line x1="16" y1="76" x2="104" y2="76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><line x1="30" y1="90" x2="90" y2="90" stroke="var(--water)" stroke-width="6" stroke-linecap="round"/><line x1="46" y1="104" x2="74" y2="104" stroke="var(--water)" stroke-width="6" stroke-linecap="round"/></svg>Cadence</a><nav class="nav" aria-label="Site"><a href="index.html">For funds</a><a href="founders.html">For founders</a><a href="method.html" aria-current="page">The method</a><a href="weekend.html">The weekend</a><a href="trust.html">Trust</a><a href="about.html">About</a></nav><a class="btn btn-clay btn-sm" href="https://app.founderscadence.com/start" target="_blank" rel="noopener">Start your free Check</a><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div><div class="top-prog" aria-hidden="true"><i></i><svg class="top-boat" viewBox="0 0 26 14"><path d="M1 5 H25 L21 13 H5 Z" fill="currentColor"/><circle cx="10" cy="3" r="2.4" fill="currentColor"/><circle cx="16" cy="3" r="2.4" fill="currentColor"/></svg></div></header><div class="sheet"><nav aria-label="Menu"><a href="index.html">For funds</a><a href="founders.html">For founders</a><a href="method.html" aria-current="page">The method</a><a href="weekend.html">The weekend</a><a href="trust.html">Trust</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav><a class="btn btn-clay" href="https://app.founderscadence.com/start" target="_blank" rel="noopener">Start your free Check</a><p>The pattern, never the person.</p></div><main id="main"><section class="mz-hero mz-night mz-grid mh1" id="top">
@@ -848,6 +864,20 @@
         <p class="mz-safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 16.6 12 21 12 21z"/></svg>Running on empty? You talk to a person, not a form. Privately, and never shared with your fund.</p>
       </article>
     </div>
+
+    <article class="mz-net mz-ci" data-rv>
+      <svg class="mz-ci-ic" viewBox="0 0 120 120" aria-hidden="true"><circle class="ring" cx="60" cy="60" r="42"/><circle cx="60.0" cy="18.0" r="9"/><circle cx="92.8" cy="33.8" r="9"/><circle cx="100.9" cy="69.3" r="9"/><circle class="p" cx="78.2" cy="97.8" r="9"/><circle class="p" cx="41.8" cy="97.8" r="9"/><circle cx="19.1" cy="69.3" r="9"/><circle cx="27.2" cy="33.8" r="9"/></svg>
+      <div class="mz-ci-t">
+        <p class="mz-lab">With other founders</p>
+        <h3>Founder circles</h3>
+        <p class="mz-body">A small group of founders with the same problem. Near the end of a Sprint you bring your new plan. They push back and ask the hard questions, so you test it before you commit to it.</p>
+      </div>
+      <ul>
+        <li><b>Who is in it</b><span>Founders with the same problem</span></li>
+        <li><b>When</b><span>Near the end of a Sprint</span></li>
+        <li><b>What they hear</b><span>Only what you choose to tell them</span></li>
+      </ul>
+    </article>
     <p class="mz-match" data-rv>Matched by a person who knows your problem. One session first; more only if it fits.</p>
   </div>
 </section>
