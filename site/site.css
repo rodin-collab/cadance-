@@ -1322,3 +1322,16 @@ body::after{content:"";position:fixed;inset:0;z-index:200;background:var(--d3,#1
 @media (min-width:901px){.hx-house{transform:translate(40px,90px) scale(.62) translate(62px,177px) scale(.72) translate(-62px,-177px)}}
 /* the lines stay aligned left; only the short last line ("never a team.") goes to the right, over the light sky */
 @media (min-width:901px){.hx-hero-sub .ld{text-align:left;text-align-last:right}}
+
+/* 7 Dec: Pulse readout. Rough shares, a clay tick for the Cadence average, an arrow for what is rising. */
+.bar i{position:relative}
+.ds .bar i,.hx-pulse .bar i{overflow:visible}
+.bar i .tk{position:absolute;top:-4px;width:2px;height:16px;border-radius:1px;background:var(--sun);z-index:1}
+.bar em .up,.dash-f .up,.panel-f .up{color:var(--sun);font-weight:500}
+@media (min-width:901px){.ds-two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.dash-f .df-k,.panel-f .df-k{display:inline-flex;align-items:center;gap:8px}
+.dash-f .df-k svg,.panel-f .df-k svg{width:16px;height:16px}
+.dash-f .df-lock,.panel-f .df-lock{color:var(--signal)}
+.tk-key{display:inline-block;width:2px;height:14px;border-radius:1px;background:var(--sun)}
+.panel-f:has(.df-k){display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.dq-hard>.lab{display:flex;flex-direction:row;align-items:center;gap:8px}.dq-hard>.lab svg{width:20px;height:20px;flex:none}
