@@ -1409,3 +1409,10 @@ body::after{content:"";position:fixed;inset:0;z-index:200;background:var(--d3,#1
 .foot-tp svg{width:15px;height:15px;margin-right:7px}
 .foot-tp:hover{color:var(--sun)}
 @media (max-width:760px){.tp{grid-template-columns:1fr;padding:118px 22px 22px;margin-top:64px}.tp-pages{left:22px;top:-46px;bottom:auto;width:96px;height:132px}.tp .btn{justify-self:start}.chero .tp{margin-top:72px}}
+
+/* home hero: keep the waterline below the text on wide, short screens */
+@media (min-width:901px){.hx-lake{margin-top:0;min-height:max(min(42vh,34vw),calc(20vw + 56px))}}
+/* home hero: one "Watch the film" button replaces "See how it works" */
+.btn-film svg{width:14px;height:14px;fill:currentColor;flex:none}
+.btn-film small{font:500 12px/1 var(--mono);letter-spacing:.06em;opacity:.7}
+@media (max-width:900px){.hx-hero-sub .btn-film{border:1.5px solid var(--ink);min-height:52px;padding:0 24px;border-radius:999px;background:transparent;align-self:flex-start}}
