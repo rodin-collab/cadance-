@@ -948,8 +948,8 @@ body::after{content:"";position:fixed;inset:0;z-index:200;background:var(--d3,#1
 .hx-hero{min-height:calc(100svh - var(--top));display:flex;flex-direction:column}
 .hx-hero-in{gap:clamp(14px,2.6vh,30px);padding-block:clamp(16px,3.6vh,48px) 0}
 .hx-h1{font-size:clamp(52px,min(6.9vw,11.6vh),132px);line-height:.93;letter-spacing:-.028em;max-width:none}
-.hx-hero-sub{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:clamp(28px,4vw,72px)}
-.hx-hero-sub .ld{max-width:33em}
+.hx-hero-sub{gap:26px}
+.hx-hero-sub .ld{max-width:38em}
 .hx-hero-sub .row{flex-wrap:nowrap;flex:none}
 .hx-lake{flex:1;height:auto;min-height:min(42vh,34vw);margin-top:clamp(-20px,-1.5vh,-6px)}
 .hx-tagl{font-size:12px;padding:9px 13px}
@@ -1321,7 +1321,6 @@ body::after{content:"";position:fixed;inset:0;z-index:200;background:var(--d3,#1
 /* 3 Dec: home hero. On desktop the house and tree are a little smaller, on the same spot on the shore, so they stay clear of the text. */
 @media (min-width:901px){.hx-house{transform:translate(40px,90px) scale(.62) translate(62px,177px) scale(.72) translate(-62px,-177px)}}
 /* the lines stay aligned left; only the short last line ("never a team.") goes to the right, over the light sky */
-@media (min-width:901px){.hx-hero-sub .ld{text-align:left;text-align-last:right}}
 
 /* 7 Dec: Pulse readout. Rough shares, a clay tick for the Cadence average, an arrow for what is rising. */
 .bar i{position:relative}
@@ -1413,9 +1412,7 @@ body::after{content:"";position:fixed;inset:0;z-index:200;background:var(--d3,#1
 /* home hero: keep the waterline below the text on wide, short screens */
 @media (min-width:901px){.hx-lake{margin-top:0;min-height:max(min(42vh,34vw),calc(20vw + 56px))}}
 /* home hero: one "Watch the film" button replaces "See how it works" */
-.btn-film svg{width:14px;height:14px;fill:currentColor;flex:none}
-.btn-film small{font:500 12px/1 var(--mono);letter-spacing:.06em;opacity:.7}
-@media (max-width:900px){.hx-hero-sub .btn-film{border:1.5px solid var(--ink);min-height:52px;padding:0 24px;border-radius:999px;background:transparent;align-self:flex-start}}
+
 /* film: compact row on the page, video opens in a pop-up player */
 .fl-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);align-items:center;gap:clamp(28px,5vw,80px)}
 .fl-row .fl-hd{margin:0;max-width:520px;justify-items:start}
@@ -1441,3 +1438,17 @@ html.fl-open{overflow:hidden}
 @keyframes flIn{from{opacity:0;transform:scale(.98)}}
 @keyframes flFade{from{opacity:0}}
 @media (max-width:900px){.fl-row{grid-template-columns:1fr}.fl-row .fl-hd{max-width:none}.fl-pop{width:100vw}.fl-box{border-radius:0}.fl-x{right:12px}}
+/* home hero: text and buttons stacked on the left, round play button with a slow ripple */
+.hx-hero-sub .row{align-items:center;gap:clamp(20px,2.4vw,30px)}
+.btn-film{display:inline-flex;align-items:center;gap:14px;color:var(--ink);font:600 16px/1.2 var(--sans);text-decoration:none}
+.btn-film:hover{color:var(--clay)}
+.btn-film .pl{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--clay);flex:none;transition:transform .3s var(--ease)}
+.btn-film .pl svg{position:relative;z-index:1;width:16px;height:16px;margin-left:3px;fill:#fff}
+.btn-film .pl::before,.btn-film .pl::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--clay);opacity:0;animation:pl-rip 3s cubic-bezier(.2,.6,.3,1) infinite}
+.btn-film .pl::after{animation-delay:1.5s}
+@keyframes pl-rip{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.9);opacity:0}}
+.btn-film:hover .pl,.btn-film:focus-visible .pl{transform:scale(1.08)}
+.btn-film:focus-visible{outline:3px solid var(--sun);outline-offset:6px;border-radius:999px}
+.btn-film .fv{display:flex;flex-direction:column;gap:5px;text-align:left}
+.btn-film .fv small{font:500 12px/1 var(--mono);letter-spacing:.06em;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.btn-film .pl::before,.btn-film .pl::after{animation:none}}
