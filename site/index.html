@@ -32,7 +32,7 @@
     <h1 class="h1 hx-h1">Only one in ten founders calls their investor when it gets hard.</h1>
     <div class="hx-hero-sub">
       <p class="ld">Cadence is where the other nine go. Founders tell us what is really going on, in private. We help them solve it. You see the pattern across your portfolio, never a team.</p>
-      <div class="fl-cta"><div class="row"><a class="btn btn-clay" href="pulse.html">Start a free Portfolio Pulse <i>→</i></a><a class="btn btn-line btn-film" href="#film" data-film-go><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch the film <small>1:47</small></a></div></div>
+      <div class="fl-cta"><div class="row"><a class="btn btn-clay" href="pulse.html">Start a free Portfolio Pulse <i>→</i></a><a class="btn btn-line btn-film" href="#film" data-film-go><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>See how it works <small>1:49</small></a></div></div>
     </div>
   </div>
   <div class="hx-lake">
@@ -124,20 +124,21 @@
 
 <section class="band fl sec" id="film">
   <div class="wrap">
-    <header class="fl-hd"><h2 class="h2" data-rv>Cadence in under two minutes.</h2><p class="ld" data-rv>What happens after the deal, why most founders handle it alone, and what Cadence does about it.</p></header>
-    <div class="fl-frame" data-rv>
-      <video class="fl-v" src="img/cadence-film.mp4" poster="img/film-poster.jpg" preload="none" playsinline controls width="1280" height="720"></video>
-      <button class="fl-play" type="button" hidden><span class="fl-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span>Play the film <small>1:47</small></span></button>
+    <div class="fl-row">
+      <header class="fl-hd"><h2 class="h2" data-rv>Cadence in under two minutes.</h2><p class="ld" data-rv>What happens after the deal, why most founders handle it alone, and what Cadence does about it.</p><a class="btn btn-film-d" href="img/cadence-film%20small%20web.mp4" data-film-go data-rv><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>See how it works <small>1:49</small></a></header>
+      <a class="fl-thumb" href="img/cadence-film%20small%20web.mp4" data-film-go data-rv aria-label="See how it works, 1 minute 49"><img src="img/film-poster.jpg" alt="" width="1280" height="720" loading="lazy"><span class="fl-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></a>
     </div>
 <aside class="tp" aria-label="Cadence on two pages"><div class="tp-pages" aria-hidden="true"><img src="img/two-pager.jpg" alt="" width="260" height="368" loading="lazy"><img src="img/two-pager.jpg" alt="" width="260" height="368" loading="lazy"></div><p class="tp-t"><b>Prefer to read? Cadence on two pages.</b><span>What Cadence does, what your fund sees and how to start.</span><small>PDF, 2 pages</small></p><a class="btn btn-clay" href="/cadence-two-pager.pdf" download="Cadence-two-pager.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the two-pager</a></aside>
   </div>
+<dialog class="fl-pop" aria-label="See how it works"><button class="fl-x" type="button" aria-label="Close the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="fl-box"><video class="fl-v" src="img/cadence-film%20small%20web.mp4" poster="img/film-poster.jpg" preload="none" playsinline controls width="1280" height="720"></video></div></dialog>
 <script>
-(function(){var s=document.getElementById('film'),v=s.querySelector('video'),b=s.querySelector('.fl-play');
-v.removeAttribute('controls');b.hidden=false;
-function go(){s.classList.add('on');v.controls=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}
-b.addEventListener('click',go);
-document.querySelectorAll('[data-film-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});go()})});
-v.addEventListener('ended',function(){s.classList.remove('on');v.controls=false;v.load()});
+(function(){var d=document.querySelector('.fl-pop');if(!d||!d.showModal)return;var v=d.querySelector('video'),r=document.documentElement;
+function open(e){e.preventDefault();r.classList.add('fl-open');d.showModal();var p=v.play();if(p&&p.catch)p.catch(function(){})}
+document.querySelectorAll('[data-film-go]').forEach(function(a){a.addEventListener('click',open)});
+d.querySelector('.fl-x').addEventListener('click',function(){d.close()});
+d.addEventListener('click',function(e){if(e.target===d)d.close()});
+d.addEventListener('close',function(){v.pause();r.classList.remove('fl-open')});
+v.addEventListener('ended',function(){d.close();v.currentTime=0});
 })();
 </script>
 </section>
