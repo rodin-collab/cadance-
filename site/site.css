@@ -1416,3 +1416,28 @@ body::after{content:"";position:fixed;inset:0;z-index:200;background:var(--d3,#1
 .btn-film svg{width:14px;height:14px;fill:currentColor;flex:none}
 .btn-film small{font:500 12px/1 var(--mono);letter-spacing:.06em;opacity:.7}
 @media (max-width:900px){.hx-hero-sub .btn-film{border:1.5px solid var(--ink);min-height:52px;padding:0 24px;border-radius:999px;background:transparent;align-self:flex-start}}
+/* film: compact row on the page, video opens in a pop-up player */
+.fl-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);align-items:center;gap:clamp(28px,5vw,80px)}
+.fl-row .fl-hd{margin:0;max-width:520px;justify-items:start}
+.btn-film-d{margin-top:10px;border-color:var(--on-deep);color:var(--on-deep);background:transparent}
+.btn-film-d:hover{background:var(--on-deep);color:var(--d4)}
+.btn-film-d svg{width:14px;height:14px;fill:currentColor;flex:none}
+.btn-film-d small{font:500 12px/1 var(--mono);letter-spacing:.06em;opacity:.75}
+.fl-thumb{position:relative;display:block;border-radius:clamp(14px,1.6vw,22px);overflow:hidden;aspect-ratio:16/9;box-shadow:0 24px 60px -28px rgba(0,0,0,.6)}
+.fl-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.fl-thumb .fl-dot{position:absolute;left:50%;top:50%;width:clamp(60px,6vw,84px);translate:-50% -50%}
+.fl-thumb:hover .fl-dot,.fl-thumb:focus-visible .fl-dot{transform:scale(1.06)}
+.fl-thumb:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+.fl-pop{width:min(1120px,92vw);max-width:none;max-height:none;padding:0;border:0;background:transparent;overflow:visible}
+.fl-pop::backdrop{background:rgba(8,18,24,.86)}
+.fl-box{border-radius:clamp(10px,1.4vw,18px);overflow:hidden;background:#000;aspect-ratio:16/9;max-height:82vh;margin-inline:auto}
+.fl-box .fl-v{display:block;width:100%;height:100%;object-fit:contain}
+.fl-x{position:absolute;right:0;top:-52px;display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.14);cursor:pointer}
+.fl-x svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.fl-x:hover{background:rgba(255,255,255,.26)}
+.fl-x:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+html.fl-open{overflow:hidden}
+@media (prefers-reduced-motion:no-preference){.fl-pop[open]{animation:flIn .25s var(--ease)}.fl-pop[open]::backdrop{animation:flFade .25s ease}}
+@keyframes flIn{from{opacity:0;transform:scale(.98)}}
+@keyframes flFade{from{opacity:0}}
+@media (max-width:900px){.fl-row{grid-template-columns:1fr}.fl-row .fl-hd{max-width:none}.fl-pop{width:100vw}.fl-box{border-radius:0}.fl-x{right:12px}}
